@@ -1,17 +1,24 @@
 {
-  "name": "智信号 · 股票买卖监控",
+  "name": "智信号",
   "short_name": "智信号",
-  "description": "安卓手机端股票买卖信号监控与云端提醒 PWA",
-  "start_url": "./index.html",
+  "description": "多维度股票买卖信号监控与热门行业行情",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
