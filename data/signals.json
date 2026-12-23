@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23 18:17 (UTC+8)",
+  "updated_at": "2026-12-23 22:32 (UTC+8)",
   "market": {
-    "vix": 17.27,
+    "vix": 17.33,
     "vixPrev": 17.0
   },
   "indices": {
@@ -49,20 +49,20 @@
       {
         "symbol": "^NDX",
         "name": "纳指100",
-        "value": 27897.92,
-        "prevClose": 27826.76
+        "value": 27474.17,
+        "prevClose": 27897.92
       },
       {
         "symbol": "^GSPC",
         "name": "标普500",
-        "value": 7349.16,
-        "prevClose": 7301.33
+        "value": 7313.81,
+        "prevClose": 7349.16
       },
       {
         "symbol": "^DJI",
         "name": "道指",
-        "value": 49799.83,
-        "prevClose": 49574.63
+        "value": 49857.98,
+        "prevClose": 49799.83
       }
     ]
   },
@@ -71,21 +71,20 @@
       "symbol": "QQQ",
       "name": "Invesco QQQ Trust (纳指100 ETF)",
       "currency": "$",
-      "price": 677.99,
-      "prevClose": 676.72,
-      "ma60": 687.35,
-      "ma200": 685.56,
+      "price": 667.88,
+      "prevClose": 677.99,
+      "ma60": 686.23,
+      "ma200": 685.88,
       "low52": 553.45,
       "high52": 761.53,
-      "pe": 25.13,
-      "volRatio": 0.73,
+      "pe": 25.09,
+      "volRatio": 0.04,
       "earningsDays": null,
       "buyTarget": 645.0,
       "sellTarget": 710.0,
       "rsiBuy": 35.0,
       "rsiSell": 70.0,
       "history": [
-        678.17,
         673.58,
         689.18,
         686.97,
@@ -114,28 +113,28 @@
         637.83,
         666.23,
         676.72,
-        677.99
+        677.99,
+        667.88
       ]
     },
     {
       "symbol": "NVDA",
       "name": "NVIDIA Corp (英伟达)",
       "currency": "$",
-      "price": 141.44,
-      "prevClose": 141.22,
-      "ma60": 182.15,
-      "ma200": 198.23,
+      "price": 134.32,
+      "prevClose": 141.44,
+      "ma60": 180.58,
+      "ma200": 197.99,
       "low52": 118.25,
       "high52": 242.98,
-      "pe": 8.12,
-      "volRatio": 0.65,
+      "pe": 8.08,
+      "volRatio": 0.05,
       "earningsDays": null,
       "buyTarget": 130.0,
       "sellTarget": 165.0,
       "rsiBuy": 35.0,
       "rsiSell": 70.0,
       "history": [
-        178.38,
         168.62,
         173.45,
         165.92,
@@ -164,28 +163,28 @@
         123.28,
         137.77,
         141.22,
-        141.44
+        141.44,
+        134.32
       ]
     },
     {
       "symbol": "VOO",
       "name": "Vanguard S&P 500 ETF (标普500)",
       "currency": "$",
-      "price": 672.5,
-      "prevClose": 668.66,
-      "ma60": 683.77,
-      "ma200": 672.79,
+      "price": 669.43,
+      "prevClose": 672.5,
+      "ma60": 683.24,
+      "ma200": 673.05,
       "low52": 573.55,
       "high52": 716.28,
-      "pe": 22.11,
-      "volRatio": 0.9,
+      "pe": 22.09,
+      "volRatio": 0.11,
       "earningsDays": null,
       "buyTarget": 650.0,
       "sellTarget": 705.0,
       "rsiBuy": 35.0,
       "rsiSell": 70.0,
       "history": [
-        689.76,
         687.4,
         696.22,
         693.88,
@@ -214,28 +213,28 @@
         637.88,
         658.94,
         668.66,
-        672.5
+        672.5,
+        669.43
       ]
     },
     {
       "symbol": "BRK.B",
       "name": "Berkshire Hathaway B (伯克希尔B)",
       "currency": "$",
-      "price": 577.74,
-      "prevClose": 576.17,
-      "ma60": 553.05,
-      "ma200": 510.04,
+      "price": 586.66,
+      "prevClose": 577.74,
+      "ma60": 554.44,
+      "ma200": 510.48,
       "low52": 464.01,
       "high52": 596.92,
-      "pe": 25.6,
-      "volRatio": 0.68,
+      "pe": 25.71,
+      "volRatio": 0.02,
       "earningsDays": null,
       "buyTarget": 560.0,
       "sellTarget": 595.0,
       "rsiBuy": 35.0,
       "rsiSell": 70.0,
       "history": [
-        575.25,
         583.34,
         588.24,
         589.83,
@@ -264,28 +263,28 @@
         558.17,
         566.62,
         576.17,
-        577.74
+        577.74,
+        586.66
       ]
     },
     {
       "symbol": "GLD",
       "name": "SPDR Gold Trust (黄金 ETF)",
       "currency": "$",
-      "price": 331.29,
-      "prevClose": 333.99,
-      "ma60": 358.92,
-      "ma200": 392.75,
+      "price": 328.14,
+      "prevClose": 331.29,
+      "ma60": 358.09,
+      "ma200": 392.02,
       "low52": 313.96,
       "high52": 509.7,
       "pe": null,
-      "volRatio": 0.66,
+      "volRatio": 0.04,
       "earningsDays": null,
       "buyTarget": 325.0,
       "sellTarget": 365.0,
       "rsiBuy": 35.0,
       "rsiSell": 70.0,
       "history": [
-        379.53,
         369.36,
         365.17,
         354.89,
@@ -314,7 +313,8 @@
         335.09,
         339.19,
         333.99,
-        331.29
+        331.29,
+        328.14
       ]
     }
   ],
@@ -447,7 +447,7 @@
       "prevClose": 37.42,
       "low52": 35.01,
       "high52": 84.95,
-      "pe": 13.3
+      "pe": 13.55
     },
     {
       "symbol": "688256.SS",
@@ -460,7 +460,7 @@
       "prevClose": 900.0,
       "low52": 649.66,
       "high52": 1620.0,
-      "pe": 136.02
+      "pe": 134.38
     },
     {
       "symbol": "688041.SS",
@@ -473,7 +473,7 @@
       "prevClose": 181.12,
       "low52": 153.33,
       "high52": 395.17,
-      "pe": 127.46
+      "pe": 122.3
     },
     {
       "symbol": "688012.SS",
@@ -534,11 +534,11 @@
       "subMarket": "美股",
       "sector": "消费电子",
       "currency": "$",
-      "price": 342.01,
-      "prevClose": 337.76,
+      "price": 341.43,
+      "prevClose": 342.01,
       "low52": 243.42,
       "high52": 360.83,
-      "pe": 38.03
+      "pe": 38.08
     },
     {
       "symbol": "TSLA",
@@ -547,11 +547,11 @@
       "subMarket": "美股",
       "sector": "智能电车",
       "currency": "$",
-      "price": 391.54,
-      "prevClose": 393.33,
+      "price": 389.22,
+      "prevClose": 391.54,
       "low52": 297.38,
       "high52": 490.9,
-      "pe": 435.73
+      "pe": 409.71
     },
     {
       "symbol": "MSFT",
@@ -560,11 +560,11 @@
       "subMarket": "美股",
       "sector": "AI云计算",
       "currency": "$",
-      "price": 458.76,
-      "prevClose": 452.15,
+      "price": 456.89,
+      "prevClose": 458.76,
       "low52": 349.2,
       "high52": 559.15,
-      "pe": 23.95
+      "pe": 23.85
     },
     {
       "symbol": "META",
@@ -573,11 +573,11 @@
       "subMarket": "美股",
       "sector": "数字广告AI",
       "currency": "$",
-      "price": 722.49,
-      "prevClose": 712.46,
+      "price": 736.3,
+      "prevClose": 722.49,
       "low52": 520.26,
       "high52": 779.82,
-      "pe": 24.98
+      "pe": 25.12
     },
     {
       "symbol": "AMZN",
@@ -586,11 +586,11 @@
       "subMarket": "美股",
       "sector": "电商与AWS",
       "currency": "$",
-      "price": 269.62,
-      "prevClose": 264.38,
+      "price": 271.89,
+      "prevClose": 269.62,
       "low52": 196.0,
       "high52": 287.2,
-      "pe": 22.06
+      "pe": 21.98
     },
     {
       "symbol": "AMD",
@@ -599,11 +599,11 @@
       "subMarket": "美股",
       "sector": "AI芯片",
       "currency": "$",
-      "price": 504.94,
-      "prevClose": 512.84,
+      "price": 471.34,
+      "prevClose": 504.94,
       "low52": 188.22,
       "high52": 658.52,
-      "pe": 101.63
+      "pe": 100.71
     },
     {
       "symbol": "GOOGL",
@@ -612,11 +612,11 @@
       "subMarket": "美股",
       "sector": "搜索大模型",
       "currency": "$",
-      "price": 290.16,
-      "prevClose": 282.49,
+      "price": 288.32,
+      "prevClose": 290.16,
       "low52": 259.0,
       "high52": 408.61,
-      "pe": 15.0
+      "pe": 14.92
     },
     {
       "symbol": "AVGO",
@@ -625,11 +625,11 @@
       "subMarket": "美股",
       "sector": "ASIC算力",
       "currency": "$",
-      "price": 399.79,
-      "prevClose": 390.33,
+      "price": 387.32,
+      "prevClose": 399.79,
       "low52": 278.0,
       "high52": 495.0,
-      "pe": 41.78
+      "pe": 41.6
     }
   ],
   "industries": {
@@ -647,7 +647,7 @@
             "currency": "JP¥",
             "price": 8061.0,
             "prevClose": 8270.0,
-            "low52": 6554.0,
+            "low52": 6582.0,
             "high52": 16252.0,
             "pe": 45.24,
             "sector": "半导设备"
@@ -688,7 +688,7 @@
             "prevClose": 2505.0,
             "low52": 2101.5,
             "high52": 5284.0,
-            "pe": 7.81,
+            "pe": 7.64,
             "sector": "车用芯片"
           },
           {
@@ -740,7 +740,7 @@
             "prevClose": 2568.0,
             "low52": 1893.0,
             "high52": 4315.0,
-            "pe": 12.98,
+            "pe": 12.97,
             "sector": "电子元件"
           },
           {
@@ -790,7 +790,7 @@
             "currency": "₩",
             "price": 180800.0,
             "prevClose": 178900.0,
-            "low52": 110400.0,
+            "low52": 110900.0,
             "high52": 374500.0,
             "pe": null,
             "sector": "存储代工"
@@ -803,7 +803,7 @@
             "currency": "₩",
             "price": 1177000.0,
             "prevClose": 1182000.0,
-            "low52": 581000.0,
+            "low52": 584000.0,
             "high52": 2987000.0,
             "pe": null,
             "sector": "HBM存储"
@@ -953,7 +953,7 @@
             "currency": "JP¥",
             "price": 64980.0,
             "prevClose": 65280.0,
-            "low52": 53350.0,
+            "low52": 53380.0,
             "high52": 86800.0,
             "pe": 18.95,
             "sector": "气动控制"
@@ -1307,7 +1307,7 @@
             "prevClose": 3285.0,
             "low52": 2649.0,
             "high52": 3758.0,
-            "pe": 11.38,
+            "pe": 11.64,
             "sector": "创新药"
           },
           {
@@ -1410,7 +1410,7 @@
             "price": 75400.0,
             "prevClose": 75700.0,
             "low52": 65000.0,
-            "high52": 117300.0,
+            "high52": 116300.0,
             "pe": null,
             "sector": "综合制药"
           },
@@ -1436,7 +1436,7 @@
             "price": 87800.0,
             "prevClose": 87600.0,
             "low52": 67800.0,
-            "high52": 129900.0,
+            "high52": 129300.0,
             "pe": null,
             "sector": "生物制药"
           }
@@ -1457,7 +1457,7 @@
             "prevClose": 5540.0,
             "low52": 4812.0,
             "high52": 7930.0,
-            "pe": 20.31,
+            "pe": 20.3,
             "sector": "精细化工"
           },
           {
@@ -1509,7 +1509,7 @@
             "prevClose": 695.0,
             "low52": 530.5,
             "high52": 718.5,
-            "pe": 10.07,
+            "pe": 10.12,
             "sector": "钢铁冶炼"
           },
           {
@@ -1522,7 +1522,7 @@
             "prevClose": 1864.5,
             "low52": 1535.0,
             "high52": 2359.0,
-            "pe": 12.83,
+            "pe": 12.89,
             "sector": "钢铁冶炼"
           },
           {
@@ -1533,7 +1533,7 @@
             "currency": "JP¥",
             "price": 1222.0,
             "prevClose": 1205.5,
-            "low52": 1093.0,
+            "low52": 1095.0,
             "high52": 1552.5,
             "pe": 4.64,
             "sector": "炼油化工"
@@ -1696,7 +1696,7 @@
             "currency": "JP¥",
             "price": 6979.0,
             "prevClose": 6900.0,
-            "low52": 4883.0,
+            "low52": 4906.0,
             "high52": 7599.0,
             "pe": 9.21,
             "sector": "远洋航运"
@@ -1709,7 +1709,7 @@
             "currency": "JP¥",
             "price": 7073.0,
             "prevClose": 6997.0,
-            "low52": 4498.0,
+            "low52": 4537.0,
             "high52": 7704.0,
             "pe": 8.81,
             "sector": "远洋航运"
@@ -1722,7 +1722,7 @@
             "currency": "JP¥",
             "price": 3241.0,
             "prevClose": 3185.0,
-            "low52": 2105.5,
+            "low52": 2138.0,
             "high52": 3610.0,
             "pe": 10.77,
             "sector": "远洋航运"
@@ -1876,7 +1876,7 @@
             "prevClose": 900.0,
             "low52": 649.66,
             "high52": 1620.0,
-            "pe": 136.02,
+            "pe": 134.38,
             "sector": "AI芯片"
           },
           {
@@ -1889,7 +1889,7 @@
             "prevClose": 181.12,
             "low52": 153.33,
             "high52": 395.17,
-            "pe": 127.46,
+            "pe": 122.3,
             "sector": "算力芯片"
           },
           {
@@ -1902,7 +1902,7 @@
             "prevClose": 527.98,
             "low52": 422.25,
             "high52": 968.0,
-            "pe": 63.58,
+            "pe": 62.8,
             "sector": "半导设备"
           },
           {
@@ -1928,7 +1928,7 @@
             "prevClose": 82.21,
             "low52": 70.78,
             "high52": 135.33,
-            "pe": 31.67,
+            "pe": 31.92,
             "sector": "芯片设计"
           },
           {
@@ -1954,7 +1954,7 @@
             "prevClose": 37.42,
             "low52": 35.01,
             "high52": 84.95,
-            "pe": 13.3,
+            "pe": 13.55,
             "sector": "AI服务器"
           },
           {
@@ -1967,7 +1967,7 @@
             "prevClose": 48.69,
             "low52": 43.33,
             "high52": 81.78,
-            "pe": 17.79,
+            "pe": 19.4,
             "sector": "消费电子"
           },
           {
@@ -1993,7 +1993,7 @@
             "prevClose": 173.88,
             "low52": 152.0,
             "high52": 618.87,
-            "pe": 16.04,
+            "pe": 15.67,
             "sector": "光模块"
           },
           {
@@ -2032,7 +2032,7 @@
             "prevClose": 141.45,
             "low52": 117.72,
             "high52": 332.9,
-            "pe": 42.06,
+            "pe": 42.19,
             "sector": "接口芯片"
           },
           {
@@ -2065,7 +2065,7 @@
             "prevClose": 207.76,
             "low52": 197.66,
             "high52": 468.75,
-            "pe": 10.79,
+            "pe": 10.97,
             "sector": "动力电池"
           },
           {
@@ -2091,7 +2091,7 @@
             "prevClose": 65.9,
             "low52": 62.0,
             "high52": 191.71,
-            "pe": 16.38,
+            "pe": 16.26,
             "sector": "光伏逆变"
           },
           {
@@ -2143,7 +2143,7 @@
             "prevClose": 57.91,
             "low52": 48.5,
             "high52": 84.05,
-            "pe": 30.64,
+            "pe": 30.48,
             "sector": "工控自动"
           },
           {
@@ -2169,7 +2169,7 @@
             "prevClose": 12.25,
             "low52": 11.12,
             "high52": 23.29,
-            "pe": 16.68,
+            "pe": 17.91,
             "sector": "整车制造"
           },
           {
@@ -2208,7 +2208,7 @@
             "prevClose": 93.7,
             "low52": 71.77,
             "high52": 96.6,
-            "pe": 15.35,
+            "pe": 15.1,
             "sector": "白色家电"
           },
           {
@@ -2221,7 +2221,7 @@
             "prevClose": 39.38,
             "low52": 36.01,
             "high52": 42.48,
-            "pe": 8.92,
+            "pe": 8.84,
             "sector": "白色家电"
           },
           {
@@ -2233,8 +2233,8 @@
             "price": 23.34,
             "prevClose": 23.24,
             "low52": 19.25,
-            "high52": 27.58,
-            "pe": 12.48,
+            "high52": 27.27,
+            "pe": 12.62,
             "sector": "白色家电"
           },
           {
@@ -2293,7 +2293,7 @@
             "prevClose": 90.5,
             "low52": 67.79,
             "high52": 127.91,
-            "pe": 23.49,
+            "pe": 23.55,
             "sector": "白酒"
           },
           {
@@ -2332,7 +2332,7 @@
             "prevClose": 42.93,
             "low52": 35.28,
             "high52": 44.16,
-            "pe": 7.52,
+            "pe": 7.43,
             "sector": "股份银行"
           },
           {
@@ -2469,7 +2469,7 @@
             "prevClose": 44.9,
             "low52": 41.89,
             "high52": 65.83,
-            "pe": 33.24,
+            "pe": 35.07,
             "sector": "创新药"
           },
           {
@@ -2508,7 +2508,7 @@
             "prevClose": 136.38,
             "low52": 105.98,
             "high52": 175.6,
-            "pe": 62.61,
+            "pe": 62.05,
             "sector": "中药"
           },
           {
@@ -2585,7 +2585,7 @@
             "price": 23.77,
             "prevClose": 23.86,
             "low52": 23.07,
-            "high52": 40.94,
+            "high52": 40.49,
             "pe": 12.13,
             "sector": "综合医药"
           },
@@ -2710,7 +2710,7 @@
             "prevClose": 34.55,
             "low52": 30.97,
             "high52": 47.21,
-            "pe": 30.98,
+            "pe": 30.15,
             "sector": "军工电子"
           },
           {
@@ -2749,7 +2749,7 @@
             "prevClose": 24.4,
             "low52": 23.55,
             "high52": 39.3,
-            "pe": 45.23,
+            "pe": 44.39,
             "sector": "低空经济"
           },
           {
@@ -2873,7 +2873,7 @@
             "prevClose": 51.08,
             "low52": 38.73,
             "high52": 53.0,
-            "pe": 18.83,
+            "pe": 18.56,
             "sector": "煤炭"
           },
           {
@@ -2886,7 +2886,7 @@
             "prevClose": 12.57,
             "low52": 8.59,
             "high52": 14.07,
-            "pe": 12.53,
+            "pe": 12.29,
             "sector": "石油石化"
           },
           {
@@ -2899,7 +2899,7 @@
             "prevClose": 5.77,
             "low52": 4.43,
             "high52": 8.11,
-            "pe": 20.28,
+            "pe": 19.6,
             "sector": "石油石化"
           },
           {
@@ -2938,7 +2938,7 @@
             "prevClose": 12.55,
             "low52": 11.26,
             "high52": 28.78,
-            "pe": 9.67,
+            "pe": 9.59,
             "sector": "铜钼矿业"
           },
           {
@@ -2964,7 +2964,7 @@
             "prevClose": 19.22,
             "low52": 16.15,
             "high52": 41.48,
-            "pe": 13.36,
+            "pe": 13.46,
             "sector": "黄金"
           },
           {
@@ -2990,7 +2990,7 @@
             "prevClose": 29.11,
             "low52": 27.59,
             "high52": 70.7,
-            "pe": 7.75,
+            "pe": 7.79,
             "sector": "铜业"
           },
           {
@@ -3016,7 +3016,7 @@
             "prevClose": 33.97,
             "low52": 31.05,
             "high52": 91.67,
-            "pe": 10.47,
+            "pe": 10.57,
             "sector": "锂矿"
           },
           {
@@ -3073,11 +3073,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 141.44,
-            "prevClose": 141.22,
+            "price": 134.16,
+            "prevClose": 141.44,
             "low52": 118.25,
             "high52": 243.37,
-            "pe": 15.19,
+            "pe": 15.09,
             "sector": "AI芯片"
           },
           {
@@ -3086,11 +3086,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 342.01,
-            "prevClose": 337.76,
+            "price": 342.04,
+            "prevClose": 342.01,
             "low52": 243.42,
             "high52": 360.83,
-            "pe": 38.03,
+            "pe": 38.13,
             "sector": "消费电子"
           },
           {
@@ -3099,11 +3099,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 458.76,
-            "prevClose": 452.15,
+            "price": 457.29,
+            "prevClose": 458.76,
             "low52": 349.2,
             "high52": 559.15,
-            "pe": 23.95,
+            "pe": 23.87,
             "sector": "云计算"
           },
           {
@@ -3112,11 +3112,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 290.16,
-            "prevClose": 282.49,
+            "price": 288.64,
+            "prevClose": 290.16,
             "low52": 259.0,
             "high52": 408.61,
-            "pe": 15.0,
+            "pe": 14.93,
             "sector": "搜索广告"
           },
           {
@@ -3125,11 +3125,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 269.62,
-            "prevClose": 264.38,
+            "price": 272.15,
+            "prevClose": 269.62,
             "low52": 196.0,
             "high52": 287.2,
-            "pe": 22.06,
+            "pe": 22.0,
             "sector": "电商与云"
           },
           {
@@ -3138,11 +3138,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 722.49,
-            "prevClose": 712.46,
+            "price": 733.13,
+            "prevClose": 722.49,
             "low52": 520.26,
             "high52": 779.82,
-            "pe": 24.98,
+            "pe": 25.03,
             "sector": "社交广告"
           },
           {
@@ -3151,11 +3151,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 399.79,
-            "prevClose": 390.33,
+            "price": 387.02,
+            "prevClose": 399.79,
             "low52": 278.0,
             "high52": 495.0,
-            "pe": 41.78,
+            "pe": 41.57,
             "sector": "AI芯片"
           },
           {
@@ -3164,11 +3164,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 504.94,
-            "prevClose": 512.84,
+            "price": 471.52,
+            "prevClose": 504.94,
             "low52": 188.22,
             "high52": 658.52,
-            "pe": 101.63,
+            "pe": 100.75,
             "sector": "AI芯片"
           },
           {
@@ -3177,11 +3177,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 358.04,
-            "prevClose": 355.06,
-            "low52": 292.2,
+            "price": 341.13,
+            "prevClose": 358.04,
+            "low52": 296.23,
             "high52": 487.47,
-            "pe": 23.2,
+            "pe": 22.81,
             "sector": "晶圆代工"
           },
           {
@@ -3190,11 +3190,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 1408.56,
-            "prevClose": 1434.43,
-            "low52": 1055.69,
+            "price": 1336.93,
+            "prevClose": 1408.56,
+            "low52": 1057.44,
             "high52": 1999.96,
-            "pe": 33.32,
+            "pe": 32.99,
             "sector": "光刻设备"
           },
           {
@@ -3203,11 +3203,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 165.15,
-            "prevClose": 168.85,
+            "price": 161.14,
+            "prevClose": 165.15,
             "low52": 121.99,
             "high52": 259.92,
-            "pe": 12.74,
+            "pe": 12.69,
             "sector": "通信芯片"
           },
           {
@@ -3216,11 +3216,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 800.0,
-            "prevClose": 806.37,
-            "low52": 272.32,
+            "price": 760.97,
+            "prevClose": 800.0,
+            "low52": 277.25,
             "high52": 1255.0,
-            "pe": 7.22,
+            "pe": 7.1,
             "sector": "存储芯片"
           },
           {
@@ -3229,11 +3229,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 197.2,
-            "prevClose": 195.25,
+            "price": 184.15,
+            "prevClose": 197.2,
             "low52": 100.02,
             "high52": 452.7,
-            "pe": 215.09,
+            "pe": 211.66,
             "sector": "芯片架构"
           },
           {
@@ -3242,11 +3242,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 207.04,
-            "prevClose": 204.26,
+            "price": 204.62,
+            "prevClose": 207.04,
             "low52": 106.37,
             "high52": 212.94,
-            "pe": 135.36,
+            "pe": 137.33,
             "sector": "AI软件"
           },
           {
@@ -3255,11 +3255,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 120.98,
-            "prevClose": 120.46,
+            "price": 116.99,
+            "prevClose": 120.98,
             "low52": 92.27,
             "high52": 250.25,
-            "pe": 20.64,
+            "pe": 20.44,
             "sector": "云数据库"
           }
         ]
@@ -3275,11 +3275,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 391.54,
-            "prevClose": 393.33,
+            "price": 387.83,
+            "prevClose": 391.54,
             "low52": 297.38,
-            "high52": 491.97,
-            "pe": 435.73,
+            "high52": 490.9,
+            "pe": 408.24,
             "sector": "新能源车"
           },
           {
@@ -3288,11 +3288,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 63.07,
-            "prevClose": 61.53,
+            "price": 63.88,
+            "prevClose": 63.07,
             "low52": 56.56,
             "high52": 108.95,
-            "pe": 18.21,
+            "pe": 18.41,
             "sector": "流媒体"
           },
           {
@@ -3301,11 +3301,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 155.35,
-            "prevClose": 157.66,
+            "price": 153.9,
+            "prevClose": 155.35,
             "low52": 146.32,
             "high52": 269.11,
-            "pe": 13.79,
+            "pe": 13.72,
             "sector": "企业软件"
           },
           {
@@ -3314,11 +3314,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 78.59,
-            "prevClose": 79.49,
+            "price": 78.13,
+            "prevClose": 78.59,
             "low52": 74.24,
             "high52": 159.5,
-            "pe": 56.76,
+            "pe": 56.21,
             "sector": "工作流云"
           },
           {
@@ -3327,11 +3327,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 202.61,
-            "prevClose": 205.09,
+            "price": 205.04,
+            "prevClose": 202.61,
             "low52": 190.12,
-            "high52": 359.67,
-            "pe": 11.09,
+            "high52": 356.68,
+            "pe": 11.04,
             "sector": "创意软件"
           },
           {
@@ -3340,11 +3340,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 256.12,
-            "prevClose": 255.14,
+            "price": 253.45,
+            "prevClose": 256.12,
             "low52": 85.68,
             "high52": 286.99,
-            "pe": 2112.17,
+            "pe": 2112.08,
             "sector": "网络安全"
           },
           {
@@ -3353,11 +3353,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 493.26,
-            "prevClose": 487.45,
+            "price": 494.7,
+            "prevClose": 493.26,
             "low52": 139.57,
             "high52": 503.5,
-            "pe": 864.7,
+            "pe": 867.96,
             "sector": "网络安全"
           },
           {
@@ -3366,8 +3366,8 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 296.92,
-            "prevClose": 294.88,
+            "price": 293.59,
+            "prevClose": 296.92,
             "low52": 118.3,
             "high52": 384.56,
             "pe": null,
@@ -3379,11 +3379,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 496.16,
-            "prevClose": 491.71,
+            "price": 497.1,
+            "prevClose": 496.16,
             "low52": 225.19,
-            "high52": 737.0,
-            "pe": 33.42,
+            "high52": 734.77,
+            "pe": 33.38,
             "sector": "广告科技"
           },
           {
@@ -3392,11 +3392,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 173.65,
-            "prevClose": 165.71,
+            "price": 173.76,
+            "prevClose": 173.65,
             "low52": 94.0,
             "high52": 180.88,
-            "pe": 106.67,
+            "pe": 105.31,
             "sector": "电商软件"
           },
           {
@@ -3405,11 +3405,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 60.42,
-            "prevClose": 59.83,
+            "price": 60.87,
+            "prevClose": 60.42,
             "low52": 56.13,
             "high52": 88.24,
-            "pe": 36.7,
+            "pe": 35.81,
             "sector": "出行平台"
           },
           {
@@ -3418,11 +3418,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 611.14,
-            "prevClose": 598.79,
+            "price": 615.51,
+            "prevClose": 611.14,
             "low52": 405.0,
             "high52": 657.49,
-            "pe": 37.25,
+            "pe": 37.06,
             "sector": "音频流媒"
           },
           {
@@ -3431,8 +3431,8 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 96.83,
-            "prevClose": 93.67,
+            "price": 96.62,
+            "prevClose": 96.83,
             "low52": 84.7,
             "high52": 263.07,
             "pe": null,
@@ -3444,8 +3444,8 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 57.98,
-            "prevClose": 59.15,
+            "price": 58.93,
+            "prevClose": 57.98,
             "low52": 51.65,
             "high52": 197.0,
             "pe": null,
@@ -3457,10 +3457,10 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 13.86,
-            "prevClose": 12.57,
+            "price": 13.23,
+            "prevClose": 13.86,
             "low52": 10.28,
-            "high52": 21.7,
+            "high52": 21.55,
             "pe": null,
             "sector": "新能源车"
           }
@@ -3477,11 +3477,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 305.93,
-            "prevClose": 304.23,
+            "price": 307.16,
+            "prevClose": 305.93,
             "low52": 279.1,
             "high52": 366.5,
-            "pe": 12.83,
+            "pe": 12.82,
             "sector": "商业银行"
           },
           {
@@ -3490,11 +3490,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 432.7,
-            "prevClose": 428.21,
+            "price": 441.48,
+            "prevClose": 432.7,
             "low52": 293.89,
             "high52": 442.23,
-            "pe": 35.61,
+            "pe": 35.46,
             "sector": "支付网络"
           },
           {
@@ -3503,11 +3503,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 658.99,
-            "prevClose": 654.8,
+            "price": 673.1,
+            "prevClose": 658.99,
             "low52": 464.52,
             "high52": 682.16,
-            "pe": 35.05,
+            "pe": 35.22,
             "sector": "支付网络"
           },
           {
@@ -3516,11 +3516,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 820.7,
-            "prevClose": 822.92,
+            "price": 812.41,
+            "prevClose": 820.7,
             "low52": 770.09,
             "high52": 1153.99,
-            "pe": 11.67,
+            "pe": 11.68,
             "sector": "投资银行"
           },
           {
@@ -3529,11 +3529,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 46.9,
-            "prevClose": 46.56,
+            "price": 46.61,
+            "prevClose": 46.9,
             "low52": 43.55,
             "high52": 65.23,
-            "pe": 11.11,
+            "pe": 11.02,
             "sector": "商业银行"
           },
           {
@@ -3542,11 +3542,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 1314.47,
-            "prevClose": 1315.0,
+            "price": 1328.61,
+            "prevClose": 1314.47,
             "low52": 850.51,
             "high52": 1475.25,
-            "pe": 42.66,
+            "pe": 42.87,
             "sector": "创新药"
           },
           {
@@ -3555,11 +3555,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 348.73,
-            "prevClose": 347.28,
+            "price": 347.65,
+            "prevClose": 348.73,
             "low52": 255.97,
             "high52": 461.62,
-            "pe": 19.9,
+            "pe": 20.11,
             "sector": "医疗保险"
           },
           {
@@ -3568,11 +3568,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 254.43,
-            "prevClose": 254.11,
+            "price": 256.09,
+            "prevClose": 254.43,
             "low52": 200.91,
             "high52": 290.25,
-            "pe": 38.61,
+            "pe": 38.86,
             "sector": "医药器械"
           },
           {
@@ -3581,11 +3581,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 287.33,
-            "prevClose": 285.17,
+            "price": 291.52,
+            "prevClose": 287.33,
             "low52": 190.75,
             "high52": 302.98,
-            "pe": 49.51,
+            "pe": 50.09,
             "sector": "生物制药"
           },
           {
@@ -3594,11 +3594,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 121.66,
-            "prevClose": 121.78,
+            "price": 123.02,
+            "prevClose": 121.66,
             "low52": 102.15,
             "high52": 135.16,
-            "pe": 46.75,
+            "pe": 44.57,
             "sector": "连锁零售"
           },
           {
@@ -3607,11 +3607,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 1030.56,
-            "prevClose": 1041.02,
-            "low52": 846.8,
+            "price": 1050.0,
+            "prevClose": 1030.56,
+            "low52": 852.5,
             "high52": 1123.67,
-            "pe": 46.81,
+            "pe": 47.9,
             "sector": "会员仓储"
           },
           {
@@ -3620,11 +3620,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 92.78,
-            "prevClose": 93.38,
+            "price": 93.7,
+            "prevClose": 92.78,
             "low52": 67.27,
             "high52": 100.56,
-            "pe": 27.35,
+            "pe": 27.48,
             "sector": "饮料消费"
           },
           {
@@ -3633,11 +3633,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 281.54,
-            "prevClose": 282.6,
+            "price": 285.47,
+            "prevClose": 281.54,
             "low52": 229.2,
             "high52": 341.75,
-            "pe": 22.27,
+            "pe": 22.39,
             "sector": "快餐连锁"
           },
           {
@@ -3646,11 +3646,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 155.9,
-            "prevClose": 154.31,
+            "price": 157.94,
+            "prevClose": 155.9,
             "low52": 118.27,
             "high52": 188.5,
-            "pe": 16.04,
+            "pe": 15.98,
             "sector": "综合油气"
           }
         ]
@@ -3666,11 +3666,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 349.22,
-            "prevClose": 339.44,
+            "price": 349.7,
+            "prevClose": 349.22,
             "low52": 268.91,
             "high52": 388.84,
-            "pe": 39.9,
+            "pe": 40.1,
             "sector": "航空航天"
           },
           {
@@ -3679,11 +3679,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 205.41,
-            "prevClose": 201.7,
+            "price": 208.33,
+            "prevClose": 205.41,
             "low52": 170.78,
             "high52": 226.88,
-            "pe": 33.63,
+            "pe": 33.02,
             "sector": "军工国防"
           },
           {
@@ -3692,11 +3692,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 609.81,
-            "prevClose": 601.16,
+            "price": 620.77,
+            "prevClose": 609.81,
             "low52": 476.54,
             "high52": 692.0,
-            "pe": 21.65,
+            "pe": 21.87,
             "sector": "军工国防"
           },
           {
@@ -3705,11 +3705,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 161.18,
-            "prevClose": 156.34,
+            "price": 161.29,
+            "prevClose": 161.18,
             "low52": 147.97,
             "high52": 254.35,
-            "pe": 16.63,
+            "pe": 16.66,
             "sector": "航空航天"
           },
           {
@@ -3718,11 +3718,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 581.44,
-            "prevClose": 571.11,
+            "price": 571.28,
+            "prevClose": 581.44,
             "low52": 508.11,
             "high52": 1073.46,
-            "pe": 22.82,
+            "pe": 22.7,
             "sector": "工程机械"
           },
           {
@@ -3731,11 +3731,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 627.04,
-            "prevClose": 622.73,
+            "price": 631.0,
+            "prevClose": 627.04,
             "low52": 458.92,
             "high52": 721.22,
-            "pe": 34.62,
+            "pe": 34.63,
             "sector": "农机装备"
           },
           {
@@ -3744,11 +3744,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 229.6,
-            "prevClose": 227.5,
+            "price": 229.54,
+            "prevClose": 229.6,
             "low52": 196.98,
             "high52": 260.28,
-            "pe": 11.04,
+            "pe": 11.06,
             "sector": "工业集团"
           },
           {
@@ -3757,11 +3757,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 282.65,
-            "prevClose": 281.92,
+            "price": 286.65,
+            "prevClose": 282.65,
             "low52": 219.98,
             "high52": 315.99,
-            "pe": 22.04,
+            "pe": 22.19,
             "sector": "铁路运输"
           },
           {
@@ -3770,11 +3770,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 112.34,
-            "prevClose": 109.9,
+            "price": 113.53,
+            "prevClose": 112.34,
             "low52": 91.56,
             "high52": 122.41,
-            "pe": 21.81,
+            "pe": 21.71,
             "sector": "物流快递"
           },
           {
@@ -3783,11 +3783,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 337.04,
-            "prevClose": 335.34,
+            "price": 328.2,
+            "prevClose": 337.04,
             "low52": 301.43,
             "high52": 478.0,
-            "pe": 33.69,
+            "pe": 33.56,
             "sector": "电气设备"
           },
           {
@@ -3796,11 +3796,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 566.83,
-            "prevClose": 560.67,
+            "price": 582.0,
+            "prevClose": 566.83,
             "low52": 470.06,
             "high52": 774.0,
-            "pe": 17.77,
+            "pe": 17.91,
             "sector": "军工国防"
           },
           {
@@ -3809,11 +3809,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 374.88,
-            "prevClose": 367.42,
+            "price": 379.06,
+            "prevClose": 374.88,
             "low52": 306.77,
             "high52": 400.0,
-            "pe": 21.78,
+            "pe": 21.82,
             "sector": "军工国防"
           },
           {
@@ -3822,11 +3822,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 822.17,
-            "prevClose": 817.66,
+            "price": 796.17,
+            "prevClose": 822.17,
             "low52": 617.11,
             "high52": 1195.94,
-            "pe": 20.98,
+            "pe": 20.9,
             "sector": "电力设备"
           },
           {
@@ -3835,11 +3835,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 946.02,
-            "prevClose": 939.69,
+            "price": 944.83,
+            "prevClose": 946.02,
             "low52": 815.01,
             "high52": 1099.94,
-            "pe": 32.5,
+            "pe": 32.59,
             "sector": "运动控制"
           },
           {
@@ -3848,11 +3848,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 1107.24,
-            "prevClose": 1103.7,
+            "price": 1102.87,
+            "prevClose": 1107.24,
             "low52": 701.59,
             "high52": 1202.12,
-            "pe": 24.48,
+            "pe": 24.34,
             "sector": "设备租赁"
           }
         ]
@@ -3868,11 +3868,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 204.29,
-            "prevClose": 200.57,
+            "price": 207.34,
+            "prevClose": 204.29,
             "low52": 149.65,
             "high52": 236.48,
-            "pe": 15.29,
+            "pe": 15.22,
             "sector": "油气巨头"
           },
           {
@@ -3881,11 +3881,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 132.37,
-            "prevClose": 129.81,
+            "price": 134.76,
+            "prevClose": 132.37,
             "low52": 90.75,
             "high52": 154.28,
-            "pe": 14.25,
+            "pe": 13.89,
             "sector": "油气勘探"
           },
           {
@@ -3894,11 +3894,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 45.76,
-            "prevClose": 44.82,
+            "price": 46.1,
+            "prevClose": 45.76,
             "low52": 37.54,
             "high52": 60.46,
-            "pe": 21.72,
+            "pe": 22.38,
             "sector": "油服设备"
           },
           {
@@ -3907,11 +3907,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 143.57,
-            "prevClose": 141.44,
+            "price": 145.82,
+            "prevClose": 143.57,
             "low52": 102.28,
             "high52": 165.93,
-            "pe": 9.45,
+            "pe": 9.24,
             "sector": "油气勘探"
           },
           {
@@ -3920,11 +3920,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 50.98,
-            "prevClose": 50.14,
+            "price": 51.91,
+            "prevClose": 50.98,
             "low52": 39.45,
             "high52": 67.45,
-            "pe": 11.46,
+            "pe": 11.56,
             "sector": "油气勘探"
           },
           {
@@ -3933,11 +3933,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 82.23,
-            "prevClose": 82.24,
+            "price": 83.31,
+            "prevClose": 82.23,
             "low52": 74.41,
             "high52": 98.75,
-            "pe": 15.04,
+            "pe": 15.01,
             "sector": "电力公用"
           },
           {
@@ -3946,11 +3946,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 280.73,
-            "prevClose": 273.67,
+            "price": 278.77,
+            "prevClose": 280.73,
             "low52": 225.43,
             "high52": 378.5,
-            "pe": 22.49,
+            "pe": 22.41,
             "sector": "核电能源"
           },
           {
@@ -3959,11 +3959,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 148.9,
-            "prevClose": 139.86,
+            "price": 148.15,
+            "prevClose": 148.9,
             "low52": 110.89,
             "high52": 182.56,
-            "pe": 20.11,
+            "pe": 20.1,
             "sector": "发电电力"
           },
           {
@@ -3972,11 +3972,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 92.14,
-            "prevClose": 91.78,
+            "price": 93.12,
+            "prevClose": 92.14,
             "low52": 81.69,
             "high52": 99.58,
-            "pe": 21.19,
+            "pe": 21.46,
             "sector": "电力公用"
           },
           {
@@ -3985,11 +3985,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 125.64,
-            "prevClose": 125.48,
+            "price": 127.1,
+            "prevClose": 125.64,
             "low52": 112.4,
             "high52": 134.49,
-            "pe": 18.6,
+            "pe": 18.61,
             "sector": "电力公用"
           },
           {
@@ -3998,11 +3998,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 51.53,
-            "prevClose": 50.89,
+            "price": 50.96,
+            "prevClose": 51.53,
             "low52": 45.39,
             "high52": 80.24,
-            "pe": 21.62,
+            "pe": 21.69,
             "sector": "铜矿资源"
           },
           {
@@ -4011,11 +4011,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 106.69,
-            "prevClose": 106.12,
+            "price": 106.91,
+            "prevClose": 106.69,
             "low52": 88.75,
             "high52": 135.29,
-            "pe": 12.36,
+            "pe": 12.4,
             "sector": "黄金矿业"
           },
           {
@@ -4024,11 +4024,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 500.5,
-            "prevClose": 494.15,
+            "price": 503.85,
+            "prevClose": 500.5,
             "low52": 422.08,
             "high52": 548.2,
-            "pe": 33.24,
+            "pe": 33.32,
             "sector": "工业气体"
           },
           {
@@ -4037,11 +4037,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 142.96,
-            "prevClose": 142.08,
+            "price": 143.43,
+            "prevClose": 142.96,
             "low52": 130.3,
             "high52": 218.59,
-            "pe": 18.97,
+            "pe": 19.1,
             "sector": "铜矿资源"
           },
           {
@@ -4050,11 +4050,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 155.9,
-            "prevClose": 154.31,
+            "price": 157.94,
+            "prevClose": 155.9,
             "low52": 118.27,
             "high52": 188.5,
-            "pe": 16.04,
+            "pe": 15.98,
             "sector": "油气巨头"
           }
         ]
@@ -4070,11 +4070,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 130.73,
-            "prevClose": 129.12,
+            "price": 134.38,
+            "prevClose": 130.73,
             "low52": 92.19,
-            "high52": 134.39,
-            "pe": 23.22,
+            "high52": 134.6,
+            "pe": 23.62,
             "sector": "影视娱乐"
           },
           {
@@ -4083,8 +4083,8 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 32.39,
-            "prevClose": 31.75,
+            "price": 32.62,
+            "prevClose": 32.39,
             "low52": 31.33,
             "high52": 68.49,
             "pe": 18.33,
@@ -4096,11 +4096,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 103.44,
-            "prevClose": 104.88,
+            "price": 104.96,
+            "prevClose": 103.44,
             "low52": 83.02,
             "high52": 112.12,
-            "pe": 46.34,
+            "pe": 47.49,
             "sector": "连锁餐饮"
           },
           {
@@ -4109,11 +4109,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 327.56,
-            "prevClose": 332.2,
+            "price": 331.17,
+            "prevClose": 327.56,
             "low52": 277.15,
             "high52": 397.63,
-            "pe": 22.95,
+            "pe": 23.24,
             "sector": "家居建材"
           },
           {
@@ -4122,11 +4122,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 215.68,
-            "prevClose": 218.2,
+            "price": 217.69,
+            "prevClose": 215.68,
             "low52": 178.45,
             "high52": 293.06,
-            "pe": 18.17,
+            "pe": 18.19,
             "sector": "家居建材"
           },
           {
@@ -4135,11 +4135,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 173.06,
-            "prevClose": 174.28,
+            "price": 175.38,
+            "prevClose": 173.06,
             "low52": 137.62,
             "high52": 178.24,
-            "pe": 26.08,
+            "pe": 26.29,
             "sector": "日用消费"
           },
           {
@@ -4148,11 +4148,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 136.83,
-            "prevClose": 139.37,
+            "price": 139.91,
+            "prevClose": 136.83,
             "low52": 123.47,
             "high52": 171.48,
-            "pe": 17.21,
+            "pe": 17.29,
             "sector": "饮料零食"
           },
           {
@@ -4161,11 +4161,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 180.68,
-            "prevClose": 180.94,
+            "price": 183.47,
+            "prevClose": 180.68,
             "low52": 151.63,
             "high52": 214.35,
-            "pe": 26.37,
+            "pe": 26.78,
             "sector": "烟草制品"
           },
           {
@@ -4174,11 +4174,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 151.25,
-            "prevClose": 153.22,
+            "price": 152.63,
+            "prevClose": 151.25,
             "low52": 143.55,
             "high52": 220.75,
-            "pe": 16.42,
+            "pe": 16.39,
             "sector": "在线旅游"
           },
           {
@@ -4187,11 +4187,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 185.18,
-            "prevClose": 184.37,
+            "price": 184.7,
+            "prevClose": 185.18,
             "low52": 115.53,
             "high52": 197.87,
-            "pe": 34.77,
+            "pe": 34.78,
             "sector": "共享住宿"
           },
           {
@@ -4200,11 +4200,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 36.08,
-            "prevClose": 35.73,
+            "price": 36.76,
+            "prevClose": 36.08,
             "low52": 27.31,
             "high52": 41.42,
-            "pe": 34.4,
+            "pe": 34.35,
             "sector": "连锁餐饮"
           },
           {
@@ -4213,11 +4213,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 89.94,
-            "prevClose": 90.66,
+            "price": 91.6,
+            "prevClose": 89.94,
             "low52": 87.81,
             "high52": 217.22,
-            "pe": 7.95,
+            "pe": 7.94,
             "sector": "运动服饰"
           },
           {
@@ -4226,11 +4226,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 136.33,
-            "prevClose": 140.01,
+            "price": 137.4,
+            "prevClose": 136.33,
             "low52": 122.78,
             "high52": 170.0,
-            "pe": 24.96,
+            "pe": 25.03,
             "sector": "折扣零售"
           },
           {
@@ -4239,11 +4239,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 401.12,
-            "prevClose": 402.97,
+            "price": 400.69,
+            "prevClose": 401.12,
             "low52": 308.31,
             "high52": 435.5,
-            "pe": 40.94,
+            "pe": 39.95,
             "sector": "酒店集团"
           },
           {
@@ -4252,11 +4252,11 @@
             "market": "US",
             "subMarket": "美股",
             "currency": "$",
-            "price": 318.11,
-            "prevClose": 325.23,
+            "price": 311.02,
+            "prevClose": 318.11,
             "low52": 222.22,
             "high52": 356.39,
-            "pe": 18.27,
+            "pe": 18.4,
             "sector": "邮轮旅游"
           }
         ]
@@ -4288,28 +4288,17 @@
     },
     {
       "id": "rss_A股动态_2",
-      "time": "Fri, 27 Nov 2026",
-      "source": "证券之星",
+      "time": "Mon, 30 Nov 2026",
+      "source": "QQ News",
       "category": "A股动态",
-      "sentiment": "利多",
-      "title": "史诗级利好！A股，罕见暴涨_热门点击_热点报道 - 证券之星",
-      "summary": "史诗级利好！A股，罕见暴涨_热门点击_热点报道&nbsp;&nbsp;证券之星",
+      "sentiment": "中性",
+      "title": "别盲目追热点！倘若跨年行情到来，20万该怎么布局？ - QQ News",
+      "summary": "别盲目追热点！倘若跨年行情到来，20万该怎么布局？&nbsp;&nbsp;QQ News",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MZ2h5YjhRcE51UFVZUlE1UlpGTXFzVldRSWpsQWx1ekhFWVl4MUttZnhkeFlOQ2pSbHFJTzQxa1dfYks4b2VtS0lDZjJNVjk5SFc1SlNtelZGOTVNTXg3TFF3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03VnRENkdFeVpTeGxzMnZGU1BtLTRNanpQX1FrNGFxdHpoM2wwVFVjQjB5a1BrU2l0TGVsT2xXaWZKblRFZjhRSnloSjVJaTZTS3U4TzJR?oc=5"
     },
     {
       "id": "rss_美股宏观_0",
-      "time": "Tue, 22 Dec 2026",
-      "source": "东方财富",
-      "category": "美股宏观",
-      "sentiment": "中性",
-      "title": "美股纳指高开近0.8% 英伟达涨超2% - 东方财富",
-      "summary": "美股纳指高开近0.8% 英伟达涨超2%&nbsp;&nbsp;东方财富",
-      "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5GZXkyVUlLdnFRak5vT1dlRXdIbUUxdXZtVnhJN01WVzU1ck9VTWFTRXNjZnp1bDRBVGtFTW1HZkdUWlphckNYSzFNUE9aRDlyM2o4eGVTRGFnekVnaS12OA?oc=5"
-    },
-    {
-      "id": "rss_美股宏观_1",
       "time": "Tue, 22 Dec 2026",
       "source": "财联社",
       "category": "美股宏观",
@@ -4318,6 +4307,17 @@
       "summary": "美股收盘：芯片股重挫 纳指跌逾1%终结四连涨 英伟达信用评级遭下调&nbsp;&nbsp;财联社",
       "tickers": [],
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE04aFV5RTloaHEtMnV3M09TZ1VlalZkV0tlUGNPaUo2ajljeG44QWc4eV9Wd0UtejluZ3RaWmcxT0RqMDlKUmZHdA?oc=5"
+    },
+    {
+      "id": "rss_美股宏观_1",
+      "time": "Mon, 21 Dec 2026",
+      "source": "东方财富",
+      "category": "美股宏观",
+      "sentiment": "中性",
+      "title": "美股纳指低开1.6%，英伟达跌超7% - 东方财富",
+      "summary": "美股纳指低开1.6%，英伟达跌超7%&nbsp;&nbsp;东方财富",
+      "tickers": [],
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE43ZnBNb3NPMzlxazhPakFaVXNMOE1fb3k4Snk5RW5OYWdqdllCcEhBN0lScUFOcWduMGJRNGM1SEs0WTBqbVRhTmhGVHNLbzVibDdvRVRTR2J6ZEoyUVF6NA?oc=5"
     },
     {
       "id": "rss_美股宏观_2",
@@ -4343,14 +4343,14 @@
     },
     {
       "id": "rss_科技AI_1",
-      "time": "Tue, 22 Dec 2026",
-      "source": "美国之音",
+      "time": "Mon, 21 Dec 2026",
+      "source": "同花顺财经",
       "category": "科技AI",
-      "sentiment": "中性",
-      "title": "美国祭出“史上最严”对华芯片出口法规，台湾厂商为合规切割“灰色订单” - 美国之音",
-      "summary": "美国祭出“史上最严”对华芯片出口法规，台湾厂商为合规切割“灰色订单”&nbsp;&nbsp;美国之音",
+      "sentiment": "风险",
+      "title": "AI半导体暴跌砸出黄金坑! 美银预警触底前或再跌15%，2027年AI交易风向围绕三大算力瓶颈? - 同花顺财经",
+      "summary": "AI半导体暴跌砸出黄金坑! 美银预警触底前或再跌15%，2027年AI交易风向围绕三大算力瓶颈?&nbsp;&nbsp;同花顺财经",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNU2tXQ0YtaFRFZEdXYmV1bC1RcFhMOE5sMy1PTnZVdHZnb2hHUlN6YUx0blJtNXVtY3B0R29tZUZ5UW8wRFZFNVRIdmR0cTJsdFlxcE9oc2Q0aF82eGxXc3dhY3U4dWtaRjdPei1QVEJ2RHhwN3NvUE9JUUFFeEJqVXRIcmNxU2VrMmJaaExsdTNibjNCNjE2QmxuWlpVTl90aUk0WjNENmdONDBJekRrNC1fSmZVTDZFc01wSy11R1BROTdRa2ZqbnJpYzZidHFKWV9aUjF6OWJyUjNlelJkRWhkcXNtdU9TUFdnNHFtX2ZOaFXSAfYBQVVfeXFMTzRibXVFY1dxYUZ4M0V0RzRZcmNCMGhlY1BjV0xMNGJJdWNvMU82dFJ0dUVBeE1TMG1pNC1PM1REb210YmV4NGNVSTBXZTlNdUpSOEg1cW01V25TNDk0d0ZKM1F1b1B3anU4aGJ0elAtNWlUZTFMV0YyMnlmdWdyLWdUTF9CRWMxM0NJX0pjYUxfdVBGRm9NaVFjTk5pdmtMZmluVjZJRGpGUlczUmxTNUtYazdlYVBQUzZUdDdRaTAyU0hfUGlrQllaWkZxcGpXME9rcEllV1BGT0l6cEZDYTBUcTlodDBVQmpLRmMxSnB6TTMtZ3p3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53WW1LOWcwSWlfNTJ6Q0ZyZDZxMVQzd1dQenJwY2xYTDZFdXhNVUY4LVRlTmFJYjBWU0ZLVVVGRzN3QVMyVUFQQmhkWFJraDBkcTFNV2JyS2lxdUpDSlE?oc=5"
     },
     {
       "id": "rss_商品汇率_0",
@@ -4365,14 +4365,14 @@
     },
     {
       "id": "rss_商品汇率_1",
-      "time": "Tue, 22 Dec 2026",
-      "source": "黄金网",
+      "time": "Mon, 21 Dec 2026",
+      "source": "Mitrade",
       "category": "商品汇率",
-      "sentiment": "风险",
-      "title": "金价回落至近三周低点：高油价与美债收益率形成双重压制_金市直播 - 黄金网",
-      "summary": "金价回落至近三周低点：高油价与美债收益率形成双重压制_金市直播&nbsp;&nbsp;黄金网",
+      "sentiment": "利多",
+      "title": "【财经纵览】：10年期美债息率突破5%，WTI原油走强，黄金挫逾1%，标普四连涨、芯片股走弱 - Mitrade",
+      "summary": "【财经纵览】：10年期美债息率突破5%，WTI原油走强，黄金挫逾1%，标普四连涨、芯片股走弱&nbsp;&nbsp;Mitrade",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtdVRvbmROWUczM25RWnhIN2FUZVY0Y3RYRnJKT0hxRXZQdV9zWFNrS1JJd1VaZEhtcEY0WmFFYzhWR0pQRkR2Qmo5c3ZXY1hUbktpWmFCdTVwOTRKRlM0b2Zncnc0LTJpTGc?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9wZHNkcl92RGhNUk9wZlV0eVl4TGhSV2ZTRHlRODF6MlR6MU9kbVBuWXNIbS00MlcyZmlFZkwzUDJJRWtYdnJ0MHU0UHpUWE9rN28xeS0wV2FhMlc3OGM2clBYdTNlMlZtNk9TYk9fckdpeVhmWE01aw?oc=5"
     }
   ]
 }
