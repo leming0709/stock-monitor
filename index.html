@@ -1456,20 +1456,21 @@
       if (!hot) return;
       const buyT = +(hot.price * 0.95).toFixed(2);
       const sellT = +(hot.price * 1.12).toFixed(2);
-      const hist = Array(29).fill(hot.prevClose);
-      hist.push(hot.price);
+      const hist = (Array.isArray(hot.history) && hot.history.length >= 2)
+        ? hot.history.slice(-30)
+        : Array(29).fill(hot.prevClose).concat([hot.price]);
       state.stocks.unshift({
         symbol: hot.symbol,
         name: `${hot.name} (${hot.sector})`,
         currency: hot.currency,
         price: hot.price,
         prevClose: hot.prevClose,
-        ma60: hot.price,
-        ma200: hot.price,
+        ma60: typeof hot.ma60 === "number" ? hot.ma60 : hot.price,
+        ma200: typeof hot.ma200 === "number" ? hot.ma200 : hot.price,
         low52: hot.low52 || +(hot.price * 0.8).toFixed(2),
         high52: hot.high52 || +(hot.price * 1.25).toFixed(2),
         pe: hot.pe ?? null,
-        volRatio: null,
+        volRatio: typeof hot.volRatio === "number" ? hot.volRatio : null,
         earningsDays: null,
         buyTarget: buyT,
         sellTarget: sellT,
@@ -2416,23 +2417,69 @@
               }
             });
           }
-          if (Array.isArray(data.stocks) && data.stocks.length > 0) {
-            const cloudMap = new Map(data.stocks.map(s => [s.symbol, s]));
-            const merged = data.stocks.slice();
-            state.stocks.forEach(localS => {
-              if (!cloudMap.has(localS.symbol)) merged.push(localS);
+          // Preserve baseline PE if cloud batch omitted PE
+          const prevPeMap = new Map();
+          state.hotStocks.forEach(h => { if (h.pe != null) prevPeMap.set(h.symbol, h.pe); });
+          Object.values(state.industries || {}).forEach(inds => {
+            (inds || []).forEach(ind => {
+              (ind.stocks || []).forEach(st => { if (st.pe != null) prevPeMap.set(st.symbol, st.pe); });
             });
-            state.stocks = merged;
-          }
+          });
+          state.stocks.forEach(st => { if (st.pe != null) prevPeMap.set(st.symbol, st.pe); });
+
           if (Array.isArray(data.hot_stocks) && data.hot_stocks.length > 0) {
-            state.hotStocks = data.hot_stocks;
+            state.hotStocks = data.hot_stocks.map(h => Object.assign({}, h, {
+              pe: h.pe != null ? h.pe : (prevPeMap.get(h.symbol) ?? null)
+            }));
           }
           if (data.industries && typeof data.industries === "object") {
             ["JP_KR", "CN", "US"].forEach(k => {
               if (Array.isArray(data.industries[k]) && data.industries[k].length > 0) {
-                state.industries[k] = data.industries[k];
+                state.industries[k] = data.industries[k].map(ind => Object.assign({}, ind, {
+                  stocks: (ind.stocks || []).map(st => Object.assign({}, st, {
+                    pe: st.pe != null ? st.pe : (prevPeMap.get(st.symbol) ?? null)
+                  }))
+                }));
               }
             });
+          }
+
+          // Build lookup across all hot + industry stocks so locally-added stocks also get full 30-day K-line & indicators
+          const hotFullMap = new Map();
+          state.hotStocks.forEach(h => hotFullMap.set(h.symbol, h));
+          Object.values(state.industries || {}).forEach(inds => {
+            (inds || []).forEach(ind => {
+              (ind.stocks || []).forEach(st => hotFullMap.set(st.symbol, st));
+            });
+          });
+
+          if (Array.isArray(data.stocks) && data.stocks.length > 0) {
+            const cloudMap = new Map(data.stocks.map(s => [s.symbol, s]));
+            const merged = data.stocks.slice();
+            state.stocks.forEach(localS => {
+              if (!cloudMap.has(localS.symbol)) {
+                const enriched = hotFullMap.get(localS.symbol);
+                if (enriched) {
+                  merged.push(Object.assign({}, localS, {
+                    price: enriched.price,
+                    prevClose: enriched.prevClose,
+                    ma60: typeof enriched.ma60 === "number" ? enriched.ma60 : localS.ma60,
+                    ma200: typeof enriched.ma200 === "number" ? enriched.ma200 : localS.ma200,
+                    low52: enriched.low52 || localS.low52,
+                    high52: enriched.high52 || localS.high52,
+                    volRatio: typeof enriched.volRatio === "number" ? enriched.volRatio : localS.volRatio,
+                    pe: enriched.pe != null ? enriched.pe : localS.pe,
+                    history: (Array.isArray(enriched.history) && enriched.history.length >= 2)
+                      ? enriched.history.slice(-30)
+                      : localS.history
+                  }));
+                } else {
+                  merged.push(localS);
+                }
+              }
+            });
+            state.stocks = merged;
+            saveState();
           }
           if (Array.isArray(data.news) && data.news.length > 0) {
             state.news = data.news;

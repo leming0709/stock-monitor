@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhixinhao-pwa-v3-7";
+const CACHE_NAME = "zhixinhao-pwa-v3-8";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
