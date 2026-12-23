@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>智信号 · 股票买卖监控 PWA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-sky-500/30">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#0b1120]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <i data-lucide="radar" class="w-5 h-5 text-slate-950"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight text-white truncate">智信号 · 股票监控</h1>
+          <p id="header-timestamp" class="text-[11px] text-slate-400 truncate">行情基准：2026-12-22 美东盘中</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-export-top" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>导出配置</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-4">
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slate-400 font-medium">买入机会</div>
+          <div id="kpi-buy" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</div>
+          <div class="text-[10px] text-emerald-400/70 mt-0.5">评分 ≥ 60</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slate-400 font-medium">观望等待</div>
+          <div id="kpi-hold" class="text-2xl font-extrabold text-slate-200 mt-0.5">0</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">评分 41–59</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div class="text-[11px] text-slate-400 font-medium">卖出/止盈</div>
+          <div id="kpi-sell" class="text-2xl font-extrabold text-rose-400 mt-0.5">0</div>
+          <div class="text-[10px] text-rose-400/70 mt-0.5">评分 ≤ 40</div>
+        </div>
+      </div>
+
+      <!-- Filter Pills & Sort -->
+      <div class="flex items-center justify-between gap-2">
+        <div id="filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <button type="button" data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-slate-950 transition shrink-0">全部</button>
+          <button type="button" data-filter="buy" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">买入机会</button>
+          <button type="button" data-filter="sell" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">卖出机会</button>
+          <button type="button" data-filter="hold" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">观望</button>
+        </div>
+        <select id="sort-select" aria-label="排序方式" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500 shrink-0">
+          <option value="score-desc">按买入机会排序</option>
+          <option value="score-asc">按卖出机会排序</option>
+          <option value="change-asc">按日跌幅排序</option>
+          <option value="symbol">按代码排序</option>
+        </select>
+      </div>
+
+      <!-- Watchlist Cards -->
+      <div id="stock-list" class="space-y-3"></div>
+
+      <!-- Subtle Disclaimer -->
+      <p class="text-[11px] text-slate-500 text-center pt-1">
+        信号基于目标价、MA20、RSI(14) 与 52 周区间规则自动计算，仅作决策辅助，不构成投资建议。
+      </p>
+    </section>
+
+    <!-- TAB 2: RULES & WATCHLIST -->
+    <section id="view-rules" class="hidden space-y-4">
+      <!-- Global Rule Toggles -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">买卖信号判定维度</h2>
+            <p class="text-xs text-slate-400 mt-0.5">开启或关闭对应因子，看板评分实时重算</p>
+          </div>
+          <span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-medium">实时生效</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">目标买/卖价触发</div>
+              <div class="text-[11px] text-slate-400">触及或接近预设价格 (±28分)</div>
+            </div>
+            <input type="checkbox" id="rule-target" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">MA20 均线偏离</div>
+              <div class="text-[11px] text-slate-400">回踩或远离 20 日均线 (±15分)</div>
+            </div>
+            <input type="checkbox" id="rule-ma20" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">RSI(14) 超买超卖</div>
+              <div class="text-[11px] text-slate-400">动量强弱区间判定 (±18分)</div>
+            </div>
+            <input type="checkbox" id="rule-rsi" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">52 周价格分位</div>
+              <div class="text-[11px] text-slate-400">年内相对低位/高位 (±10分)</div>
+            </div>
+            <input type="checkbox" id="rule-range52" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+        </div>
+      </div>
+
+      <!-- Add New Stock Form -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">添加自选监控标的</h2>
+        <form id="add-stock-form" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="in-symbol" class="block text-[11px] text-slate-400 mb-1">股票代码 *</label>
+            <input id="in-symbol" type="text" required placeholder="如 AAPL / 600519.SS" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500 uppercase" />
+          </div>
+          <div>
+            <label for="in-name" class="block text-[11px] text-slate-400 mb-1">标的名称 *</label>
+            <input id="in-name" type="text" required placeholder="如 Apple / 贵州茅台" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="in-price" class="block text-[11px] text-slate-400 mb-1">当前参考价 *</label>
+            <input id="in-price" type="number" step="0.01" min="0.01" required placeholder="如 235.50" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="in-buy" class="block text-[11px] text-slate-400 mb-1">目标买价 *</label>
+            <input id="in-buy" type="number" step="0.01" min="0.01" required placeholder="跌到此价提醒买入" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="in-sell" class="block text-[11px] text-slate-400 mb-1">目标卖价 *</label>
+            <input id="in-sell" type="number" step="0.01" min="0.01" required placeholder="涨到此价提醒止盈" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-rose-500" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>加入监控</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Manage Existing Watchlist -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white">当前监控列表</h2>
+          <div class="flex items-center gap-2">
+            <button id="btn-import-open" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700 transition">导入 JSON</button>
+            <button id="btn-reset-default" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-400 border border-slate-700 transition">恢复默认</button>
+          </div>
+        </div>
+        <div id="manage-list" class="divide-y divide-slate-800/80"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANDROID PWA & CLOUD PUSH DEPLOY -->
+    <section id="view-deploy" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400"></i>
+          <h2 class="text-sm font-bold text-white">安卓手机安装为桌面 App（PWA）</h2>
+        </div>
+        <ol class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+          <li class="flex gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0">1</span>
+            <span>将配套压缩包 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">stock_monitor_pwa_cloud.zip</code> 解压并上传到你的免费 GitHub 仓库，在仓库 <b>Settings → Pages</b> 中开启 GitHub Pages（选择 main 分支根目录）。</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0">2</span>
+            <span>用安卓手机自带的 <b>Chrome</b> 或 <b>Edge</b> 浏览器打开生成的网址（例如 <code class="text-slate-200">https://你的用户名.github.io/仓库名/</code>）。</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0">3</span>
+            <span>点击浏览器右上角 <b>⋮ 菜单 → 添加到主屏幕 → 安装</b>，桌面即出现独立图标，全屏无地址栏运行。</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Push Channel Configurator -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-5 h-5 text-sky-400"></i>
+            <h2 class="text-sm font-bold text-white">免费云端定时推送配置</h2>
+          </div>
+          <span class="text-[11px] text-slate-400">GitHub Actions</span>
+        </div>
+        <p class="text-xs text-slate-400">选择你在安卓手机上接收买卖信号提醒的方式，下面会自动给出需要填入 GitHub Secrets 的变量名：</p>
+        <div id="push-channel-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-channel="pushplus" class="push-btn px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition">PushPlus 微信</button>
+          <button type="button" data-channel="feishu" class="push-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">飞书机器人</button>
+          <button type="button" data-channel="dingtalk" class="push-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">钉钉机器人</button>
+          <button type="button" data-channel="telegram" class="push-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Telegram</button>
+        </div>
+        <div id="push-channel-guide" class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 text-xs text-slate-300 space-y-2"></div>
+      </div>
+
+      <!-- Live Push Preview -->
+      <div class="glass-card rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-white">手机推送通知预览（基于当前信号）</h3>
+          <button id="btn-copy-alert" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 font-medium">复制消息文本</button>
+        </div>
+        <pre id="push-preview-box" class="rounded-xl bg-slate-950 border border-slate-800 p-3 text-[11px] text-slate-200 whitespace-pre-wrap leading-relaxed font-mono"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0b1120]/95 backdrop-blur-lg border-t border-slate-800">
+    <div class="max-w-3xl mx-auto grid grid-cols-3 h-16">
+      <button type="button" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-sky-400 font-semibold transition">
+        <i data-lucide="activity" class="w-5 h-5"></i>
+        <span class="text-[11px]">监控看板</span>
+      </button>
+      <button type="button" data-tab="rules" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        <span class="text-[11px]">规则与自选</span>
+      </button>
+      <button type="button" data-tab="deploy" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <i data-lucide="smartphone" class="w-5 h-5"></i>
+        <span class="text-[11px]">手机与推送</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Stock Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-xl bg-slate-900 border border-slate-700/80 rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="m-symbol" class="text-xl font-extrabold text-white"></h3>
+            <span id="m-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+          </div>
+          <p id="m-name" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <button id="m-close" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="关闭详情">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Price + Change -->
+      <div class="flex items-baseline justify-between bg-slate-950/60 rounded-2xl p-3.5 border border-slate-800">
+        <div>
+          <div class="text-[11px] text-slate-400">当前监控价</div>
+          <div id="m-price" class="text-2xl font-extrabold text-white"></div>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] text-slate-400">日涨跌幅 / 综合评分</div>
+          <div class="flex items-center justify-end gap-2 mt-0.5">
+            <span id="m-change" class="text-sm font-bold"></span>
+            <span id="m-score" class="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 font-semibold"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="bg-slate-950/60 rounded-2xl p-3 border border-slate-800">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-300">近 30 个交易日走势与 MA20</span>
+          <span class="text-[11px] text-slate-400">蓝线: 收盘价 · 橙虚线: MA20</span>
+        </div>
+        <div class="relative h-52">
+          <canvas id="detail-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Indicators Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">MA20 均线</div>
+          <div id="m-ma20" class="text-sm font-bold text-white mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">RSI(14)</div>
+          <div id="m-rsi" class="text-sm font-bold text-white mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">距目标买价</div>
+          <div id="m-buy-dist" class="text-sm font-bold mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">52周分位</div>
+          <div id="m-pos52" class="text-sm font-bold text-white mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Triggered Reasons -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-semibold text-slate-300">信号触发依据</div>
+        <div id="m-reasons" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Quick Target Edit & Price Simulator -->
+      <div class="bg-slate-950/70 rounded-2xl p-3.5 border border-slate-800 space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="m-edit-buy" class="block text-[11px] text-emerald-400 mb-1">目标买价</label>
+            <input id="m-edit-buy" type="number" step="0.01" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="m-edit-sell" class="block text-[11px] text-rose-400 mb-1">目标卖价</label>
+            <input id="m-edit-sell" type="number" step="0.01" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-rose-500" />
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">行情压力测试（拖动模拟价格变动）</span>
+            <span id="m-sim-label" class="text-sky-400 font-semibold">实时基准价</span>
+          </div>
+          <input id="m-sim-slider" type="range" min="-15" max="15" step="0.5" value="0" class="w-full" />
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button id="m-reset-sim" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">重置模拟</button>
+          <button id="m-save-targets" type="button" class="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">保存目标价</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import/Export Modal -->
+  <div id="json-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="json-modal-title" class="text-sm font-bold text-white">导出 watchlist.json</h3>
+        <button id="json-close" type="button" class="p-1.5 rounded-lg bg-slate-800 text-slate-300" aria-label="关闭">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="json-modal-desc" class="text-xs text-slate-400"></p>
+      <textarea id="json-textarea" rows="10" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-emerald-300 font-mono focus:outline-none focus:border-sky-500"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="json-action-secondary" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">下载文件</button>
+        <button id="json-action-primary" type="button" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">复制内容</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-slate-800 border border-slate-600 text-xs font-medium text-white shadow-xl"></div>
+
+  <script>
+    // Grounded 30-session market data (2026-11-10 to 2026-12-22, Google Finance)
+    const DATES_30 = [
+      "11-10","11-11","11-12","11-13","11-16","11-17","11-18","11-19","11-20","11-23",
+      "11-24","11-25","11-27","11-30","12-01","12-02","12-03","12-04","12-07","12-08",
+      "12-09","12-10","12-11","12-14","12-15","12-16","12-17","12-18","12-21","12-22"
+    ];
+
+    const DEFAULT_STOCKS = [
+      {
+        symbol: "QQQ",
+        name: "Invesco QQQ Trust (纳指100 ETF)",
+        currency: "$",
+        price: 667.64,
+        prevClose: 677.99,
+        low52: 555.60,
+        high52: 762.86,
+        buyTarget: 645.00,
+        sellTarget: 710.00,
+        rsiBuy: 35,
+        rsiSell: 70,
+        history: [674.76,690.38,688.17,679.89,661.75,656.95,659.51,645.04,608.45,651.03,638.10,633.93,651.01,658.15,670.01,666.26,672.16,654.41,644.16,649.73,653.69,632.60,640.57,631.80,626.53,638.94,667.39,677.90,677.99,667.64]
+      },
+      {
+        symbol: "NVDA",
+        name: "NVIDIA Corp (英伟达)",
+        currency: "$",
+        price: 136.00,
+        prevClose: 141.44,
+        low52: 118.25,
+        high52: 243.37,
+        buyTarget: 130.00,
+        sellTarget: 165.00,
+        rsiBuy: 35,
+        rsiSell: 70,
+        history: [168.89,173.73,166.19,162.85,156.14,155.46,150.96,145.98,125.53,165.05,155.38,149.30,150.72,152.55,156.67,151.72,150.57,138.81,130.87,129.86,132.82,125.57,127.53,123.62,119.22,123.28,137.77,141.22,141.44,136.00]
+      },
+      {
+        symbol: "VOO",
+        name: "Vanguard S&P 500 ETF (标普500)",
+        currency: "$",
+        price: 669.82,
+        prevClose: 672.50,
+        low52: 578.46,
+        high52: 718.47,
+        buyTarget: 650.00,
+        sellTarget: 705.00,
+        rsiBuy: 35,
+        rsiSell: 70,
+        history: [689.50,698.35,696.00,693.38,680.26,673.19,671.31,658.01,635.54,663.91,660.71,658.87,670.13,672.84,679.33,679.17,679.48,669.37,662.89,665.88,666.08,646.73,648.43,641.02,633.02,639.83,660.95,670.70,672.50,669.82]
+      },
+      {
+        symbol: "BRK.B",
+        name: "Berkshire Hathaway B (伯克希尔B)",
+        currency: "$",
+        price: 581.66,
+        prevClose: 577.74,
+        low52: 464.01,
+        high52: 596.92,
+        buyTarget: 560.00,
+        sellTarget: 595.00,
+        rsiBuy: 35,
+        rsiSell: 70,
+        history: [583.34,588.24,589.83,592.94,592.85,586.76,574.62,572.04,570.00,572.36,577.21,579.32,580.79,574.12,573.72,575.96,574.46,581.95,576.28,577.37,571.49,563.55,560.72,561.38,554.25,558.17,566.62,576.17,577.74,581.66]
+      },
+      {
+        symbol: "GLD",
+        name: "SPDR Gold Trust (黄金 ETF)",
+        currency: "$",
+        price: 330.23,
+        prevClose: 331.29,
+        low52: 313.96,
+        high52: 514.17,
+        buyTarget: 325.00,
+        sellTarget: 365.00,
+        rsiBuy: 35,
+        rsiSell: 70,
+        history: [369.36,365.17,354.89,355.45,352.93,352.48,341.19,335.18,322.87,333.02,325.45,327.45,334.40,332.15,330.62,335.41,342.82,346.91,346.38,344.61,352.71,338.14,340.79,335.36,339.13,335.09,339.19,333.99,331.29,330.23]
+      }
+    ];
+
+    const PUSH_GUIDES = {
+      pushplus: {
+        title: "PushPlus 微信推送（安卓最省心，免装额外 App）",
+        steps: [
+          "关注「PushPlus 推送加」公众号并获取你的专属 Token（免费版每天支持 200 条）。",
+          "在 GitHub 仓库依次进入 Settings → Secrets and variables → Actions → New repository secret。",
+          "添加变量名：PUSHPLUS_TOKEN，值填入刚才复制的 Token。"
+        ]
+      },
+      feishu: {
+        title: "飞书自定义机器人 Webhook",
+        steps: [
+          "在飞书手机端新建一个仅包含你自己的群，群设置 → 群机器人 → 添加自定义机器人。",
+          "复制生成的 Webhook 地址（以 https://open.feishu.cn/open-apis/bot/v2/hook/... 开头）。",
+          "在 GitHub Actions Secrets 中添加变量名：FEISHU_WEBHOOK，值填入该地址。"
+        ]
+      },
+      dingtalk: {
+        title: "钉钉自定义机器人 Webhook",
+        steps: [
+          "在钉钉建单人群，群设置 → 智能群助手 → 添加自定义机器人，安全设置勾选自定义关键词「信号」。",
+          "复制 Webhook 地址。",
+          "在 GitHub Actions Secrets 中添加变量名：DINGTALK_WEBHOOK，值填入该地址。"
+        ]
+      },
+      telegram: {
+        title: "Telegram Bot 推送",
+        steps: [
+          "在 Telegram 找 @BotFather 发送 /newbot 创建机器人并获得 Bot Token。",
+          "向 @userinfobot 发消息获取你的 Chat ID。",
+          "在 GitHub Actions Secrets 中分别添加 TELEGRAM_BOT_TOKEN 与 TELEGRAM_CHAT_ID。"
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "zhixinhao_stock_monitor_v1";
+    let state = {
+      stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
+      rules: { target: true, ma20: true, rsi: true, range52: true },
+      filter: "all",
+      sort: "score-desc",
+      activeTab: "dashboard",
+      activeChannel: "pushplus",
+      selectedSymbol: null,
+      simOffsetPct: 0,
+      jsonMode: "export"
+    };
+
+    let detailChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.stocks) && parsed.stocks.length > 0) {
+            state.stocks = parsed.stocks;
+          }
+          if (parsed.rules) {
+            state.rules = Object.assign({}, state.rules, parsed.rules);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stocks: state.stocks,
+          rules: state.rules
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制到剪贴板")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已复制到剪贴板");
+      } catch (e) {
+        showToast("复制失败，请手动全选复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Technical calculations
+    function calcSMA(arr, period) {
+      if (!arr || arr.length === 0) return 0;
+      const slice = arr.slice(-Math.min(period, arr.length));
+      return slice.reduce((a, b) => a + b, 0) / slice.length;
+    }
+
+    function calcRSI(arr, period = 14) {
+      if (!arr || arr.length < 2) return 50;
+      const len = Math.min(period, arr.length - 1);
+      let gains = 0, losses = 0;
+      for (let i = arr.length - len; i < arr.length; i++) {
+        const diff = arr[i] - arr[i - 1];
+        if (diff > 0) gains += diff;
+        else losses += Math.abs(diff);
+      }
+      const avgGain = gains / len;
+      const avgLoss = losses / len;
+      if (avgLoss === 0) return avgGain === 0 ? 50 : 100;
+      const rs = avgGain / avgLoss;
+      return 100 - (100 / (1 + rs));
+    }
+
+    function evaluateStock(stock, overridePrice = null) {
+      const price = overridePrice !== null ? overridePrice : stock.price;
+      const hist = Array.isArray(stock.history) && stock.history.length > 0
+        ? stock.history.slice(0, -1).concat([price])
+        : [price];
+      const ma5 = calcSMA(hist, 5);
+      const ma20 = calcSMA(hist, 20);
+      const rsi = calcRSI(hist, 14);
+      const dailyPct = stock.prevClose > 0 ? ((price - stock.prevClose) / stock.prevClose) * 100 : 0;
+      const rangeSpan = Math.max(stock.high52 - stock.low52, 0.01);
+      const pos52 = Math.min(1, Math.max(0, (price - stock.low52) / rangeSpan));
+
+      let score = 50;
+      const reasons = [];
+
+      if (state.rules.target) {
+        if (price <= stock.buyTarget) {
+          score += 28;
+          reasons.push({ text: "触及目标买价", type: "buy" });
+        } else if (price <= stock.buyTarget * 1.03) {
+          score += 14;
+          reasons.push({ text: "接近买价区间", type: "buy" });
+        } else if (price >= stock.sellTarget) {
+          score -= 28;
+          reasons.push({ text: "触及目标卖价", type: "sell" });
+        } else if (price >= stock.sellTarget * 0.97) {
+          score -= 14;
+          reasons.push({ text: "接近止盈区间", type: "sell" });
+        }
+      }
+
+      if (state.rules.ma20 && ma20 > 0) {
+        const dev = (price - ma20) / ma20;
+        if (dev <= -0.04) {
+          score += 15;
+          reasons.push({ text: "深度低于 MA20", type: "buy" });
+        } else if (dev <= -0.015) {
+          score += 7;
+          reasons.push({ text: "回踩 MA20 下方", type: "buy" });
+        } else if (dev >= 0.05) {
+          score -= 15;
+          reasons.push({ text: "显著高于 MA20", type: "sell" });
+        } else if (dev >= 0.025) {
+          score -= 7;
+          reasons.push({ text: "短线偏离均线", type: "sell" });
+        }
+      }
+
+      if (state.rules.rsi) {
+        const rBuy = stock.rsiBuy || 35;
+        const rSell = stock.rsiSell || 70;
+        if (rsi <= rBuy) {
+          score += 18;
+          reasons.push({ text: `RSI 超卖 (${rsi.toFixed(0)})`, type: "buy" });
+        } else if (rsi <= rBuy + 8) {
+          score += 8;
+          reasons.push({ text: `RSI 偏低 (${rsi.toFixed(0)})`, type: "buy" });
+        } else if (rsi >= rSell) {
+          score -= 18;
+          reasons.push({ text: `RSI 超买 (${rsi.toFixed(0)})`, type: "sell" });
+        } else if (rsi >= rSell - 8) {
+          score -= 8;
+          reasons.push({ text: `RSI 偏热 (${rsi.toFixed(0)})`, type: "sell" });
+        }
+      }
+
+      if (state.rules.range52) {
+        if (pos52 <= 0.25) {
+          score += 10;
+          reasons.push({ text: "52周低位区间", type: "buy" });
+        } else if (pos52 >= 0.85) {
+          score -= 10;
+          reasons.push({ text: "52周高位区间", type: "sell" });
+        }
+      }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+      if (reasons.length === 0) {
+        reasons.push({ text: "区间震荡 · 暂无明显触发", type: "hold" });
+      }
+
+      let label = "观望", category = "hold", badgeClass = "bg-slate-700/80 text-slate-200", barClass = "bg-slate-400";
+      if (score >= 75) {
+        label = "强买入"; category = "buy"; badgeClass = "bg-emerald-500 text-slate-950"; barClass = "bg-emerald-400";
+      } else if (score >= 60) {
+        label = "关注买入"; category = "buy"; badgeClass = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"; barClass = "bg-emerald-400";
+      } else if (score <= 25) {
+        label = "强卖出"; category = "sell"; badgeClass = "bg-rose-500 text-white"; barClass = "bg-rose-400";
+      } else if (score <= 40) {
+        label = "关注卖出"; category = "sell"; badgeClass = "bg-rose-500/20 text-rose-300 border border-rose-500/40"; barClass = "bg-rose-400";
+      }
+
+      const buyDistPct = stock.buyTarget > 0 ? ((price - stock.buyTarget) / stock.buyTarget) * 100 : 0;
+      const sellDistPct = stock.sellTarget > 0 ? ((stock.sellTarget - price) / price) * 100 : 0;
+
+      return {
+        stock, price, dailyPct, ma5, ma20, rsi, pos52, score, label, category, badgeClass, barClass, reasons, buyDistPct, sellDistPct, hist
+      };
+    }
+
+    function renderAll() {
+      const evaluated = state.stocks.map(s => evaluateStock(s));
+
+      // KPIs
+      const buyCount = evaluated.filter(e => e.category === "buy").length;
+      const holdCount = evaluated.filter(e => e.category === "hold").length;
+      const sellCount = evaluated.filter(e => e.category === "sell").length;
+      document.getElementById("kpi-buy").textContent = buyCount;
+      document.getElementById("kpi-hold").textContent = holdCount;
+      document.getElementById("kpi-sell").textContent = sellCount;
+
+      // Filter & Sort
+      let list = evaluated.filter(e => state.filter === "all" || e.category === state.filter);
+      if (state.sort === "score-desc") list.sort((a, b) => b.score - a.score);
+      else if (state.sort === "score-asc") list.sort((a, b) => a.score - b.score);
+      else if (state.sort === "change-asc") list.sort((a, b) => a.dailyPct - b.dailyPct);
+      else if (state.sort === "symbol") list.sort((a, b) => a.stock.symbol.localeCompare(b.stock.symbol));
+
+      const container = document.getElementById("stock-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">当前筛选条件下暂无标的，可切换「全部」或调整策略阈值。</div>`;
+      } else {
+        container.innerHTML = list.map(item => {
+          const chgSign = item.dailyPct >= 0 ? "+" : "";
+          const chgColor = item.dailyPct >= 0 ? "text-emerald-400" : "text-rose-400";
+          const tagsHtml = item.reasons.slice(0, 3).map(r => {
+            const cls = r.type === "buy" ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20"
+              : r.type === "sell" ? "bg-rose-500/10 text-rose-300 border-rose-500/20"
+              : "bg-slate-800 text-slate-400 border-slate-700";
+            return `<span class="px-2 py-0.5 rounded-md text-[10px] border ${cls}">${r.text}</span>`;
+          }).join("");
+
+          return `
+            <article data-open-symbol="${item.stock.symbol}" class="stock-card glass-card rounded-2xl p-4 cursor-pointer transition active:scale-[0.99]">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-extrabold text-white tracking-tight">${item.stock.symbol}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${item.badgeClass}">${item.label}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.stock.name}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-base font-extrabold text-white">${item.stock.currency || "$"}${item.price.toFixed(2)}</div>
+                  <div class="text-xs font-semibold ${chgColor}">${chgSign}${item.dailyPct.toFixed(2)}%</div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-center gap-2.5">
+                <div class="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full ${item.barClass} transition-all duration-300" style="width:${item.score}%"></div>
+                </div>
+                <span class="text-[11px] font-bold text-slate-300 shrink-0">${item.score} 分</span>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                <div class="text-[10px] text-slate-400">
+                  买 ${item.stock.buyTarget} / 卖 ${item.stock.sellTarget}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderManageList();
+      renderPushPreview(evaluated);
+      renderPushGuide();
+      syncRuleCheckboxes();
+    }
+
+    function renderManageList() {
+      const wrap = document.getElementById("manage-list");
+      wrap.innerHTML = state.stocks.map(s => `
+        <div class="py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white">${s.symbol} <span class="font-normal text-slate-400">${s.name}</span></div>
+            <div class="text-[11px] text-slate-400 mt-0.5">现价 ${s.currency || "$"}${s.price.toFixed(2)} · 买目标 ${s.buyTarget} · 卖目标 ${s.sellTarget}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-edit-sym="${s.symbol}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-sky-300">调价</button>
+            <button type="button" data-del-sym="${s.symbol}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-[11px] text-rose-400">删除</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPushGuide() {
+      const g = PUSH_GUIDES[state.activeChannel];
+      const box = document.getElementById("push-channel-guide");
+      box.innerHTML = `
+        <div class="font-bold text-white">${g.title}</div>
+        <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+          ${g.steps.map(st => `<li>${st}</li>`).join("")}
+        </ol>
+      `;
+    }
+
+    function renderPushPreview(evaluated) {
+      const triggered = evaluated.filter(e => e.category !== "hold");
+      const lines = ["【智信号 · 股票买卖提醒】", "检测时间：2026-12-22 盘中快照", ""];
+      if (triggered.length === 0) {
+        lines.push("当前自选标的全部处于观望区间，无买卖信号触发。");
+      } else {
+        triggered.forEach(t => {
+          const icon = t.category === "buy" ? "🟢" : "🔴";
+          lines.push(`${icon} ${t.stock.symbol} [${t.label} · ${t.score}分]`);
+          lines.push(`   现价: ${t.stock.currency || "$"}${t.price.toFixed(2)} | MA20: ${t.ma20.toFixed(2)} | RSI: ${t.rsi.toFixed(1)}`);
+          lines.push(`   依据: ${t.reasons.map(r => r.text).join("、")}`);
+        });
+      }
+      document.getElementById("push-preview-box").textContent = lines.join("\n");
+    }
+
+    function syncRuleCheckboxes() {
+      document.getElementById("rule-target").checked = !!state.rules.target;
+      document.getElementById("rule-ma20").checked = !!state.rules.ma20;
+      document.getElementById("rule-rsi").checked = !!state.rules.rsi;
+      document.getElementById("rule-range52").checked = !!state.rules.range52;
+    }
+
+    // Detail Modal
+    function openDetailModal(symbol) {
+      const stock = state.stocks.find(s => s.symbol === symbol);
+      if (!stock) return;
+      state.selectedSymbol = symbol;
+      state.simOffsetPct = 0;
+      document.getElementById("m-sim-slider").value = "0";
+      document.getElementById("m-edit-buy").value = stock.buyTarget;
+      document.getElementById("m-edit-sell").value = stock.sellTarget;
+      updateDetailModalView();
+
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function updateDetailModalView() {
+      const stock = state.stocks.find(s => s.symbol === state.selectedSymbol);
+      if (!stock) return;
+      const simPrice = +(stock.price * (1 + state.simOffsetPct / 100)).toFixed(2);
+      const ev = evaluateStock(stock, simPrice);
+
+      document.getElementById("m-symbol").textContent = stock.symbol;
+      document.getElementById("m-name").textContent = stock.name;
+      const badge = document.getElementById("m-badge");
+      badge.textContent = ev.label;
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${ev.badgeClass}`;
+
+      document.getElementById("m-price").textContent = `${stock.currency || "$"}${ev.price.toFixed(2)}`;
+      const chgEl = document.getElementById("m-change");
+      chgEl.textContent = `${ev.dailyPct >= 0 ? "+" : ""}${ev.dailyPct.toFixed(2)}%`;
+      chgEl.className = `text-sm font-bold ${ev.dailyPct >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+      document.getElementById("m-score").textContent = `评分 ${ev.score}/100`;
+
+      document.getElementById("m-ma20").textContent = ev.ma20.toFixed(2);
+      document.getElementById("m-rsi").textContent = ev.rsi.toFixed(1);
+      const buyDistEl = document.getElementById("m-buy-dist");
+      buyDistEl.textContent = `${ev.buyDistPct >= 0 ? "+" : ""}${ev.buyDistPct.toFixed(1)}%`;
+      buyDistEl.className = `text-sm font-bold mt-0.5 ${ev.buyDistPct <= 3 ? "text-emerald-400" : "text-slate-200"}`;
+      document.getElementById("m-pos52").textContent = `${Math.round(ev.pos52 * 100)}%`;
+
+      document.getElementById("m-sim-label").textContent = state.simOffsetPct === 0
+        ? "实时基准价"
+        : `模拟 ${state.simOffsetPct > 0 ? "+" : ""}${state.simOffsetPct}% (${ev.price.toFixed(2)})`;
+
+      document.getElementById("m-reasons").innerHTML = ev.reasons.map(r => {
+        const cls = r.type === "buy" ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+          : r.type === "sell" ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+          : "bg-slate-800 text-slate-300 border-slate-700";
+        return `<span class="px-2.5 py-1 rounded-lg text-xs border ${cls}">${r.text}</span>`;
+      }).join("");
+
+      renderDetailChart(ev);
+    }
+
+    function renderDetailChart(ev) {
+      const ctx = document.getElementById("detail-chart").getContext("2d");
+      if (detailChartInstance) detailChartInstance.destroy();
+
+      const series = ev.hist;
+      const labels = series.length === DATES_30.length
+        ? DATES_30
+        : series.map((_, idx) => `T-${series.length - 1 - idx}`);
+
+      const ma20Series = series.map((_, idx) => {
+        const start = Math.max(0, idx - 19);
+        const slice = series.slice(start, idx + 1);
+        return +(slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(2);
+      });
+
+      detailChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "收盘价",
+              data: series,
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56, 189, 248, 0.12)",
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              fill: true,
+              tension: 0.25
+            },
+            {
+              label: "MA20",
+              data: ma20Series,
+              borderColor: "#f59e0b",
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointRadius: 0,
+              fill: false,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#0f172a",
+              borderColor: "#334155",
+              borderWidth: 1,
+              titleColor: "#94a3b8",
+              bodyColor: "#f8fafc"
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#64748b", maxTicksLimit: 6, font: { size: 10 } }
+            },
+            y: {
+              grid: { color: "rgba(148,163,184,0.08)" },
+              ticks: { color: "#64748b", font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      state.selectedSymbol = null;
+    }
+
+    // Export / Import JSON
+    function buildWatchlistJson() {
+      const payload = {
+        rules: state.rules,
+        watchlist: state.stocks.map(s => ({
+          symbol: s.symbol,
+          name: s.name,
+          buy_target: s.buyTarget,
+          sell_target: s.sellTarget,
+          rsi_buy: s.rsiBuy || 35,
+          rsi_sell: s.rsiSell || 70
+        }))
+      };
+      return JSON.stringify(payload, null, 2);
+    }
+
+    function openJsonModal(mode) {
+      state.jsonMode = mode;
+      const modal = document.getElementById("json-modal");
+      const title = document.getElementById("json-modal-title");
+      const desc = document.getElementById("json-modal-desc");
+      const ta = document.getElementById("json-textarea");
+      const btnPri = document.getElementById("json-action-primary");
+      const btnSec = document.getElementById("json-action-secondary");
+
+      if (mode === "export") {
+        title.textContent = "导出 config/watchlist.json";
+        desc.textContent = "复制或下载后，替换 GitHub 仓库里的 config/watchlist.json，云端定时推送即自动同步你的自选与目标价。";
+        ta.value = buildWatchlistJson();
+        ta.readOnly = true;
+        btnPri.textContent = "复制配置";
+        btnSec.textContent = "下载 JSON";
+        btnSec.classList.remove("hidden");
+      } else {
+        title.textContent = "导入 watchlist.json 配置";
+        desc.textContent = "粘贴之前导出的 JSON 配置，将更新你的规则开关与目标价。";
+        ta.value = "";
+        ta.readOnly = false;
+        btnPri.textContent = "确认导入";
+        btnSec.classList.add("hidden");
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeJsonModal() {
+      const modal = document.getElementById("json-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Event Wiring
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        state.activeTab = tab;
+        ["dashboard", "rules", "deploy"].forEach(t => {
+          document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        document.querySelectorAll(".nav-btn").forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.classList.toggle("text-sky-400", active);
+          b.classList.toggle("font-semibold", active);
+          b.classList.toggle("text-slate-400", !active);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("filter-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll(".filter-pill").forEach(p => {
+        const active = p.dataset.filter === state.filter;
+        p.className = active
+          ? "filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-slate-950 transition shrink-0"
+          : "filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0";
+      });
+      renderAll();
+    });
+
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("stock-list").addEventListener("click", (e) => {
+      const card = e.target.closest(".stock-card");
+      if (!card) return;
+      openDetailModal(card.dataset.openSymbol);
+    });
+
+    document.getElementById("manage-list").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-sym]");
+      if (editBtn) {
+        openDetailModal(editBtn.dataset.editSym);
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-sym]");
+      if (delBtn) {
+        const sym = delBtn.dataset.delSym;
+        if (state.stocks.length <= 1) {
+          showToast("至少保留 1 只监控标的");
+          return;
+        }
+        state.stocks = state.stocks.filter(s => s.symbol !== sym);
+        saveState();
+        renderAll();
+        showToast(`已移除 ${sym}`);
+      }
+    });
+
+    ["target", "ma20", "rsi", "range52"].forEach(key => {
+      document.getElementById(`rule-${key}`).addEventListener("change", (e) => {
+        state.rules[key] = e.target.checked;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById("add-stock-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sym = document.getElementById("in-symbol").value.trim().toUpperCase();
+      const name = document.getElementById("in-name").value.trim();
+      const price = parseFloat(document.getElementById("in-price").value);
+      const buy = parseFloat(document.getElementById("in-buy").value);
+      const sell = parseFloat(document.getElementById("in-sell").value);
+      if (!sym || !name || isNaN(price) || isNaN(buy) || isNaN(sell)) return;
+      if (state.stocks.some(s => s.symbol === sym)) {
+        showToast(`${sym} 已在监控列表中`);
+        return;
+      }
+      const currency = sym.endsWith(".SS") || sym.endsWith(".SZ") ? "¥" : sym.endsWith(".HK") ? "HK$" : "$";
+      state.stocks.unshift({
+        symbol: sym,
+        name,
+        currency,
+        price,
+        prevClose: price,
+        low52: +(Math.min(price, buy) * 0.85).toFixed(2),
+        high52: +(Math.max(price, sell) * 1.15).toFixed(2),
+        buyTarget: buy,
+        sellTarget: sell,
+        rsiBuy: 35,
+        rsiSell: 70,
+        history: Array(20).fill(price)
+      });
+      saveState();
+      renderAll();
+      e.target.reset();
+      showToast(`已添加 ${sym} 到监控列表`);
+    });
+
+    document.getElementById("btn-reset-default").addEventListener("click", () => {
+      state.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
+      state.rules = { target: true, ma20: true, rsi: true, range52: true };
+      saveState();
+      renderAll();
+      showToast("已恢复默认监控配置");
+    });
+
+    document.getElementById("m-close").addEventListener("click", closeDetailModal);
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeDetailModal();
+    });
+
+    document.getElementById("m-sim-slider").addEventListener("input", (e) => {
+      state.simOffsetPct = parseFloat(e.target.value) || 0;
+      updateDetailModalView();
+    });
+
+    document.getElementById("m-reset-sim").addEventListener("click", () => {
+      state.simOffsetPct = 0;
+      document.getElementById("m-sim-slider").value = "0";
+      updateDetailModalView();
+    });
+
+    document.getElementById("m-save-targets").addEventListener("click", () => {
+      const stock = state.stocks.find(s => s.symbol === state.selectedSymbol);
+      if (!stock) return;
+      const b = parseFloat(document.getElementById("m-edit-buy").value);
+      const s = parseFloat(document.getElementById("m-edit-sell").value);
+      if (isNaN(b) || isNaN(s) || b <= 0 || s <= 0) {
+        showToast("请输入有效的目标价格");
+        return;
+      }
+      stock.buyTarget = b;
+      stock.sellTarget = s;
+      saveState();
+      updateDetailModalView();
+      renderAll();
+      showToast(`已更新 ${stock.symbol} 目标价`);
+    });
+
+    document.getElementById("push-channel-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".push-btn");
+      if (!btn) return;
+      state.activeChannel = btn.dataset.channel;
+      document.querySelectorAll(".push-btn").forEach(b => {
+        const active = b.dataset.channel === state.activeChannel;
+        b.className = active
+          ? "push-btn px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition"
+          : "push-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+      renderPushGuide();
+    });
+
+    document.getElementById("btn-copy-alert").addEventListener("click", () => {
+      copyText(document.getElementById("push-preview-box").textContent);
+    });
+
+    document.getElementById("btn-export-top").addEventListener("click", () => openJsonModal("export"));
+    document.getElementById("btn-import-open").addEventListener("click", () => openJsonModal("import"));
+    document.getElementById("json-close").addEventListener("click", closeJsonModal);
+    document.getElementById("json-modal").addEventListener("click", (e) => {
+      if (e.target.id === "json-modal") closeJsonModal();
+    });
+
+    document.getElementById("json-action-primary").addEventListener("click", () => {
+      const ta = document.getElementById("json-textarea");
+      if (state.jsonMode === "export") {
+        copyText(ta.value);
+      } else {
+        try {
+          const parsed = JSON.parse(ta.value);
+          if (parsed.rules) state.rules = Object.assign({}, state.rules, parsed.rules);
+          if (Array.isArray(parsed.watchlist) && parsed.watchlist.length > 0) {
+            parsed.watchlist.forEach(item => {
+              const existing = state.stocks.find(s => s.symbol === item.symbol);
+              if (existing) {
+                if (item.buy_target) existing.buyTarget = Number(item.buy_target);
+                if (item.sell_target) existing.sellTarget = Number(item.sell_target);
+                if (item.rsi_buy) existing.rsiBuy = Number(item.rsi_buy);
+                if (item.rsi_sell) existing.rsiSell = Number(item.rsi_sell);
+              }
+            });
+          }
+          saveState();
+          renderAll();
+          closeJsonModal();
+          showToast("配置导入成功");
+        } catch (err) {
+          showToast("JSON 格式有误，请检查后重试");
+        }
+      }
+    });
+
+    document.getElementById("json-action-secondary").addEventListener("click", () => {
+      const blob = new Blob([buildWatchlistJson()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "watchlist.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已开始下载 watchlist.json");
+    });
+
+    // Init
+    loadState();
+    renderAll();
+    if (window.lucide) lucide.createIcons();
+
+    // Register PWA Service Worker & fetch live cloud signals.json when hosted on GitHub Pages
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    fetch("./data/signals.json?t=" + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data.stocks) && data.stocks.length > 0) {
+          state.stocks = data.stocks;
+          if (data.updated_at) {
+            const ts = document.getElementById("header-timestamp");
+            if (ts) ts.textContent = "云端自动更新：" + data.updated_at;
+          }
+          renderAll();
+        }
+      })
+      .catch(() => {});
+
+  </script>
+</body>
+</html>
