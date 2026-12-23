@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <title>智信号 · 股票买卖监控 PWA</title>
+  <title>智信号 V2 · 多维度股票买卖监控 PWA</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -52,8 +52,11 @@
           <i data-lucide="radar" class="w-5 h-5 text-slate-950"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base font-bold tracking-tight text-white truncate">智信号 · 股票监控</h1>
-          <p id="header-timestamp" class="text-[11px] text-slate-400 truncate">行情基准：2026-12-22 美东盘中</p>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base font-bold tracking-tight text-white truncate">智信号 · 股票监控</h1>
+            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold shrink-0">V2</span>
+          </div>
+          <p id="header-timestamp" class="text-[11px] text-slate-400 truncate">行情基准：2026-12-22 美东收盘</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -69,6 +72,26 @@
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
     <!-- TAB 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-4">
+      <!-- VIX Macro Market Sentiment Strip -->
+      <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center shrink-0">
+            <i data-lucide="gauge" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-200">大盘恐慌指数 VIX</span>
+              <span id="vix-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300">情绪正常</span>
+            </div>
+            <p id="vix-tip" class="text-[11px] text-slate-400 truncate mt-0.5">市场波动温和，可按趋势与分批规则执行</p>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="vix-value" class="text-lg font-extrabold text-white">17.35</div>
+          <div id="vix-change" class="text-[11px] font-semibold text-amber-400">+2.06%</div>
+        </div>
+      </div>
+
       <!-- KPI Summary Strip -->
       <div class="grid grid-cols-3 gap-2.5">
         <div class="glass-card rounded-2xl p-3 text-center">
@@ -109,7 +132,7 @@
 
       <!-- Subtle Disclaimer -->
       <p class="text-[11px] text-slate-500 text-center pt-1">
-        信号基于目标价、MA20、RSI(14) 与 52 周区间规则自动计算，仅作决策辅助，不构成投资建议。
+        V2 综合信号结合大趋势(MA60/MA200)、动量(RSI/MACD)、量价(量比)、目标价与风险事件，仅作决策辅助，不构成投资建议。
       </p>
     </section>
 
@@ -119,37 +142,58 @@
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-bold text-white">买卖信号判定维度</h2>
-            <p class="text-xs text-slate-400 mt-0.5">开启或关闭对应因子，看板评分实时重算</p>
+            <h2 class="text-sm font-bold text-white">V2 多维度信号判定因子</h2>
+            <p class="text-xs text-slate-400 mt-0.5">大趋势 + 动量 + 量价 + 位置正交组合，实时重算评分</p>
           </div>
           <span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-medium">实时生效</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
             <div>
+              <div class="text-xs font-semibold text-slate-100">MA60 / MA200 大趋势过滤</div>
+              <div class="text-[11px] text-slate-400">跌破年线防接飞刀 (+8 / -14分)</div>
+            </div>
+            <input type="checkbox" id="rule-trend" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
+            <div>
               <div class="text-xs font-semibold text-slate-100">目标买/卖价触发</div>
-              <div class="text-[11px] text-slate-400">触及或接近预设价格 (±28分)</div>
+              <div class="text-[11px] text-slate-400">触及或接近预设价格 (±26分)</div>
             </div>
             <input type="checkbox" id="rule-target" class="w-4 h-4 accent-emerald-500" checked />
           </label>
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
             <div>
               <div class="text-xs font-semibold text-slate-100">MA20 均线偏离</div>
-              <div class="text-[11px] text-slate-400">回踩或远离 20 日均线 (±15分)</div>
+              <div class="text-[11px] text-slate-400">短线回踩或远离 20 日均线 (±12分)</div>
             </div>
             <input type="checkbox" id="rule-ma20" class="w-4 h-4 accent-emerald-500" checked />
           </label>
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
             <div>
               <div class="text-xs font-semibold text-slate-100">RSI(14) 超买超卖</div>
-              <div class="text-[11px] text-slate-400">动量强弱区间判定 (±18分)</div>
+              <div class="text-[11px] text-slate-400">短线动量强弱区间 (±14分)</div>
             </div>
             <input type="checkbox" id="rule-rsi" class="w-4 h-4 accent-emerald-500" checked />
           </label>
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
             <div>
+              <div class="text-xs font-semibold text-slate-100">MACD 企稳/转弱确认</div>
+              <div class="text-[11px] text-slate-400">金叉死叉与柱状图缩脚 (±10分)</div>
+            </div>
+            <input type="checkbox" id="rule-macd" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">量价验证（20日量比）</div>
+              <div class="text-[11px] text-slate-400">缩量回踩加分 / 放量砸盘警示 (±8分)</div>
+            </div>
+            <input type="checkbox" id="rule-volume" class="w-4 h-4 accent-emerald-500" checked />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer sm:col-span-2">
+            <div>
               <div class="text-xs font-semibold text-slate-100">52 周价格分位</div>
-              <div class="text-[11px] text-slate-400">年内相对低位/高位 (±10分)</div>
+              <div class="text-[11px] text-slate-400">年内相对低位/高位辅助参考 (±8分)</div>
             </div>
             <input type="checkbox" id="rule-range52" class="w-4 h-4 accent-emerald-500" checked />
           </label>
@@ -206,21 +250,21 @@
     <section id="view-deploy" class="hidden space-y-4">
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center gap-2">
-          <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400"></i>
-          <h2 class="text-sm font-bold text-white">安卓手机安装为桌面 App（PWA）</h2>
+          <i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-400"></i>
+          <h2 class="text-sm font-bold text-white">V2 升级替换指南（已部署用户）</h2>
         </div>
         <ol class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
           <li class="flex gap-2.5">
             <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0">1</span>
-            <span>将配套压缩包 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">stock_monitor_pwa_cloud.zip</code> 解压并上传到你的免费 GitHub 仓库，在仓库 <b>Settings → Pages</b> 中开启 GitHub Pages（选择 main 分支根目录）。</span>
+            <span>在 GitHub 仓库里点击 <b>Add file → Upload files</b>，用 V2 压缩包里的 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">index.html</code> 覆盖根目录旧文件。</span>
           </li>
           <li class="flex gap-2.5">
             <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0">2</span>
-            <span>用安卓手机自带的 <b>Chrome</b> 或 <b>Edge</b> 浏览器打开生成的网址（例如 <code class="text-slate-200">https://你的用户名.github.io/仓库名/</code>）。</span>
+            <span>点进仓库里的 <b>scripts</b> 文件夹，上传新的 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">monitor.py</code> 覆盖旧脚本（会自动拉取 VIX、MA60/200、量比、PE 和财报日）。</span>
           </li>
           <li class="flex gap-2.5">
             <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold flex items-center justify-center shrink-0">3</span>
-            <span>点击浏览器右上角 <b>⋮ 菜单 → 添加到主屏幕 → 安装</b>，桌面即出现独立图标，全屏无地址栏运行。</span>
+            <span>在仓库 <b>Actions</b> 手动点一次 <b>Run workflow</b>，等变绿后重新点开手机桌面的「智信号」即可看到 V2 多维度界面。</span>
           </li>
         </ol>
       </div>
@@ -247,7 +291,7 @@
       <!-- Live Push Preview -->
       <div class="glass-card rounded-2xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold text-white">手机推送通知预览（基于当前信号）</h3>
+          <h3 class="text-xs font-bold text-white">V2 手机推送通知预览（含大盘 VIX 与趋势警示）</h3>
           <button id="btn-copy-alert" type="button" class="text-[11px] text-sky-400 hover:text-sky-300 font-medium">复制消息文本</button>
         </div>
         <pre id="push-preview-box" class="rounded-xl bg-slate-950 border border-slate-800 p-3 text-[11px] text-slate-200 whitespace-pre-wrap leading-relaxed font-mono"></pre>
@@ -278,9 +322,10 @@
     <div class="w-full max-w-xl bg-slate-900 border border-slate-700/80 rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <h3 id="m-symbol" class="text-xl font-extrabold text-white"></h3>
             <span id="m-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+            <span id="m-trend-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
           </div>
           <p id="m-name" class="text-xs text-slate-400 mt-0.5"></p>
         </div>
@@ -315,15 +360,27 @@
         </div>
       </div>
 
-      <!-- Indicators Grid -->
+      <!-- V2 Expanded 8-Metric Indicators Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
         <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
           <div class="text-[10px] text-slate-400">MA20 均线</div>
           <div id="m-ma20" class="text-sm font-bold text-white mt-0.5"></div>
         </div>
         <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">MA60 / MA200</div>
+          <div id="m-ma-long" class="text-xs font-bold text-white mt-1"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
           <div class="text-[10px] text-slate-400">RSI(14)</div>
           <div id="m-rsi" class="text-sm font-bold text-white mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">MACD 状态</div>
+          <div id="m-macd" class="text-sm font-bold mt-0.5"></div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">20日量比</div>
+          <div id="m-vol-ratio" class="text-sm font-bold text-white mt-0.5"></div>
         </div>
         <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
           <div class="text-[10px] text-slate-400">距目标买价</div>
@@ -333,11 +390,15 @@
           <div class="text-[10px] text-slate-400">52周分位</div>
           <div id="m-pos52" class="text-sm font-bold text-white mt-0.5"></div>
         </div>
+        <div class="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50">
+          <div class="text-[10px] text-slate-400">估值 P/E</div>
+          <div id="m-pe" class="text-sm font-bold text-slate-200 mt-0.5"></div>
+        </div>
       </div>
 
       <!-- Triggered Reasons -->
       <div class="space-y-1.5">
-        <div class="text-xs font-semibold text-slate-300">信号触发依据</div>
+        <div class="text-xs font-semibold text-slate-300">多维度信号依据</div>
         <div id="m-reasons" class="flex flex-wrap gap-1.5"></div>
       </div>
 
@@ -390,83 +451,113 @@
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-slate-800 border border-slate-600 text-xs font-medium text-white shadow-xl"></div>
 
   <script>
-    // Grounded 30-session market data (2026-11-10 to 2026-12-22, Google Finance)
+    // Grounded 30-session market data & VIX (2026-12-22 Close, Google Finance)
     const DATES_30 = [
       "11-10","11-11","11-12","11-13","11-16","11-17","11-18","11-19","11-20","11-23",
       "11-24","11-25","11-27","11-30","12-01","12-02","12-03","12-04","12-07","12-08",
       "12-09","12-10","12-11","12-14","12-15","12-16","12-17","12-18","12-21","12-22"
     ];
 
+    const DEFAULT_MARKET = {
+      vix: 17.35,
+      vixPrev: 17.00
+    };
+
     const DEFAULT_STOCKS = [
       {
         symbol: "QQQ",
         name: "Invesco QQQ Trust (纳指100 ETF)",
         currency: "$",
-        price: 667.64,
+        price: 669.19,
         prevClose: 677.99,
+        ma60: 688.31,
+        ma200: 684.84,
         low52: 555.60,
         high52: 762.86,
+        pe: null,
+        volRatio: null,
+        earningsDays: null,
         buyTarget: 645.00,
         sellTarget: 710.00,
         rsiBuy: 35,
         rsiSell: 70,
-        history: [674.76,690.38,688.17,679.89,661.75,656.95,659.51,645.04,608.45,651.03,638.10,633.93,651.01,658.15,670.01,666.26,672.16,654.41,644.16,649.73,653.69,632.60,640.57,631.80,626.53,638.94,667.39,677.90,677.99,667.64]
+        history: [674.76,690.38,688.17,679.89,661.75,656.95,659.51,645.04,608.45,651.03,638.10,633.93,651.01,658.15,670.01,666.26,672.16,654.41,644.16,649.73,653.69,632.60,640.57,631.80,626.53,638.94,667.39,677.90,677.99,669.19]
       },
       {
         symbol: "NVDA",
         name: "NVIDIA Corp (英伟达)",
         currency: "$",
-        price: 136.00,
+        price: 134.93,
         prevClose: 141.44,
+        ma60: 181.01,
+        ma200: 197.40,
         low52: 118.25,
         high52: 243.37,
+        pe: 14.50,
+        volRatio: null,
+        earningsDays: null,
         buyTarget: 130.00,
         sellTarget: 165.00,
         rsiBuy: 35,
         rsiSell: 70,
-        history: [168.89,173.73,166.19,162.85,156.14,155.46,150.96,145.98,125.53,165.05,155.38,149.30,150.72,152.55,156.67,151.72,150.57,138.81,130.87,129.86,132.82,125.57,127.53,123.62,119.22,123.28,137.77,141.22,141.44,136.00]
+        history: [168.89,173.73,166.19,162.85,156.14,155.46,150.96,145.98,125.53,165.05,155.38,149.30,150.72,152.55,156.67,151.72,150.57,138.81,130.87,129.86,132.82,125.57,127.53,123.62,119.22,123.28,137.77,141.22,141.44,134.93]
       },
       {
         symbol: "VOO",
         name: "Vanguard S&P 500 ETF (标普500)",
         currency: "$",
-        price: 669.82,
+        price: 669.94,
         prevClose: 672.50,
+        ma60: 685.29,
+        ma200: 675.37,
         low52: 578.46,
         high52: 718.47,
+        pe: null,
+        volRatio: null,
+        earningsDays: null,
         buyTarget: 650.00,
         sellTarget: 705.00,
         rsiBuy: 35,
         rsiSell: 70,
-        history: [689.50,698.35,696.00,693.38,680.26,673.19,671.31,658.01,635.54,663.91,660.71,658.87,670.13,672.84,679.33,679.17,679.48,669.37,662.89,665.88,666.08,646.73,648.43,641.02,633.02,639.83,660.95,670.70,672.50,669.82]
+        history: [689.50,698.35,696.00,693.38,680.26,673.19,671.31,658.01,635.54,663.91,660.71,658.87,670.13,672.84,679.33,679.17,679.48,669.37,662.89,665.88,666.08,646.73,648.43,641.02,633.02,639.83,660.95,670.70,672.50,669.94]
       },
       {
         symbol: "BRK.B",
         name: "Berkshire Hathaway B (伯克希尔B)",
         currency: "$",
-        price: 581.66,
-        prevClose: 577.74,
+        price: 584.17,
+        prevClose: 577.98,
+        ma60: 555.09,
+        ma200: 510.73,
         low52: 464.01,
         high52: 596.92,
+        pe: 16.30,
+        volRatio: null,
+        earningsDays: null,
         buyTarget: 560.00,
         sellTarget: 595.00,
         rsiBuy: 35,
         rsiSell: 70,
-        history: [583.34,588.24,589.83,592.94,592.85,586.76,574.62,572.04,570.00,572.36,577.21,579.32,580.79,574.12,573.72,575.96,574.46,581.95,576.28,577.37,571.49,563.55,560.72,561.38,554.25,558.17,566.62,576.17,577.74,581.66]
+        history: [583.34,588.24,589.83,592.94,592.85,586.76,574.62,572.04,570.00,572.36,577.21,579.32,580.79,574.12,573.72,575.96,574.46,581.95,576.28,577.37,571.49,563.55,560.72,561.38,554.25,558.17,566.62,576.17,577.98,584.17]
       },
       {
         symbol: "GLD",
         name: "SPDR Gold Trust (黄金 ETF)",
         currency: "$",
-        price: 330.23,
+        price: 329.68,
         prevClose: 331.29,
+        ma60: 358.44,
+        ma200: 394.53,
         low52: 313.96,
         high52: 514.17,
+        pe: null,
+        volRatio: null,
+        earningsDays: null,
         buyTarget: 325.00,
         sellTarget: 365.00,
         rsiBuy: 35,
         rsiSell: 70,
-        history: [369.36,365.17,354.89,355.45,352.93,352.48,341.19,335.18,322.87,333.02,325.45,327.45,334.40,332.15,330.62,335.41,342.82,346.91,346.38,344.61,352.71,338.14,340.79,335.36,339.13,335.09,339.19,333.99,331.29,330.23]
+        history: [369.36,365.17,354.89,355.45,352.93,352.48,341.19,335.18,322.87,333.02,325.45,327.45,334.40,332.15,330.62,335.41,342.82,346.91,346.38,344.61,352.71,338.14,340.79,335.36,339.13,335.09,339.19,333.99,331.29,329.68]
       }
     ];
 
@@ -505,10 +596,11 @@
       }
     };
 
-    const STORAGE_KEY = "zhixinhao_stock_monitor_v1";
+    const STORAGE_KEY = "zhixinhao_stock_monitor_v2";
     let state = {
+      market: Object.assign({}, DEFAULT_MARKET),
       stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
-      rules: { target: true, ma20: true, rsi: true, range52: true },
+      rules: { trend: true, target: true, ma20: true, rsi: true, macd: true, volume: true, range52: true },
       filter: "all",
       sort: "score-desc",
       activeTab: "dashboard",
@@ -583,6 +675,35 @@
       return slice.reduce((a, b) => a + b, 0) / slice.length;
     }
 
+    function calcEMASeries(arr, period) {
+      if (!arr || arr.length === 0) return [];
+      const k = 2 / (period + 1);
+      const out = [arr[0]];
+      for (let i = 1; i < arr.length; i++) {
+        out.push(arr[i] * k + out[i - 1] * (1 - k));
+      }
+      return out;
+    }
+
+    function calcMACD(arr) {
+      if (!arr || arr.length < 15) return { hist: 0, prevHist: 0, label: "平稳", type: "hold" };
+      const ema12 = calcEMASeries(arr, 12);
+      const ema26 = calcEMASeries(arr, 26);
+      const dif = ema12.map((v, i) => v - ema26[i]);
+      const dea = calcEMASeries(dif, 9);
+      const histArr = dif.map((v, i) => v - dea[i]);
+      const hist = histArr[histArr.length - 1];
+      const prevHist = histArr[histArr.length - 2] ?? hist;
+      let label = "平稳", type = "hold";
+      if (hist > 0 && prevHist <= 0) { label = "MACD金叉"; type = "buy"; }
+      else if (hist < 0 && hist > prevHist) { label = "绿柱缩短"; type = "buy"; }
+      else if (hist < 0 && prevHist >= 0) { label = "MACD死叉"; type = "sell"; }
+      else if (hist > 0 && hist < prevHist) { label = "红柱缩短"; type = "sell"; }
+      else if (hist > 0) { label = "多头柱"; type = "buy"; }
+      else { label = "空头柱"; type = "sell"; }
+      return { hist, prevHist, label, type };
+    }
+
     function calcRSI(arr, period = 14) {
       if (!arr || arr.length < 2) return 50;
       const len = Math.min(period, arr.length - 1);
@@ -604,75 +725,145 @@
       const hist = Array.isArray(stock.history) && stock.history.length > 0
         ? stock.history.slice(0, -1).concat([price])
         : [price];
-      const ma5 = calcSMA(hist, 5);
       const ma20 = calcSMA(hist, 20);
+      const ma60 = stock.ma60 || ma20;
+      const ma200 = stock.ma200 || ma60;
       const rsi = calcRSI(hist, 14);
+      const macd = calcMACD(hist);
       const dailyPct = stock.prevClose > 0 ? ((price - stock.prevClose) / stock.prevClose) * 100 : 0;
-      const rangeSpan = Math.max(stock.high52 - stock.low52, 0.01);
-      const pos52 = Math.min(1, Math.max(0, (price - stock.low52) / rangeSpan));
+      const rangeSpan = Math.max((stock.high52 || price) - (stock.low52 || price), 0.01);
+      const pos52 = Math.min(1, Math.max(0, (price - (stock.low52 || price)) / rangeSpan));
+
+      // Trend state
+      let trendLabel = "震荡整理", trendType = "hold", trendClass = "bg-slate-800 text-slate-300";
+      if (price >= ma200 && price >= ma60) {
+        trendLabel = "多头趋势";
+        trendType = "bull";
+        trendClass = "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      } else if (price < ma200 && price < ma60) {
+        trendLabel = "空头警示";
+        trendType = "bear";
+        trendClass = "bg-amber-500/15 text-amber-300 border border-amber-500/30";
+      }
 
       let score = 50;
       const reasons = [];
 
+      // 1. Trend filter (MA60 / MA200)
+      if (state.rules.trend) {
+        if (trendType === "bull") {
+          score += 8;
+          reasons.push({ text: "MA60/200多头趋势", type: "buy" });
+        } else if (trendType === "bear") {
+          score -= 14;
+          reasons.push({ text: "跌破MA200防接飞刀", type: "warn" });
+        }
+      }
+
+      // 2. Target price
       if (state.rules.target) {
         if (price <= stock.buyTarget) {
-          score += 28;
+          score += 26;
           reasons.push({ text: "触及目标买价", type: "buy" });
         } else if (price <= stock.buyTarget * 1.03) {
-          score += 14;
+          score += 13;
           reasons.push({ text: "接近买价区间", type: "buy" });
         } else if (price >= stock.sellTarget) {
-          score -= 28;
+          score -= 26;
           reasons.push({ text: "触及目标卖价", type: "sell" });
         } else if (price >= stock.sellTarget * 0.97) {
-          score -= 14;
+          score -= 13;
           reasons.push({ text: "接近止盈区间", type: "sell" });
         }
       }
 
+      // 3. MA20 deviation
       if (state.rules.ma20 && ma20 > 0) {
         const dev = (price - ma20) / ma20;
         if (dev <= -0.04) {
-          score += 15;
-          reasons.push({ text: "深度低于 MA20", type: "buy" });
+          score += 12;
+          reasons.push({ text: "深度低于MA20", type: "buy" });
         } else if (dev <= -0.015) {
-          score += 7;
-          reasons.push({ text: "回踩 MA20 下方", type: "buy" });
+          score += 6;
+          reasons.push({ text: "回踩MA20下方", type: "buy" });
         } else if (dev >= 0.05) {
-          score -= 15;
-          reasons.push({ text: "显著高于 MA20", type: "sell" });
+          score -= 12;
+          reasons.push({ text: "显著高于MA20", type: "sell" });
         } else if (dev >= 0.025) {
-          score -= 7;
+          score -= 6;
           reasons.push({ text: "短线偏离均线", type: "sell" });
         }
       }
 
+      // 4. RSI(14)
       if (state.rules.rsi) {
         const rBuy = stock.rsiBuy || 35;
         const rSell = stock.rsiSell || 70;
         if (rsi <= rBuy) {
-          score += 18;
-          reasons.push({ text: `RSI 超卖 (${rsi.toFixed(0)})`, type: "buy" });
+          score += 14;
+          reasons.push({ text: `RSI超卖(${rsi.toFixed(0)})`, type: "buy" });
         } else if (rsi <= rBuy + 8) {
-          score += 8;
-          reasons.push({ text: `RSI 偏低 (${rsi.toFixed(0)})`, type: "buy" });
+          score += 7;
+          reasons.push({ text: `RSI偏低(${rsi.toFixed(0)})`, type: "buy" });
         } else if (rsi >= rSell) {
-          score -= 18;
-          reasons.push({ text: `RSI 超买 (${rsi.toFixed(0)})`, type: "sell" });
+          score -= 14;
+          reasons.push({ text: `RSI超买(${rsi.toFixed(0)})`, type: "sell" });
         } else if (rsi >= rSell - 8) {
-          score -= 8;
-          reasons.push({ text: `RSI 偏热 (${rsi.toFixed(0)})`, type: "sell" });
+          score -= 7;
+          reasons.push({ text: `RSI偏热(${rsi.toFixed(0)})`, type: "sell" });
         }
       }
 
+      // 5. MACD momentum confirmation
+      if (state.rules.macd) {
+        if (macd.hist > 0 && macd.prevHist <= 0) {
+          score += 10;
+          reasons.push({ text: "MACD金叉确认", type: "buy" });
+        } else if (macd.hist < 0 && macd.hist > macd.prevHist) {
+          score += 5;
+          reasons.push({ text: "MACD绿柱缩短", type: "buy" });
+        } else if (macd.hist < 0 && macd.prevHist >= 0) {
+          score -= 10;
+          reasons.push({ text: "MACD死叉转弱", type: "sell" });
+        } else if (macd.hist > 0 && macd.hist < macd.prevHist) {
+          score -= 5;
+          reasons.push({ text: "MACD红柱缩短", type: "sell" });
+        }
+      }
+
+      // 6. Volume confirmation
+      if (state.rules.volume && typeof stock.volRatio === "number") {
+        if (dailyPct <= -1.5 && stock.volRatio >= 1.5) {
+          score -= 8;
+          reasons.push({ text: `放量下跌(${stock.volRatio.toFixed(1)}x)`, type: "warn" });
+        } else if (dailyPct < 0 && stock.volRatio <= 0.8) {
+          score += 6;
+          reasons.push({ text: `缩量回踩(${stock.volRatio.toFixed(1)}x)`, type: "buy" });
+        } else if (dailyPct >= 1.5 && stock.volRatio >= 1.5) {
+          score += 5;
+          reasons.push({ text: `放量上攻(${stock.volRatio.toFixed(1)}x)`, type: "buy" });
+        }
+      }
+
+      // 7. 52-week range
       if (state.rules.range52) {
         if (pos52 <= 0.25) {
-          score += 10;
+          score += 8;
           reasons.push({ text: "52周低位区间", type: "buy" });
         } else if (pos52 >= 0.85) {
-          score -= 10;
+          score -= 8;
           reasons.push({ text: "52周高位区间", type: "sell" });
         }
+      }
+
+      // Risk cap: prevent blind "strong buy" when below MA200 with trend filter enabled
+      if (state.rules.trend && trendType === "bear" && score > 68) {
+        score = 68;
+      }
+
+      // Event risk badge (does not artificially distort technical score, flags clearly)
+      if (typeof stock.earningsDays === "number" && stock.earningsDays >= 0 && stock.earningsDays <= 7) {
+        reasons.unshift({ text: `⚠️ 距财报 ${stock.earningsDays} 天`, type: "warn" });
       }
 
       score = Math.max(0, Math.min(100, Math.round(score)));
@@ -684,31 +875,63 @@
       if (score >= 75) {
         label = "强买入"; category = "buy"; badgeClass = "bg-emerald-500 text-slate-950"; barClass = "bg-emerald-400";
       } else if (score >= 60) {
-        label = "关注买入"; category = "buy"; badgeClass = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"; barClass = "bg-emerald-400";
+        label = trendType === "bear" && state.rules.trend ? "左侧关注" : "关注买入";
+        category = "buy";
+        badgeClass = trendType === "bear" && state.rules.trend
+          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+          : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        barClass = trendType === "bear" && state.rules.trend ? "bg-amber-400" : "bg-emerald-400";
       } else if (score <= 25) {
         label = "强卖出"; category = "sell"; badgeClass = "bg-rose-500 text-white"; barClass = "bg-rose-400";
       } else if (score <= 40) {
         label = "关注卖出"; category = "sell"; badgeClass = "bg-rose-500/20 text-rose-300 border border-rose-500/40"; barClass = "bg-rose-400";
       }
 
-      const buyDistPct = stock.buyTarget > 0 ? ((price - stock.buyTarget) / stock.buyTarget) * 100 : 0;
-      const sellDistPct = stock.sellTarget > 0 ? ((stock.sellTarget - price) / price) * 100 : 0;
-
       return {
-        stock, price, dailyPct, ma5, ma20, rsi, pos52, score, label, category, badgeClass, barClass, reasons, buyDistPct, sellDistPct, hist
+        stock, price, dailyPct, ma20, ma60, ma200, rsi, macd, pos52, trendLabel, trendType, trendClass,
+        score, label, category, badgeClass, barClass, reasons, hist
       };
     }
 
+    function renderVixBanner() {
+      const vix = Number(state.market.vix || 0);
+      const prev = Number(state.market.vixPrev || vix);
+      const chgPct = prev > 0 ? ((vix - prev) / prev) * 100 : 0;
+
+      document.getElementById("vix-value").textContent = vix > 0 ? vix.toFixed(2) : "--";
+      const chgEl = document.getElementById("vix-change");
+      chgEl.textContent = `${chgPct >= 0 ? "+" : ""}${chgPct.toFixed(2)}%`;
+      chgEl.className = `text-[11px] font-semibold ${chgPct > 3 ? "text-rose-400" : chgPct < -3 ? "text-emerald-400" : "text-slate-400"}`;
+
+      const badge = document.getElementById("vix-badge");
+      const tip = document.getElementById("vix-tip");
+      if (vix >= 25) {
+        badge.textContent = "高恐慌警戒";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300";
+        tip.textContent = "系统性波动放大，控制仓位、切忌一次性重仓抄底";
+      } else if (vix >= 20) {
+        badge.textContent = "情绪偏紧";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300";
+        tip.textContent = "避险情绪升温，优先等待均线企稳与缩量信号";
+      } else if (vix >= 15) {
+        badge.textContent = "情绪正常";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300";
+        tip.textContent = "市场波动温和，可按趋势过滤与分批目标价执行";
+      } else {
+        badge.textContent = "低波动平静";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300";
+        tip.textContent = "市场乐观平稳，留意高位止盈信号与追高风险";
+      }
+    }
+
     function renderAll() {
+      renderVixBanner();
       const evaluated = state.stocks.map(s => evaluateStock(s));
 
       // KPIs
-      const buyCount = evaluated.filter(e => e.category === "buy").length;
-      const holdCount = evaluated.filter(e => e.category === "hold").length;
-      const sellCount = evaluated.filter(e => e.category === "sell").length;
-      document.getElementById("kpi-buy").textContent = buyCount;
-      document.getElementById("kpi-hold").textContent = holdCount;
-      document.getElementById("kpi-sell").textContent = sellCount;
+      document.getElementById("kpi-buy").textContent = evaluated.filter(e => e.category === "buy").length;
+      document.getElementById("kpi-hold").textContent = evaluated.filter(e => e.category === "hold").length;
+      document.getElementById("kpi-sell").textContent = evaluated.filter(e => e.category === "sell").length;
 
       // Filter & Sort
       let list = evaluated.filter(e => state.filter === "all" || e.category === state.filter);
@@ -727,17 +950,22 @@
           const tagsHtml = item.reasons.slice(0, 3).map(r => {
             const cls = r.type === "buy" ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20"
               : r.type === "sell" ? "bg-rose-500/10 text-rose-300 border-rose-500/20"
+              : r.type === "warn" ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
               : "bg-slate-800 text-slate-400 border-slate-700";
             return `<span class="px-2 py-0.5 rounded-md text-[10px] border ${cls}">${r.text}</span>`;
           }).join("");
+
+          const volTxt = typeof item.stock.volRatio === "number" ? `${item.stock.volRatio.toFixed(1)}x` : "云端同步";
+          const peTxt = typeof item.stock.pe === "number" ? `${item.stock.pe.toFixed(1)}x` : "ETF";
 
           return `
             <article data-open-symbol="${item.stock.symbol}" class="stock-card glass-card rounded-2xl p-4 cursor-pointer transition active:scale-[0.99]">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-base font-extrabold text-white tracking-tight">${item.stock.symbol}</span>
                     <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${item.badgeClass}">${item.label}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${item.trendClass}">${item.trendLabel}</span>
                   </div>
                   <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.stock.name}</div>
                 </div>
@@ -752,6 +980,14 @@
                   <div class="h-full rounded-full ${item.barClass} transition-all duration-300" style="width:${item.score}%"></div>
                 </div>
                 <span class="text-[11px] font-bold text-slate-300 shrink-0">${item.score} 分</span>
+              </div>
+
+              <!-- V2 Orthogonal Dimension Micro-strip -->
+              <div class="mt-2.5 grid grid-cols-4 gap-1.5 text-center bg-slate-950/50 rounded-xl p-1.5 border border-slate-800/80 text-[10px]">
+                <div><span class="text-slate-500">RSI</span> <b class="text-slate-200">${item.rsi.toFixed(0)}</b></div>
+                <div><span class="text-slate-500">MACD</span> <b class="${item.macd.type === "buy" ? "text-emerald-300" : item.macd.type === "sell" ? "text-rose-300" : "text-slate-300"}">${item.macd.label}</b></div>
+                <div><span class="text-slate-500">量比</span> <b class="text-slate-200">${volTxt}</b></div>
+                <div><span class="text-slate-500">PE</span> <b class="text-slate-200">${peTxt}</b></div>
               </div>
 
               <div class="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
@@ -800,14 +1036,15 @@
 
     function renderPushPreview(evaluated) {
       const triggered = evaluated.filter(e => e.category !== "hold");
-      const lines = ["【智信号 · 股票买卖提醒】", "检测时间：2026-12-22 盘中快照", ""];
+      const vix = Number(state.market.vix || 0).toFixed(2);
+      const lines = ["【智信号 V2 · 多维度股票提醒】", `大盘情绪 VIX：${vix}`, ""];
       if (triggered.length === 0) {
         lines.push("当前自选标的全部处于观望区间，无买卖信号触发。");
       } else {
         triggered.forEach(t => {
-          const icon = t.category === "buy" ? "🟢" : "🔴";
-          lines.push(`${icon} ${t.stock.symbol} [${t.label} · ${t.score}分]`);
-          lines.push(`   现价: ${t.stock.currency || "$"}${t.price.toFixed(2)} | MA20: ${t.ma20.toFixed(2)} | RSI: ${t.rsi.toFixed(1)}`);
+          const icon = t.category === "buy" ? (t.trendType === "bear" ? "🟡" : "🟢") : "🔴";
+          lines.push(`${icon} ${t.stock.symbol} [${t.label} · ${t.score}分 · ${t.trendLabel}]`);
+          lines.push(`   现价: ${t.stock.currency || "$"}${t.price.toFixed(2)} | MA20: ${t.ma20.toFixed(2)} | RSI: ${t.rsi.toFixed(1)} | MACD: ${t.macd.label}`);
           lines.push(`   依据: ${t.reasons.map(r => r.text).join("、")}`);
         });
       }
@@ -815,10 +1052,10 @@
     }
 
     function syncRuleCheckboxes() {
-      document.getElementById("rule-target").checked = !!state.rules.target;
-      document.getElementById("rule-ma20").checked = !!state.rules.ma20;
-      document.getElementById("rule-rsi").checked = !!state.rules.rsi;
-      document.getElementById("rule-range52").checked = !!state.rules.range52;
+      ["trend", "target", "ma20", "rsi", "macd", "volume", "range52"].forEach(k => {
+        const el = document.getElementById(`rule-${k}`);
+        if (el) el.checked = !!state.rules[k];
+      });
     }
 
     // Detail Modal
@@ -848,6 +1085,9 @@
       const badge = document.getElementById("m-badge");
       badge.textContent = ev.label;
       badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${ev.badgeClass}`;
+      const tBadge = document.getElementById("m-trend-badge");
+      tBadge.textContent = ev.trendLabel;
+      tBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${ev.trendClass}`;
 
       document.getElementById("m-price").textContent = `${stock.currency || "$"}${ev.price.toFixed(2)}`;
       const chgEl = document.getElementById("m-change");
@@ -856,11 +1096,21 @@
       document.getElementById("m-score").textContent = `评分 ${ev.score}/100`;
 
       document.getElementById("m-ma20").textContent = ev.ma20.toFixed(2);
+      document.getElementById("m-ma-long").textContent = `${ev.ma60.toFixed(0)} / ${ev.ma200.toFixed(0)}`;
       document.getElementById("m-rsi").textContent = ev.rsi.toFixed(1);
+
+      const macdEl = document.getElementById("m-macd");
+      macdEl.textContent = ev.macd.label;
+      macdEl.className = `text-sm font-bold mt-0.5 ${ev.macd.type === "buy" ? "text-emerald-400" : ev.macd.type === "sell" ? "text-rose-400" : "text-slate-200"}`;
+
+      const volStr = typeof stock.volRatio === "number" ? `${stock.volRatio.toFixed(1)}x` : "--";
+      document.getElementById("m-vol-ratio").textContent = volStr;
+      const buyDistPct = stock.buyTarget > 0 ? ((ev.price - stock.buyTarget) / stock.buyTarget) * 100 : 0;
       const buyDistEl = document.getElementById("m-buy-dist");
-      buyDistEl.textContent = `${ev.buyDistPct >= 0 ? "+" : ""}${ev.buyDistPct.toFixed(1)}%`;
-      buyDistEl.className = `text-sm font-bold mt-0.5 ${ev.buyDistPct <= 3 ? "text-emerald-400" : "text-slate-200"}`;
+      buyDistEl.textContent = `${buyDistPct >= 0 ? "+" : ""}${buyDistPct.toFixed(1)}%`;
+      buyDistEl.className = `text-sm font-bold mt-0.5 ${buyDistPct <= 3 ? "text-emerald-400" : "text-slate-200"}`;
       document.getElementById("m-pos52").textContent = `${Math.round(ev.pos52 * 100)}%`;
+      document.getElementById("m-pe").textContent = typeof stock.pe === "number" ? `${stock.pe.toFixed(1)}x` : "ETF";
 
       document.getElementById("m-sim-label").textContent = state.simOffsetPct === 0
         ? "实时基准价"
@@ -869,6 +1119,7 @@
       document.getElementById("m-reasons").innerHTML = ev.reasons.map(r => {
         const cls = r.type === "buy" ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
           : r.type === "sell" ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+          : r.type === "warn" ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
           : "bg-slate-800 text-slate-300 border-slate-700";
         return `<span class="px-2.5 py-1 rounded-lg text-xs border ${cls}">${r.text}</span>`;
       }).join("");
@@ -980,8 +1231,8 @@
       const btnSec = document.getElementById("json-action-secondary");
 
       if (mode === "export") {
-        title.textContent = "导出 config/watchlist.json";
-        desc.textContent = "复制或下载后，替换 GitHub 仓库里的 config/watchlist.json，云端定时推送即自动同步你的自选与目标价。";
+        title.textContent = "导出 config/watchlist.json (V2)";
+        desc.textContent = "复制或下载后，替换 GitHub 仓库里的 config/watchlist.json，云端定时推送即自动同步你的规则与目标价。";
         ta.value = buildWatchlistJson();
         ta.readOnly = true;
         btnPri.textContent = "复制配置";
@@ -1067,12 +1318,15 @@
       }
     });
 
-    ["target", "ma20", "rsi", "range52"].forEach(key => {
-      document.getElementById(`rule-${key}`).addEventListener("change", (e) => {
-        state.rules[key] = e.target.checked;
-        saveState();
-        renderAll();
-      });
+    ["trend", "target", "ma20", "rsi", "macd", "volume", "range52"].forEach(key => {
+      const el = document.getElementById(`rule-${key}`);
+      if (el) {
+        el.addEventListener("change", (e) => {
+          state.rules[key] = e.target.checked;
+          saveState();
+          renderAll();
+        });
+      }
     });
 
     document.getElementById("add-stock-form").addEventListener("submit", (e) => {
@@ -1094,13 +1348,18 @@
         currency,
         price,
         prevClose: price,
+        ma60: price,
+        ma200: price,
         low52: +(Math.min(price, buy) * 0.85).toFixed(2),
         high52: +(Math.max(price, sell) * 1.15).toFixed(2),
+        pe: null,
+        volRatio: null,
+        earningsDays: null,
         buyTarget: buy,
         sellTarget: sell,
         rsiBuy: 35,
         rsiSell: 70,
-        history: Array(20).fill(price)
+        history: Array(30).fill(price)
       });
       saveState();
       renderAll();
@@ -1110,10 +1369,11 @@
 
     document.getElementById("btn-reset-default").addEventListener("click", () => {
       state.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
-      state.rules = { target: true, ma20: true, rsi: true, range52: true };
+      state.market = Object.assign({}, DEFAULT_MARKET);
+      state.rules = { trend: true, target: true, ma20: true, rsi: true, macd: true, volume: true, range52: true };
       saveState();
       renderAll();
-      showToast("已恢复默认监控配置");
+      showToast("已恢复 V2 默认配置");
     });
 
     document.getElementById("m-close").addEventListener("click", closeDetailModal);
@@ -1220,7 +1480,7 @@
     renderAll();
     if (window.lucide) lucide.createIcons();
 
-    // Register PWA Service Worker & fetch live cloud signals.json when hosted on GitHub Pages
+    // Register V2 Service Worker & fetch live V2 cloud signals.json
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1229,6 +1489,9 @@
     fetch("./data/signals.json?t=" + Date.now())
       .then(r => r.ok ? r.json() : null)
       .then(data => {
+        if (data && data.market && typeof data.market.vix === "number") {
+          state.market = data.market;
+        }
         if (data && Array.isArray(data.stocks) && data.stocks.length > 0) {
           state.stocks = data.stocks;
           if (data.updated_at) {

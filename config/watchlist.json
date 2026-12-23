@@ -1,8 +1,11 @@
 {
   "rules": {
+    "trend": true,
     "target": true,
     "ma20": true,
     "rsi": true,
+    "macd": true,
+    "volume": true,
     "range52": true
   },
   "watchlist": [
