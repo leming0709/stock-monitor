@@ -392,7 +392,8 @@
           <button type="button" data-filter="sell" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">卖出机会</button>
           <button type="button" data-filter="hold" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">观望</button>
         </div>
-        <select id="sort-select" aria-label="排序方式" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500 shrink-0">
+        <button id="btn-live-refresh-watch" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-semibold transition shrink-0">实时刷新</button>
+          <select id="sort-select" aria-label="排序方式" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500 shrink-0">
           <option value="score-desc">按买入机会排序</option>
           <option value="score-asc">按卖出机会排序</option>
           <option value="change-asc">按日跌幅排序</option>
@@ -458,11 +459,12 @@
           <span id="hot-industry-detail-avg" class="text-xs font-bold shrink-0"></span>
         </div>
 
-        <!-- Search + Sort -->
+        <!-- Search + Live Global Search + Sort -->
         <div class="flex items-center gap-2 pt-0.5">
           <div class="relative flex-1">
-            <input id="hot-search" type="text" placeholder="搜索当前板块代码/名称/行业..." class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
+            <input id="hot-search" type="text" placeholder="搜索代码或名称（支持全市场，如 SpaceX / SPCX / 腾讯）..." class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
           </div>
+          <button id="btn-hot-live-search" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-semibold transition shrink-0">全网搜</button>
           <select id="hot-sort" aria-label="热门排序" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500 shrink-0">
             <option value="default">按热度</option>
             <option value="chg-desc">涨幅优先</option>
@@ -470,6 +472,9 @@
           </select>
         </div>
       </div>
+
+      <!-- Live Global Search Results Panel -->
+      <div id="hot-live-results" class="hidden glass-card rounded-2xl p-3.5 space-y-2.5"></div>
 
       <!-- Heatmap Grid -->
       <div id="hot-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
@@ -541,6 +546,24 @@
             <span class="w-6 h-6 rounded-full border border-emerald-300 shadow-inner" style="background:#d1fae5;"></span>
             <span class="text-[11px] font-medium text-slate-200">淡绿色</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Live Global Search Proxy Config (Cloudflare Worker) -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">全市场实时搜索接口</h2>
+            <p class="text-xs text-slate-400 mt-0.5">填入你的 Cloudflare Worker 地址，即可实时搜索全球任意股票并拉取 30 日 K 线</p>
+          </div>
+          <span id="proxy-status-badge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 font-medium shrink-0">未配置</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="in-proxy-url" type="url" placeholder="https://zhixinhao-proxy.你的子域名.workers.dev" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-save-proxy" type="button" class="px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">保存</button>
+            <button id="btn-test-proxy" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">测试连接</button>
+          </div>
         </div>
       </div>
 
@@ -1074,7 +1097,8 @@
       selectedSymbol: null,
       simOffsetPct: 0,
       jsonMode: "export",
-      theme: "black"
+      theme: "black",
+      proxyUrl: ""
     };
 
     let detailChartInstance = null;
@@ -1093,6 +1117,9 @@
           if (parsed.theme && THEME_META[parsed.theme]) {
             state.theme = parsed.theme;
           }
+          if (typeof parsed.proxyUrl === "string") {
+            state.proxyUrl = normalizeProxyUrl(parsed.proxyUrl);
+          }
         }
       } catch (e) {}
     }
@@ -1102,7 +1129,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           stocks: state.stocks,
           rules: state.rules,
-          theme: state.theme
+          theme: state.theme,
+          proxyUrl: state.proxyUrl
         }));
       } catch (e) {}
     }
@@ -1647,6 +1675,255 @@
       }
     }
 
+
+    // ===== Full-Market Live Search & On-Demand Quote (Cloudflare Worker) =====
+    function normalizeProxyUrl(raw) {
+      const v = (raw || "").trim().replace(/\/+$/, "");
+      if (!v) return "";
+      if (!/^https?:\/\//i.test(v)) return "https://" + v;
+      return v;
+    }
+
+    function syncProxyUI() {
+      const inp = document.getElementById("in-proxy-url");
+      const badge = document.getElementById("proxy-status-badge");
+      const dashRefreshBtn = document.getElementById("btn-live-refresh-watch");
+      if (inp && document.activeElement !== inp) inp.value = state.proxyUrl || "";
+      if (badge) {
+        if (state.proxyUrl) {
+          badge.textContent = "已配置";
+          badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-medium shrink-0";
+        } else {
+          badge.textContent = "未配置";
+          badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 font-medium shrink-0";
+        }
+      }
+      if (dashRefreshBtn) {
+        dashRefreshBtn.classList.toggle("hidden", !state.proxyUrl);
+      }
+    }
+
+    async function testProxyConnection() {
+      const inp = document.getElementById("in-proxy-url");
+      const badge = document.getElementById("proxy-status-badge");
+      const url = normalizeProxyUrl(inp ? inp.value : state.proxyUrl);
+      if (!url) {
+        showToast("请先输入 Cloudflare Worker 地址");
+        return;
+      }
+      if (badge) {
+        badge.textContent = "测试中...";
+        badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-medium shrink-0";
+      }
+      try {
+        const res = await fetch(url + "/ping");
+        const data = await res.json();
+        if (data && data.ok) {
+          state.proxyUrl = url;
+          saveState();
+          syncProxyUI();
+          if (badge) badge.textContent = "已连接";
+          showToast("连接成功！现在可以实时搜索全球任意股票");
+        } else {
+          throw new Error("invalid response");
+        }
+      } catch (e) {
+        if (badge) {
+          badge.textContent = "连接失败";
+          badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 font-medium shrink-0";
+        }
+        showToast("无法连接到该接口，请检查 Worker 地址与网络");
+      }
+    }
+
+    let liveSearchTimer = null;
+    async function runLiveGlobalSearch(rawQuery, explicitClick) {
+      const panel = document.getElementById("hot-live-results");
+      if (!panel) return;
+      const q = (rawQuery || "").trim();
+      if (!q) {
+        panel.classList.add("hidden");
+        panel.innerHTML = "";
+        return;
+      }
+      if (!state.proxyUrl) {
+        if (explicitClick) {
+          panel.classList.remove("hidden");
+          panel.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs text-slate-300">尚未配置全市场实时搜索接口（Cloudflare Worker），配置后可搜全球任意上市公司。</div>
+              <button type="button" id="btn-goto-proxy-cfg" class="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold shrink-0">去配置 →</button>
+            </div>
+          `;
+          const goBtn = document.getElementById("btn-goto-proxy-cfg");
+          if (goBtn) goBtn.addEventListener("click", () => switchTab("rules"));
+        } else {
+          panel.classList.add("hidden");
+        }
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      panel.innerHTML = `<div class="text-xs text-slate-400">正在全市场实时搜索「${q}」...</div>`;
+
+      try {
+        const res = await fetch(`${state.proxyUrl}/search?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        const quotes = Array.isArray(data.quotes) ? data.quotes : [];
+        if (quotes.length === 0) {
+          panel.innerHTML = `<div class="text-xs text-slate-400">全市场未找到「${q}」相关的上市标的，请尝试输入英文名或代码（如 SPCX、BABA、0700.HK）。</div>`;
+          return;
+        }
+        const watchedSet = new Set(state.stocks.map(s => s.symbol.toUpperCase()));
+        panel.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-white">全市场实时搜索结果（${quotes.length}）</span>
+            <button type="button" id="btn-close-live-res" class="text-[11px] text-slate-400 hover:text-white">收起</button>
+          </div>
+          <div class="divide-y divide-slate-800/80">
+            ${quotes.map(item => {
+              const isW = watchedSet.has(item.symbol.toUpperCase());
+              return `
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-extrabold text-white">${item.symbol}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold">${item.exchange || item.quoteType}</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.name}${item.sector ? " · " + item.sector : ""}</div>
+                  </div>
+                  <button type="button" data-live-add="${item.symbol}" data-live-name="${item.name.replace(/"/g, "&quot;")}" data-live-sector="${(item.sector || "").replace(/"/g, "&quot;")}" class="btn-live-add px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition shrink-0 ${isW ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-slate-800/90 hover:bg-sky-500/20 text-sky-300 border-slate-700"}">${isW ? "✓ 已监控" : "+ 加入监控"}</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        const closeBtn = document.getElementById("btn-close-live-res");
+        if (closeBtn) closeBtn.addEventListener("click", () => panel.classList.add("hidden"));
+        panel.querySelectorAll(".btn-live-add").forEach(btn => {
+          btn.addEventListener("click", () => addLiveSymbolToWatchlist(btn.dataset.liveAdd, btn.dataset.liveName, btn.dataset.liveSector, btn));
+        });
+      } catch (e) {
+        panel.innerHTML = `<div class="text-xs text-rose-400">全市场实时搜索失败，请检查「策略」页中的 Cloudflare Worker 地址是否正常。</div>`;
+      }
+    }
+
+    async function addLiveSymbolToWatchlist(sym, fallbackName, fallbackSector, btnEl) {
+      const idx = state.stocks.findIndex(s => s.symbol.toUpperCase() === sym.toUpperCase());
+      if (idx >= 0) {
+        if (state.stocks.length <= 1) {
+          showToast("至少保留 1 只监控标的");
+          return;
+        }
+        state.stocks.splice(idx, 1);
+        saveState();
+        renderAll();
+        if (btnEl) {
+          btnEl.textContent = "+ 加入监控";
+          btnEl.className = "btn-live-add px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition shrink-0 bg-slate-800/90 hover:bg-sky-500/20 text-sky-300 border-slate-700";
+        }
+        showToast(`已从监控移除 ${sym}`);
+        return;
+      }
+      if (!state.proxyUrl) {
+        showToast("请先在「策略」页配置全市场搜索接口");
+        return;
+      }
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "拉取中...";
+      }
+      try {
+        const res = await fetch(`${state.proxyUrl}/quote?symbol=${encodeURIComponent(sym)}`);
+        const q = await res.json();
+        if (!res.ok || !q || typeof q.price !== "number") {
+          throw new Error(q?.error || "quote failed");
+        }
+        const buyT = +(q.price * 0.95).toFixed(2);
+        const sellT = +(q.price * 1.12).toFixed(2);
+        state.stocks.unshift({
+          symbol: q.symbol || sym,
+          name: `${fallbackName || q.name || sym}${fallbackSector ? " (" + fallbackSector + ")" : ""}`,
+          currency: q.currency || "$",
+          price: q.price,
+          prevClose: q.prevClose || q.price,
+          ma60: typeof q.ma60 === "number" ? q.ma60 : q.price,
+          ma200: typeof q.ma200 === "number" ? q.ma200 : q.price,
+          low52: q.low52 || +(q.price * 0.8).toFixed(2),
+          high52: q.high52 || +(q.price * 1.25).toFixed(2),
+          pe: q.pe ?? null,
+          volRatio: typeof q.volRatio === "number" ? q.volRatio : null,
+          earningsDays: null,
+          buyTarget: buyT,
+          sellTarget: sellT,
+          rsiBuy: 35,
+          rsiSell: 70,
+          history: (Array.isArray(q.history) && q.history.length >= 2) ? q.history.slice(-30) : Array(29).fill(q.prevClose || q.price).concat([q.price])
+        });
+        saveState();
+        renderAll();
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "✓ 已监控";
+          btnEl.className = "btn-live-add px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition shrink-0 bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+        }
+        showToast(`已拉取真实行情并将 ${q.symbol || sym} 加入监控`);
+      } catch (e) {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = "+ 加入监控";
+        }
+        showToast(`拉取 ${sym} 行情失败，请稍后重试`);
+      }
+    }
+
+    async function refreshWatchlistLive() {
+      if (!state.proxyUrl) {
+        showToast("请先在「策略」页配置全市场搜索接口");
+        return;
+      }
+      const btn = document.getElementById("btn-live-refresh-watch");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "刷新中...";
+      }
+      let updated = 0;
+      await Promise.all(state.stocks.map(async (st) => {
+        try {
+          const res = await fetch(`${state.proxyUrl}/quote?symbol=${encodeURIComponent(st.symbol)}`);
+          const q = await res.json();
+          if (res.ok && q && typeof q.price === "number") {
+            st.price = q.price;
+            st.prevClose = q.prevClose || st.prevClose;
+            if (typeof q.ma60 === "number") st.ma60 = q.ma60;
+            if (typeof q.ma200 === "number") st.ma200 = q.ma200;
+            if (typeof q.low52 === "number") st.low52 = q.low52;
+            if (typeof q.high52 === "number") st.high52 = q.high52;
+            if (typeof q.volRatio === "number") st.volRatio = q.volRatio;
+            if (Array.isArray(q.history) && q.history.length >= 2) st.history = q.history.slice(-30);
+            updated++;
+          }
+        } catch (e) {}
+      }));
+      if (updated > 0) {
+        saveState();
+        renderAll();
+        const ts = document.getElementById("header-timestamp");
+        if (ts) {
+          const now = new Date();
+          const pad = n => String(n).padStart(2, "0");
+          ts.textContent = `实时接口刷新：${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        }
+        showToast(`已实时刷新 ${updated} 只监控标的最新行情`);
+      } else {
+        showToast("实时刷新失败，请检查接口连接");
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "实时刷新";
+      }
+    }
+
     function renderHotGrid() {
       renderHotIndices();
       renderIndustryCards();
@@ -1657,9 +1934,26 @@
       const watchedSet = new Set(state.stocks.map(s => s.symbol));
       const q = (state.hotQuery || "").trim().toLowerCase();
       const activeInd = getActiveIndustryObj();
-      const sourcePool = activeInd
-        ? (activeInd.stocks || [])
-        : state.hotStocks.filter(h => h.market === state.hotMarket);
+      let sourcePool;
+      if (activeInd) {
+        sourcePool = activeInd.stocks || [];
+      } else if (q) {
+        // Global local search across all 3 markets & 18 industries
+        const seen = new Set();
+        sourcePool = [];
+        state.hotStocks.forEach(h => {
+          if (!seen.has(h.symbol)) { seen.add(h.symbol); sourcePool.push(h); }
+        });
+        Object.values(state.industries || {}).forEach(inds => {
+          (inds || []).forEach(ind => {
+            (ind.stocks || []).forEach(st => {
+              if (!seen.has(st.symbol)) { seen.add(st.symbol); sourcePool.push(st); }
+            });
+          });
+        });
+      } else {
+        sourcePool = state.hotStocks.filter(h => h.market === state.hotMarket);
+      }
 
       let items = sourcePool
         .map(h => {
@@ -1687,7 +1981,7 @@
       else if (state.hotSort === "chg-asc") list.sort((a, b) => a.chgPct - b.chgPct);
 
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 sm:col-span-3 glass-card rounded-2xl p-8 text-center text-xs text-slate-400">当前板块未找到匹配标的，可切换其他板块或清空搜索词。</div>`;
+        grid.innerHTML = `<div class="col-span-2 sm:col-span-3 glass-card rounded-2xl p-6 text-center text-xs text-slate-400">内置热门库未找到「${q}」，可点击上方「全网搜」实时检索全球任意上市公司。</div>`;
         return;
       }
 
@@ -2130,7 +2424,33 @@
     document.getElementById("hot-search").addEventListener("input", (e) => {
       state.hotQuery = e.target.value;
       renderHotGrid();
+      clearTimeout(liveSearchTimer);
+      if (state.proxyUrl && state.hotQuery.trim().length >= 2) {
+        liveSearchTimer = setTimeout(() => runLiveGlobalSearch(state.hotQuery, false), 450);
+      } else if (!state.hotQuery.trim()) {
+        const panel = document.getElementById("hot-live-results");
+        if (panel) { panel.classList.add("hidden"); panel.innerHTML = ""; }
+      }
     });
+    document.getElementById("hot-search").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runLiveGlobalSearch(e.target.value, true);
+      }
+    });
+    document.getElementById("btn-hot-live-search").addEventListener("click", () => {
+      const val = document.getElementById("hot-search").value;
+      runLiveGlobalSearch(val, true);
+    });
+    document.getElementById("btn-save-proxy").addEventListener("click", () => {
+      const inp = document.getElementById("in-proxy-url");
+      state.proxyUrl = normalizeProxyUrl(inp ? inp.value : "");
+      saveState();
+      syncProxyUI();
+      showToast(state.proxyUrl ? "已保存全市场搜索接口地址" : "已清空搜索接口地址");
+    });
+    document.getElementById("btn-test-proxy").addEventListener("click", () => testProxyConnection());
+    document.getElementById("btn-live-refresh-watch").addEventListener("click", () => refreshWatchlistLive());
 
     document.getElementById("btn-toggle-more-industries").addEventListener("click", () => {
       state.hotIndustriesExpanded = !state.hotIndustriesExpanded;
@@ -2393,6 +2713,7 @@
     // Init
     loadState();
     applyTheme(state.theme, false);
+    syncProxyUI();
     renderAll();
     if (window.lucide) lucide.createIcons();
 
