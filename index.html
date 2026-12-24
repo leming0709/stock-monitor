@@ -392,7 +392,7 @@
           <button type="button" data-filter="sell" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">卖出机会</button>
           <button type="button" data-filter="hold" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">观望</button>
         </div>
-        <button id="btn-live-refresh-watch" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-semibold transition shrink-0">实时刷新</button>
+        <button id="btn-live-refresh-watch" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-semibold transition shrink-0">实时刷新</button>
           <select id="sort-select" aria-label="排序方式" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500 shrink-0">
           <option value="score-desc">按买入机会排序</option>
           <option value="score-asc">按卖出机会排序</option>
@@ -546,24 +546,6 @@
             <span class="w-6 h-6 rounded-full border border-emerald-300 shadow-inner" style="background:#d1fae5;"></span>
             <span class="text-[11px] font-medium text-slate-200">淡绿色</span>
           </button>
-        </div>
-      </div>
-
-      <!-- Live Global Search Proxy Config (Cloudflare Worker) -->
-      <div class="glass-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold text-white">全市场实时搜索接口</h2>
-            <p class="text-xs text-slate-400 mt-0.5">填入你的 Cloudflare Worker 地址，即可实时搜索全球任意股票并拉取 30 日 K 线</p>
-          </div>
-          <span id="proxy-status-badge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 font-medium shrink-0">未配置</span>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="in-proxy-url" type="url" placeholder="https://zhixinhao-proxy.你的子域名.workers.dev" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="btn-save-proxy" type="button" class="px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">保存</button>
-            <button id="btn-test-proxy" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">测试连接</button>
-          </div>
         </div>
       </div>
 
@@ -1097,8 +1079,7 @@
       selectedSymbol: null,
       simOffsetPct: 0,
       jsonMode: "export",
-      theme: "black",
-      proxyUrl: ""
+      theme: "black"
     };
 
     let detailChartInstance = null;
@@ -1117,9 +1098,6 @@
           if (parsed.theme && THEME_META[parsed.theme]) {
             state.theme = parsed.theme;
           }
-          if (typeof parsed.proxyUrl === "string") {
-            state.proxyUrl = normalizeProxyUrl(parsed.proxyUrl);
-          }
         }
       } catch (e) {}
     }
@@ -1129,8 +1107,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           stocks: state.stocks,
           rules: state.rules,
-          theme: state.theme,
-          proxyUrl: state.proxyUrl
+          theme: state.theme
         }));
       } catch (e) {}
     }
@@ -1676,64 +1653,223 @@
     }
 
 
-    // ===== Full-Market Live Search & On-Demand Quote (Cloudflare Worker) =====
-    function normalizeProxyUrl(raw) {
-      const v = (raw || "").trim().replace(/\/+$/, "");
-      if (!v) return "";
-      if (!/^https?:\/\//i.test(v)) return "https://" + v;
-      return v;
+    // ===== Full-Market Live Search & On-Demand Quote (Direct China-Friendly JSONP) =====
+
+    let __zxhJsonpSeq = 0;
+    let __zxhSmartboxQueue = Promise.resolve();
+
+    function loadJsonpScript(url, timeoutMs = 8000) {
+      return new Promise((resolve, reject) => {
+        const sc = document.createElement("script");
+        sc.src = url;
+        sc.async = true;
+        let done = false;
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          sc.remove();
+          reject(new Error("timeout"));
+        }, timeoutMs);
+        sc.onload = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          sc.remove();
+          resolve();
+        };
+        sc.onerror = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          sc.remove();
+          reject(new Error("script_error"));
+        };
+        document.head.appendChild(sc);
+      });
     }
 
-    function syncProxyUI() {
-      const inp = document.getElementById("in-proxy-url");
-      const badge = document.getElementById("proxy-status-badge");
-      const dashRefreshBtn = document.getElementById("btn-live-refresh-watch");
-      if (inp && document.activeElement !== inp) inp.value = state.proxyUrl || "";
-      if (badge) {
-        if (state.proxyUrl) {
-          badge.textContent = "已配置";
-          badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-medium shrink-0";
-        } else {
-          badge.textContent = "未配置";
-          badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 font-medium shrink-0";
+    function searchTencentDirect(rawQ) {
+      const q = (rawQ || "").trim();
+      if (!q) return Promise.resolve([]);
+      const run = async () => {
+        try { delete window.v_hint; } catch (e) { window.v_hint = undefined; }
+        const url = `https://smartbox.gtimg.cn/s3/?v=2&t=all&c=1&q=${encodeURIComponent(q)}&r=${Date.now()}_${++__zxhJsonpSeq}`;
+        await loadJsonpScript(url, 7000);
+        const raw = typeof window.v_hint === "string" ? window.v_hint : "";
+        if (!raw || raw === "N") return [];
+        const items = raw.split("^");
+        const seen = new Set();
+        const out = [];
+        for (const row of items) {
+          const parts = row.split("~");
+          if (parts.length < 3) continue;
+          const mkt = (parts[0] || "").toLowerCase();
+          const code = (parts[1] || "").trim();
+          const name = (parts[2] || "").trim();
+          const typ = (parts[4] || "").toUpperCase();
+          if (!code || !["us", "sh", "sz", "hk", "bj"].includes(mkt)) continue;
+          if (typ.includes("QH") || typ.includes("OP")) continue;
+
+          let symbol = "";
+          let qtCode = "";
+          let exchange = "";
+          let currency = "$";
+          if (mkt === "us") {
+            const cleanTicker = code.replace(/\.(oq|n|am|pk|a)$/i, "").toUpperCase();
+            symbol = cleanTicker;
+            qtCode = "us" + code.toUpperCase();
+            exchange = code.toLowerCase().endsWith(".oq") ? "纳斯达克" : (code.toLowerCase().endsWith(".n") ? "纽交所" : "美股");
+            currency = "$";
+          } else if (mkt === "sh") {
+            symbol = code + ".SS";
+            qtCode = "sh" + code;
+            exchange = "沪A";
+            currency = "¥";
+          } else if (mkt === "sz") {
+            symbol = code + ".SZ";
+            qtCode = "sz" + code;
+            exchange = "深A";
+            currency = "¥";
+          } else if (mkt === "bj") {
+            symbol = code + ".BJ";
+            qtCode = "bj" + code;
+            exchange = "北交所";
+            currency = "¥";
+          } else if (mkt === "hk") {
+            const padded = code.padStart(5, "0");
+            symbol = padded.replace(/^0+(?=\d{4})/, "") + ".HK";
+            qtCode = "hk" + padded;
+            exchange = "港股";
+            currency = "HK$";
+          }
+          if (!symbol || seen.has(symbol)) continue;
+          seen.add(symbol);
+          out.push({
+            symbol,
+            qtCode,
+            name: name || symbol,
+            exchange,
+            currency,
+            quoteType: typ.includes("ETF") ? "ETF" : (typ.includes("ZS") ? "指数" : "股票"),
+            sector: exchange
+          });
+          if (out.length >= 10) break;
         }
-      }
-      if (dashRefreshBtn) {
-        dashRefreshBtn.classList.toggle("hidden", !state.proxyUrl);
-      }
+        return out;
+      };
+      __zxhSmartboxQueue = __zxhSmartboxQueue.then(run, run);
+      return __zxhSmartboxQueue;
     }
 
-    async function testProxyConnection() {
-      const inp = document.getElementById("in-proxy-url");
-      const badge = document.getElementById("proxy-status-badge");
-      const url = normalizeProxyUrl(inp ? inp.value : state.proxyUrl);
-      if (!url) {
-        showToast("请先输入 Cloudflare Worker 地址");
-        return;
+    function deriveTencentQtCandidates(sym, qtCodeHint) {
+      const cands = [];
+      if (qtCodeHint) cands.push(qtCodeHint);
+      const s = (sym || "").trim().toUpperCase();
+      if (/^\d{6}\.SS$/.test(s)) {
+        cands.push("sh" + s.slice(0, 6));
+      } else if (/^\d{6}\.SZ$/.test(s)) {
+        cands.push("sz" + s.slice(0, 6));
+      } else if (/^\d{6}\.BJ$/.test(s)) {
+        cands.push("bj" + s.slice(0, 6));
+      } else if (/^\d{1,5}\.HK$/.test(s)) {
+        cands.push("hk" + s.replace(".HK", "").padStart(5, "0"));
+      } else if (/^[A-Z0-9.-]+$/.test(s) && !s.endsWith(".T") && !s.endsWith(".KS") && !s.endsWith(".KQ")) {
+        cands.push("us" + s + ".OQ", "us" + s + ".N", "us" + s + ".AM", "us" + s);
       }
-      if (badge) {
-        badge.textContent = "测试中...";
-        badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-medium shrink-0";
-      }
-      try {
-        const res = await fetch(url + "/ping");
-        const data = await res.json();
-        if (data && data.ok) {
-          state.proxyUrl = url;
-          saveState();
-          syncProxyUI();
-          if (badge) badge.textContent = "已连接";
-          showToast("连接成功！现在可以实时搜索全球任意股票");
-        } else {
-          throw new Error("invalid response");
+      return [...new Set(cands)];
+    }
+
+    async function fetchTencentKlineSingle(qtCode) {
+      const varName = `__zxh_kl_${Date.now()}_${++__zxhJsonpSeq}`;
+      const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?_var=${varName}&param=${encodeURIComponent(qtCode)},day,,,250,qfq&r=${Date.now()}`;
+      await loadJsonpScript(url, 8000);
+      const payload = window[varName];
+      try { delete window[varName]; } catch (e) { window[varName] = undefined; }
+      const node = payload && payload.data && payload.data[qtCode];
+      if (!node) return null;
+      const rows = Array.isArray(node.qfqday) && node.qfqday.length ? node.qfqday : (Array.isArray(node.day) ? node.day : []);
+      if (rows.length < 2) return null;
+
+      const closes = [];
+      const highs = [];
+      const lows = [];
+      const vols = [];
+      for (const r of rows) {
+        const c = parseFloat(r[2]);
+        const h = parseFloat(r[3]);
+        const l = parseFloat(r[4]);
+        const v = parseFloat(r[5]);
+        if (isFinite(c) && c > 0) {
+          closes.push(+c.toFixed(2));
+          highs.push(isFinite(h) && h > 0 ? +h.toFixed(2) : +c.toFixed(2));
+          lows.push(isFinite(l) && l > 0 ? +l.toFixed(2) : +c.toFixed(2));
+          vols.push(isFinite(v) && v >= 0 ? v : 0);
         }
-      } catch (e) {
-        if (badge) {
-          badge.textContent = "连接失败";
-          badge.className = "text-[11px] px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 font-medium shrink-0";
-        }
-        showToast("无法连接到该接口，请检查 Worker 地址与网络");
       }
+      if (closes.length < 2) return null;
+
+      let livePrice = closes[closes.length - 1];
+      let prevClose = closes[closes.length - 2];
+      let liveName = "";
+      const qtArr = node.qt && node.qt[qtCode];
+      if (Array.isArray(qtArr)) {
+        const p = parseFloat(qtArr[3]);
+        const pc = parseFloat(qtArr[4]);
+        if (isFinite(p) && p > 0) livePrice = +p.toFixed(2);
+        if (isFinite(pc) && pc > 0) prevClose = +pc.toFixed(2);
+        if (qtArr[1]) liveName = String(qtArr[1]).trim();
+      }
+
+      const hist30 = closes.slice(-30);
+      if (hist30.length > 0 && Math.abs(hist30[hist30.length - 1] - livePrice) > 0.001) {
+        hist30[hist30.length - 1] = livePrice;
+      }
+
+      const avg = arr => arr.length ? +(arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2) : livePrice;
+      const ma60 = avg(closes.slice(-Math.min(60, closes.length)));
+      const ma200 = avg(closes.slice(-Math.min(200, closes.length)));
+      const low52 = +Math.min(...lows).toFixed(2);
+      const high52 = +Math.max(...highs).toFixed(2);
+
+      let volRatio = null;
+      if (vols.length >= 6) {
+        const latestVol = vols[vols.length - 1];
+        const prevVols = vols.slice(-Math.min(21, vols.length), -1).filter(v => v > 0);
+        if (prevVols.length >= 5 && latestVol > 0) {
+          const avgV = prevVols.reduce((a, b) => a + b, 0) / prevVols.length;
+          if (avgV > 0) volRatio = +(latestVol / avgV).toFixed(2);
+        }
+      }
+
+      const lower = qtCode.toLowerCase();
+      let currency = "$";
+      if (lower.startsWith("sh") || lower.startsWith("sz") || lower.startsWith("bj")) currency = "¥";
+      else if (lower.startsWith("hk")) currency = "HK$";
+
+      return {
+        qtCode,
+        name: liveName,
+        currency,
+        price: livePrice,
+        prevClose,
+        ma60,
+        ma200,
+        low52,
+        high52,
+        volRatio,
+        history: hist30
+      };
+    }
+
+    async function fetchDirectQuote(sym, qtCodeHint) {
+      const cands = deriveTencentQtCandidates(sym, qtCodeHint);
+      for (const code of cands) {
+        try {
+          const q = await fetchTencentKlineSingle(code);
+          if (q && typeof q.price === "number") return { ...q, symbol: sym };
+        } catch (e) {}
+      }
+      throw new Error("direct_quote_failed");
     }
 
     let liveSearchTimer = null;
@@ -1746,69 +1882,62 @@
         panel.innerHTML = "";
         return;
       }
-      if (!state.proxyUrl) {
-        if (explicitClick) {
-          panel.classList.remove("hidden");
-          panel.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs text-slate-300">尚未配置全市场实时搜索接口（Cloudflare Worker），配置后可搜全球任意上市公司。</div>
-              <button type="button" id="btn-goto-proxy-cfg" class="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold shrink-0">去配置 →</button>
-            </div>
-          `;
-          const goBtn = document.getElementById("btn-goto-proxy-cfg");
-          if (goBtn) goBtn.addEventListener("click", () => switchTab("rules"));
-        } else {
-          panel.classList.add("hidden");
-        }
-        return;
-      }
 
       panel.classList.remove("hidden");
       panel.innerHTML = `<div class="text-xs text-slate-400">正在全市场实时搜索「${q}」...</div>`;
 
+      let quotes = [];
+      const usedSource = "免代理直连";
       try {
-        const res = await fetch(`${state.proxyUrl}/search?q=${encodeURIComponent(q)}`);
-        const data = await res.json();
-        const quotes = Array.isArray(data.quotes) ? data.quotes : [];
-        if (quotes.length === 0) {
-          panel.innerHTML = `<div class="text-xs text-slate-400">全市场未找到「${q}」相关的上市标的，请尝试输入英文名或代码（如 SPCX、BABA、0700.HK）。</div>`;
-          return;
-        }
-        const watchedSet = new Set(state.stocks.map(s => s.symbol.toUpperCase()));
-        panel.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-white">全市场实时搜索结果（${quotes.length}）</span>
-            <button type="button" id="btn-close-live-res" class="text-[11px] text-slate-400 hover:text-white">收起</button>
-          </div>
-          <div class="divide-y divide-slate-800/80">
-            ${quotes.map(item => {
-              const isW = watchedSet.has(item.symbol.toUpperCase());
-              return `
-                <div class="py-2 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-xs font-extrabold text-white">${item.symbol}</span>
-                      <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold">${item.exchange || item.quoteType}</span>
-                    </div>
-                    <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.name}${item.sector ? " · " + item.sector : ""}</div>
-                  </div>
-                  <button type="button" data-live-add="${item.symbol}" data-live-name="${item.name.replace(/"/g, "&quot;")}" data-live-sector="${(item.sector || "").replace(/"/g, "&quot;")}" class="btn-live-add px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition shrink-0 ${isW ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-slate-800/90 hover:bg-sky-500/20 text-sky-300 border-slate-700"}">${isW ? "✓ 已监控" : "+ 加入监控"}</button>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `;
-        const closeBtn = document.getElementById("btn-close-live-res");
-        if (closeBtn) closeBtn.addEventListener("click", () => panel.classList.add("hidden"));
-        panel.querySelectorAll(".btn-live-add").forEach(btn => {
-          btn.addEventListener("click", () => addLiveSymbolToWatchlist(btn.dataset.liveAdd, btn.dataset.liveName, btn.dataset.liveSector, btn));
-        });
+        quotes = await searchTencentDirect(q);
       } catch (e) {
-        panel.innerHTML = `<div class="text-xs text-rose-400">全市场实时搜索失败，请检查「策略」页中的 Cloudflare Worker 地址是否正常。</div>`;
+        panel.innerHTML = `<div class="text-xs text-rose-400">全市场搜索暂时无响应，请检查网络连接后重试。</div>`;
+        return;
       }
+
+      if (quotes.length === 0) {
+        panel.innerHTML = `<div class="text-xs text-slate-400">全市场未找到「${q}」相关的上市标的，请尝试输入股票代码、中文名或英文名（如 SPCX、茅台、腾讯、TSLA）。</div>`;
+        return;
+      }
+      const watchedSet = new Set(state.stocks.map(s => s.symbol.toUpperCase()));
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-white">全市场实时搜索（${quotes.length}）</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-medium">${usedSource}</span>
+          </div>
+          <button type="button" id="btn-close-live-res" class="text-[11px] text-slate-400 hover:text-white">收起</button>
+        </div>
+        <div class="divide-y divide-slate-800/80">
+          ${quotes.map(item => {
+            const isW = watchedSet.has(item.symbol.toUpperCase());
+            return `
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-extrabold text-white">${item.symbol}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold">${item.exchange || item.quoteType}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.name}${item.sector && item.sector !== item.exchange ? " · " + item.sector : ""}</div>
+                </div>
+                <button type="button" data-live-add="${item.symbol}" data-live-qt="${item.qtCode || ""}" data-live-name="${(item.name || "").replace(/"/g, "&quot;")}" data-live-sector="${(item.sector || "").replace(/"/g, "&quot;")}" class="btn-live-add px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition shrink-0 ${isW ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-slate-800/90 hover:bg-sky-500/20 text-sky-300 border-slate-700"}">${isW ? "✓ 已监控" : "+ 加入监控"}</button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      const closeBtn = document.getElementById("btn-close-live-res");
+      if (closeBtn) closeBtn.addEventListener("click", () => panel.classList.add("hidden"));
+      panel.querySelectorAll(".btn-live-add").forEach(btn => {
+        btn.addEventListener("click", () => addLiveSymbolToWatchlist(btn.dataset.liveAdd, btn.dataset.liveName, btn.dataset.liveSector, btn, btn.dataset.liveQt));
+      });
     }
 
-    async function addLiveSymbolToWatchlist(sym, fallbackName, fallbackSector, btnEl) {
+    async function fetchLiveQuoteAny(sym, qtCodeHint) {
+      return await fetchDirectQuote(sym, qtCodeHint);
+    }
+
+    async function addLiveSymbolToWatchlist(sym, fallbackName, fallbackSector, btnEl, qtCodeHint) {
       const idx = state.stocks.findIndex(s => s.symbol.toUpperCase() === sym.toUpperCase());
       if (idx >= 0) {
         if (state.stocks.length <= 1) {
@@ -1825,24 +1954,17 @@
         showToast(`已从监控移除 ${sym}`);
         return;
       }
-      if (!state.proxyUrl) {
-        showToast("请先在「策略」页配置全市场搜索接口");
-        return;
-      }
       if (btnEl) {
         btnEl.disabled = true;
         btnEl.textContent = "拉取中...";
       }
       try {
-        const res = await fetch(`${state.proxyUrl}/quote?symbol=${encodeURIComponent(sym)}`);
-        const q = await res.json();
-        if (!res.ok || !q || typeof q.price !== "number") {
-          throw new Error(q?.error || "quote failed");
-        }
+        const q = await fetchLiveQuoteAny(sym, qtCodeHint);
         const buyT = +(q.price * 0.95).toFixed(2);
         const sellT = +(q.price * 1.12).toFixed(2);
         state.stocks.unshift({
           symbol: q.symbol || sym,
+          qtCode: q.qtCode || qtCodeHint || "",
           name: `${fallbackName || q.name || sym}${fallbackSector ? " (" + fallbackSector + ")" : ""}`,
           currency: q.currency || "$",
           price: q.price,
@@ -1867,7 +1989,7 @@
           btnEl.textContent = "✓ 已监控";
           btnEl.className = "btn-live-add px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition shrink-0 bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
         }
-        showToast(`已拉取真实行情并将 ${q.symbol || sym} 加入监控`);
+        showToast(`已直连拉取真实 30 日 K 线并将 ${q.symbol || sym} 加入监控`);
       } catch (e) {
         if (btnEl) {
           btnEl.disabled = false;
@@ -1878,10 +2000,6 @@
     }
 
     async function refreshWatchlistLive() {
-      if (!state.proxyUrl) {
-        showToast("请先在「策略」页配置全市场搜索接口");
-        return;
-      }
       const btn = document.getElementById("btn-live-refresh-watch");
       if (btn) {
         btn.disabled = true;
@@ -1890,11 +2008,11 @@
       let updated = 0;
       await Promise.all(state.stocks.map(async (st) => {
         try {
-          const res = await fetch(`${state.proxyUrl}/quote?symbol=${encodeURIComponent(st.symbol)}`);
-          const q = await res.json();
-          if (res.ok && q && typeof q.price === "number") {
+          const q = await fetchLiveQuoteAny(st.symbol, st.qtCode);
+          if (q && typeof q.price === "number") {
             st.price = q.price;
             st.prevClose = q.prevClose || st.prevClose;
+            if (q.qtCode) st.qtCode = q.qtCode;
             if (typeof q.ma60 === "number") st.ma60 = q.ma60;
             if (typeof q.ma200 === "number") st.ma200 = q.ma200;
             if (typeof q.low52 === "number") st.low52 = q.low52;
@@ -1912,11 +2030,11 @@
         if (ts) {
           const now = new Date();
           const pad = n => String(n).padStart(2, "0");
-          ts.textContent = `实时接口刷新：${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          ts.textContent = `实时直连刷新：${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
         }
         showToast(`已实时刷新 ${updated} 只监控标的最新行情`);
       } else {
-        showToast("实时刷新失败，请检查接口连接");
+        showToast("实时刷新暂无更新，请检查网络后重试");
       }
       if (btn) {
         btn.disabled = false;
@@ -2425,7 +2543,7 @@
       state.hotQuery = e.target.value;
       renderHotGrid();
       clearTimeout(liveSearchTimer);
-      if (state.proxyUrl && state.hotQuery.trim().length >= 2) {
+      if (state.hotQuery.trim().length >= 2) {
         liveSearchTimer = setTimeout(() => runLiveGlobalSearch(state.hotQuery, false), 450);
       } else if (!state.hotQuery.trim()) {
         const panel = document.getElementById("hot-live-results");
@@ -2442,14 +2560,6 @@
       const val = document.getElementById("hot-search").value;
       runLiveGlobalSearch(val, true);
     });
-    document.getElementById("btn-save-proxy").addEventListener("click", () => {
-      const inp = document.getElementById("in-proxy-url");
-      state.proxyUrl = normalizeProxyUrl(inp ? inp.value : "");
-      saveState();
-      syncProxyUI();
-      showToast(state.proxyUrl ? "已保存全市场搜索接口地址" : "已清空搜索接口地址");
-    });
-    document.getElementById("btn-test-proxy").addEventListener("click", () => testProxyConnection());
     document.getElementById("btn-live-refresh-watch").addEventListener("click", () => refreshWatchlistLive());
 
     document.getElementById("btn-toggle-more-industries").addEventListener("click", () => {
@@ -2713,7 +2823,6 @@
     // Init
     loadState();
     applyTheme(state.theme, false);
-    syncProxyUI();
     renderAll();
     if (window.lucide) lucide.createIcons();
 
