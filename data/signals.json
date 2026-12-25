@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 07:38 (UTC+8)",
+  "updated_at": "2026-12-26 03:06 (UTC+8)",
   "market": {
     "vix": 14.82,
     "vixPrev": 15.68
@@ -9,40 +9,40 @@
       {
         "symbol": "^N225",
         "name": "日经225",
-        "value": 60196.63,
-        "prevClose": 61013.6
+        "value": 60615.39,
+        "prevClose": 60196.63
       },
       {
         "symbol": "^KS11",
         "name": "韩国综合",
-        "value": 5223.44,
-        "prevClose": 5173.41
+        "value": 5246.43,
+        "prevClose": 5223.44
       }
     ],
     "CN": [
       {
         "symbol": "000001.SS",
         "name": "上证指数",
-        "value": 3578.63,
-        "prevClose": 3603.06
+        "value": 3583.72,
+        "prevClose": 3578.63
       },
       {
         "symbol": "399001.SZ",
         "name": "深圳指数",
-        "value": 10437.29,
-        "prevClose": 10621.37
+        "value": 10478.06,
+        "prevClose": 10437.29
       },
       {
         "symbol": "399006.SZ",
         "name": "创业板指",
-        "value": 2238.04,
-        "prevClose": 2238.04
+        "value": 2189.33,
+        "prevClose": 2189.33
       },
       {
         "symbol": "000688.SS",
         "name": "科创50",
-        "value": 1263.06,
-        "prevClose": 1263.06
+        "value": 1234.62,
+        "prevClose": 1234.62
       }
     ],
     "US": [
@@ -363,7 +363,7 @@
       "ma200": 3113.28,
       "low52": 2686.0,
       "high52": 3944.0,
-      "volRatio": 0.82,
+      "volRatio": 0.42,
       "pe": null,
       "sector": "汽车制造"
     },
@@ -411,7 +411,7 @@
       "ma200": 3670.91,
       "low52": 3113.0,
       "high52": 4513.0,
-      "volRatio": 0.42,
+      "volRatio": 0.27,
       "pe": null,
       "sector": "娱乐电子"
     },
@@ -459,7 +459,7 @@
       "ma200": 5149.17,
       "low52": 2696.5,
       "high52": 8632.0,
-      "volRatio": 0.86,
+      "volRatio": 0.75,
       "pe": null,
       "sector": "AI科技投资"
     },
@@ -505,9 +505,9 @@
       ],
       "ma60": 9484.23,
       "ma200": 10445.92,
-      "low52": 6644.0,
+      "low52": 6758.0,
       "high52": 15760.0,
-      "volRatio": 0.6,
+      "volRatio": 0.43,
       "pe": null,
       "sector": "半导体设备"
     },
@@ -747,7 +747,7 @@
       "ma200": 1353.79,
       "low52": 1168.63,
       "high52": 1555.0,
-      "volRatio": 0.56,
+      "volRatio": 0.58,
       "pe": null,
       "sector": "白酒消费"
     },
@@ -795,7 +795,7 @@
       "ma200": 57.55,
       "low52": 35.9,
       "high52": 81.05,
-      "volRatio": 0.45,
+      "volRatio": 0.62,
       "pe": null,
       "sector": "AI服务器"
     },
@@ -843,7 +843,7 @@
       "ma200": 1057.81,
       "low52": 651.88,
       "high52": 1595.55,
-      "volRatio": 0.81,
+      "volRatio": 0.75,
       "pe": null,
       "sector": "国产AI芯片"
     },
@@ -891,7 +891,7 @@
       "ma200": 253.44,
       "low52": 157.88,
       "high52": 370.3,
-      "volRatio": 0.59,
+      "volRatio": 0.65,
       "pe": null,
       "sector": "国产算力"
     },
@@ -939,7 +939,7 @@
       "ma200": 297.36,
       "low52": 183.03,
       "high52": 471.59,
-      "volRatio": 0.67,
+      "volRatio": 0.7,
       "pe": null,
       "sector": "半导体设备"
     },
@@ -987,7 +987,7 @@
       "ma200": 19.27,
       "low52": 17.28,
       "high52": 25.11,
-      "volRatio": 0.51,
+      "volRatio": 0.91,
       "pe": null,
       "sector": "互联网券商"
     },
@@ -1035,7 +1035,7 @@
       "ma200": 80.83,
       "low52": 68.77,
       "high52": 110.77,
-      "volRatio": 0.48,
+      "volRatio": 0.45,
       "pe": null,
       "sector": "白酒消费"
     },
@@ -1083,7 +1083,7 @@
       "ma200": 28.34,
       "low52": 25.65,
       "high52": 31.96,
-      "volRatio": 0.66,
+      "volRatio": 0.55,
       "pe": null,
       "sector": "红利水电"
     },
@@ -1521,9 +1521,9 @@
             ],
             "ma60": 9484.23,
             "ma200": 10445.92,
-            "low52": 6644.0,
+            "low52": 6758.0,
             "high52": 15760.0,
-            "volRatio": 0.6,
+            "volRatio": 0.43,
             "pe": null,
             "sector": "半导设备"
           },
@@ -1571,7 +1571,7 @@
             "ma200": 29597.6,
             "low52": 19635.0,
             "high52": 41850.0,
-            "volRatio": 0.72,
+            "volRatio": 0.47,
             "pe": null,
             "sector": "测试设备"
           },
@@ -1619,7 +1619,7 @@
             "ma200": 61803.95,
             "low52": 40590.0,
             "high52": 88480.0,
-            "volRatio": 0.72,
+            "volRatio": 0.64,
             "pe": null,
             "sector": "切割设备"
           },
@@ -1665,9 +1665,9 @@
             ],
             "ma60": 2912.18,
             "ma200": 3371.26,
-            "low52": 2115.0,
+            "low52": 2138.0,
             "high52": 5123.0,
-            "volRatio": 0.54,
+            "volRatio": 0.41,
             "pe": null,
             "sector": "车用芯片"
           },
@@ -1715,7 +1715,7 @@
             "ma200": 39646.18,
             "low52": 28890.0,
             "high52": 57490.0,
-            "volRatio": 0.78,
+            "volRatio": 0.55,
             "pe": null,
             "sector": "光掩膜检"
           },
@@ -1763,7 +1763,7 @@
             "ma200": 6755.84,
             "low52": 3085.0,
             "high52": 12250.0,
-            "volRatio": 0.53,
+            "volRatio": 0.4,
             "pe": null,
             "sector": "被动元件"
           },
@@ -1809,9 +1809,9 @@
             ],
             "ma60": 3188.57,
             "ma200": 3233.14,
-            "low52": 2179.0,
+            "low52": 2191.5,
             "high52": 3916.0,
-            "volRatio": 0.49,
+            "volRatio": 0.31,
             "pe": null,
             "sector": "电子陶瓷"
           },
@@ -1859,7 +1859,7 @@
             "ma200": 2865.86,
             "low52": 1919.0,
             "high52": 4111.0,
-            "volRatio": 0.88,
+            "volRatio": 0.51,
             "pe": null,
             "sector": "电子元件"
           },
@@ -1907,7 +1907,7 @@
             "ma200": 3670.91,
             "low52": 3113.0,
             "high52": 4513.0,
-            "volRatio": 0.42,
+            "volRatio": 0.27,
             "pe": null,
             "sector": "消费电子"
           },
@@ -1955,7 +1955,7 @@
             "ma200": 14872.54,
             "low52": 10652.0,
             "high52": 17532.0,
-            "volRatio": 0.58,
+            "volRatio": 0.45,
             "pe": null,
             "sector": "工业传感"
           },
@@ -2003,7 +2003,7 @@
             "ma200": 5127.56,
             "low52": 4464.0,
             "high52": 5899.0,
-            "volRatio": 0.46,
+            "volRatio": 0.3,
             "pe": null,
             "sector": "电气重工"
           },
@@ -2250,7 +2250,7 @@
             "ma200": 3113.28,
             "low52": 2686.0,
             "high52": 3944.0,
-            "volRatio": 0.82,
+            "volRatio": 0.42,
             "pe": null,
             "sector": "整车制造"
           },
@@ -2298,7 +2298,7 @@
             "ma200": 1572.55,
             "low52": 1251.0,
             "high52": 1941.5,
-            "volRatio": 2.12,
+            "volRatio": 0.7,
             "pe": null,
             "sector": "整车制造"
           },
@@ -2346,7 +2346,7 @@
             "ma200": 317.98,
             "low52": 228.5,
             "high52": 463.8,
-            "volRatio": 4.39,
+            "volRatio": 1.34,
             "pe": null,
             "sector": "整车制造"
           },
@@ -2394,7 +2394,7 @@
             "ma200": 2010.12,
             "low52": 1744.0,
             "high52": 2391.5,
-            "volRatio": 0.55,
+            "volRatio": 0.23,
             "pe": null,
             "sector": "整车制造"
           },
@@ -2442,7 +2442,7 @@
             "ma200": 2591.92,
             "low52": 2288.0,
             "high52": 3598.0,
-            "volRatio": 0.9,
+            "volRatio": 0.32,
             "pe": null,
             "sector": "整车制造"
           },
@@ -2490,7 +2490,7 @@
             "ma200": 1922.97,
             "low52": 1808.0,
             "high52": 2300.0,
-            "volRatio": 0.8,
+            "volRatio": 0.46,
             "pe": null,
             "sector": "汽配龙头"
           },
@@ -2538,7 +2538,7 @@
             "ma200": 3763.49,
             "low52": 3231.0,
             "high52": 4420.0,
-            "volRatio": 0.46,
+            "volRatio": 0.33,
             "pe": null,
             "sector": "轮胎制造"
           },
@@ -2586,7 +2586,7 @@
             "ma200": 6359.98,
             "low52": 5047.0,
             "high52": 8428.0,
-            "volRatio": 1.12,
+            "volRatio": 0.83,
             "pe": null,
             "sector": "工业机器"
           },
@@ -2632,9 +2632,9 @@
             ],
             "ma60": 64064.83,
             "ma200": 68086.9,
-            "low52": 53580.0,
+            "low52": 53650.0,
             "high52": 84560.0,
-            "volRatio": 0.47,
+            "volRatio": 0.84,
             "pe": null,
             "sector": "气动控制"
           },
@@ -2682,7 +2682,7 @@
             "ma200": 22264.97,
             "low52": 17935.0,
             "high52": 26150.0,
-            "volRatio": 0.48,
+            "volRatio": 0.3,
             "pe": null,
             "sector": "暖通设备"
           },
@@ -2730,7 +2730,7 @@
             "ma200": 3870.91,
             "low52": 2622.0,
             "high52": 5195.0,
-            "volRatio": 0.69,
+            "volRatio": 0.47,
             "pe": null,
             "sector": "防务重工"
           },
@@ -2975,9 +2975,9 @@
             ],
             "ma60": 3316.3,
             "ma200": 3239.14,
-            "low52": 2481.0,
+            "low52": 2484.5,
             "high52": 3799.0,
-            "volRatio": 0.64,
+            "volRatio": 0.39,
             "pe": null,
             "sector": "大型银行"
           },
@@ -3025,7 +3025,7 @@
             "ma200": 3112.12,
             "low52": 2503.0,
             "high52": 3607.0,
-            "volRatio": 0.51,
+            "volRatio": 0.4,
             "pe": null,
             "sector": "大型银行"
           },
@@ -3073,7 +3073,7 @@
             "ma200": 7639.77,
             "low52": 5667.0,
             "high52": 8857.0,
-            "volRatio": 0.42,
+            "volRatio": 0.28,
             "pe": null,
             "sector": "大型银行"
           },
@@ -3121,7 +3121,7 @@
             "ma200": 513.65,
             "low52": 372.07,
             "high52": 613.4,
-            "volRatio": 0.47,
+            "volRatio": 0.23,
             "pe": null,
             "sector": "财产保险"
           },
@@ -3167,9 +3167,9 @@
             ],
             "ma60": 4995.37,
             "ma200": 4971.07,
-            "low52": 3512.0,
+            "low52": 3523.0,
             "high52": 5882.0,
-            "volRatio": 0.61,
+            "volRatio": 0.39,
             "pe": null,
             "sector": "综合商社"
           },
@@ -3217,7 +3217,7 @@
             "ma200": 5171.31,
             "low52": 4420.0,
             "high52": 6659.0,
-            "volRatio": 0.46,
+            "volRatio": 0.36,
             "pe": null,
             "sector": "综合商社"
           },
@@ -3265,7 +3265,7 @@
             "ma200": 2094.71,
             "low52": 1814.0,
             "high52": 2412.5,
-            "volRatio": 0.4,
+            "volRatio": 0.27,
             "pe": null,
             "sector": "综合商社"
           },
@@ -3313,7 +3313,7 @@
             "ma200": 5149.17,
             "low52": 2696.5,
             "high52": 8632.0,
-            "volRatio": 0.86,
+            "volRatio": 0.75,
             "pe": null,
             "sector": "科技投资"
           },
@@ -3361,7 +3361,7 @@
             "ma200": 8169.17,
             "low52": 6589.0,
             "high52": 10855.0,
-            "volRatio": 0.6,
+            "volRatio": 0.56,
             "pe": null,
             "sector": "游戏娱乐"
           },
@@ -3409,7 +3409,7 @@
             "ma200": 75045.5,
             "low52": 56080.0,
             "high52": 87900.0,
-            "volRatio": 0.48,
+            "volRatio": 0.39,
             "pe": null,
             "sector": "服饰零售"
           },
@@ -3457,7 +3457,7 @@
             "ma200": 13001.23,
             "low52": 6114.0,
             "high52": 19200.0,
-            "volRatio": 0.4,
+            "volRatio": 0.24,
             "pe": null,
             "sector": "人力科技"
           },
@@ -3505,7 +3505,7 @@
             "ma200": 7472.85,
             "low52": 6019.0,
             "high52": 10455.0,
-            "volRatio": 0.42,
+            "volRatio": 0.28,
             "pe": null,
             "sector": "创新制药"
           },
@@ -3704,7 +3704,7 @@
             "ma200": 5831.5,
             "low52": 4748.0,
             "high52": 7413.0,
-            "volRatio": 0.46,
+            "volRatio": 0.27,
             "pe": null,
             "sector": "创新药"
           },
@@ -3752,7 +3752,7 @@
             "ma200": 2405.97,
             "low52": 2093.0,
             "high52": 3002.0,
-            "volRatio": 0.39,
+            "volRatio": 0.21,
             "pe": null,
             "sector": "创新药"
           },
@@ -3800,7 +3800,7 @@
             "ma200": 2766.28,
             "low52": 2392.0,
             "high52": 3542.0,
-            "volRatio": 0.62,
+            "volRatio": 0.47,
             "pe": null,
             "sector": "创新药"
           },
@@ -3848,7 +3848,7 @@
             "ma200": 4745.56,
             "low52": 3723.0,
             "high52": 5654.0,
-            "volRatio": 0.47,
+            "volRatio": 0.4,
             "pe": null,
             "sector": "创新药"
           },
@@ -3896,7 +3896,7 @@
             "ma200": 3059.07,
             "low52": 2661.0,
             "high52": 3664.0,
-            "volRatio": 0.48,
+            "volRatio": 0.28,
             "pe": null,
             "sector": "创新药"
           },
@@ -3944,7 +3944,7 @@
             "ma200": 11514.05,
             "low52": 8854.0,
             "high52": 13460.0,
-            "volRatio": 0.53,
+            "volRatio": 0.34,
             "pe": null,
             "sector": "医药控股"
           },
@@ -3992,7 +3992,7 @@
             "ma200": 2310.79,
             "low52": 1909.0,
             "high52": 2738.5,
-            "volRatio": 0.77,
+            "volRatio": 0.56,
             "pe": null,
             "sector": "医疗器械"
           },
@@ -4040,7 +4040,7 @@
             "ma200": 1786.05,
             "low52": 1310.5,
             "high52": 2187.0,
-            "volRatio": 0.6,
+            "volRatio": 0.27,
             "pe": null,
             "sector": "医疗器械"
           },
@@ -4088,7 +4088,7 @@
             "ma200": 25846.95,
             "low52": 22330.0,
             "high52": 30030.0,
-            "volRatio": 0.37,
+            "volRatio": 0.34,
             "pe": null,
             "sector": "光学医疗"
           },
@@ -4136,7 +4136,7 @@
             "ma200": 2414.16,
             "low52": 2158.0,
             "high52": 2699.0,
-            "volRatio": 0.49,
+            "volRatio": 0.43,
             "pe": null,
             "sector": "创新药"
           },
@@ -4431,7 +4431,7 @@
             "ma200": 6378.04,
             "low52": 4865.0,
             "high52": 7806.0,
-            "volRatio": 0.51,
+            "volRatio": 0.33,
             "pe": null,
             "sector": "精细化工"
           },
@@ -4479,7 +4479,7 @@
             "ma200": 1085.07,
             "low52": 866.1,
             "high52": 1283.0,
-            "volRatio": 0.56,
+            "volRatio": 0.66,
             "pe": null,
             "sector": "综合化工"
           },
@@ -4527,7 +4527,7 @@
             "ma200": 1657.67,
             "low52": 1372.0,
             "high52": 1901.0,
-            "volRatio": 0.34,
+            "volRatio": 0.41,
             "pe": null,
             "sector": "综合化工"
           },
@@ -4575,7 +4575,7 @@
             "ma200": 1220.4,
             "low52": 1017.5,
             "high52": 1520.0,
-            "volRatio": 0.81,
+            "volRatio": 0.52,
             "pe": null,
             "sector": "化学纤维"
           },
@@ -4623,7 +4623,7 @@
             "ma200": 624.39,
             "low52": 531.0,
             "high52": 706.0,
-            "volRatio": 1.05,
+            "volRatio": 0.99,
             "pe": null,
             "sector": "钢铁冶炼"
           },
@@ -4671,7 +4671,7 @@
             "ma200": 1770.44,
             "low52": 1546.0,
             "high52": 2359.0,
-            "volRatio": 1.02,
+            "volRatio": 0.69,
             "pe": null,
             "sector": "钢铁冶炼"
           },
@@ -4717,9 +4717,9 @@
             ],
             "ma60": 1285.92,
             "ma200": 1316.38,
-            "low52": 1099.0,
+            "low52": 1102.0,
             "high52": 1544.0,
-            "volRatio": 0.49,
+            "volRatio": 0.47,
             "pe": null,
             "sector": "炼油化工"
           },
@@ -4767,7 +4767,7 @@
             "ma200": 3767.26,
             "low52": 3020.0,
             "high52": 4900.0,
-            "volRatio": 0.47,
+            "volRatio": 0.43,
             "pe": null,
             "sector": "油气开采"
           },
@@ -4815,7 +4815,7 @@
             "ma200": 8725.62,
             "low52": 5368.0,
             "high52": 13050.0,
-            "volRatio": 0.57,
+            "volRatio": 0.38,
             "pe": null,
             "sector": "有色金属"
           },
@@ -4863,7 +4863,7 @@
             "ma200": 2289.8,
             "low52": 1233.5,
             "high52": 3491.25,
-            "volRatio": 0.35,
+            "volRatio": 0.37,
             "pe": null,
             "sector": "电线电缆"
           },
@@ -5158,7 +5158,7 @@
             "ma200": 160.56,
             "low52": 142.8,
             "high52": 180.6,
-            "volRatio": 0.63,
+            "volRatio": 0.59,
             "pe": null,
             "sector": "电信运营"
           },
@@ -5206,7 +5206,7 @@
             "ma200": 2797.36,
             "low52": 2518.0,
             "high52": 3109.0,
-            "volRatio": 0.37,
+            "volRatio": 0.27,
             "pe": null,
             "sector": "电信运营"
           },
@@ -5254,7 +5254,7 @@
             "ma200": 227.91,
             "low52": 203.3,
             "high52": 251.8,
-            "volRatio": 0.56,
+            "volRatio": 0.57,
             "pe": null,
             "sector": "电信运营"
           },
@@ -5302,7 +5302,7 @@
             "ma200": 6273.24,
             "low52": 4933.0,
             "high52": 7566.0,
-            "volRatio": 0.58,
+            "volRatio": 0.39,
             "pe": null,
             "sector": "远洋航运"
           },
@@ -5350,7 +5350,7 @@
             "ma200": 6394.84,
             "low52": 4570.0,
             "high52": 7672.0,
-            "volRatio": 0.53,
+            "volRatio": 0.4,
             "pe": null,
             "sector": "远洋航运"
           },
@@ -5398,7 +5398,7 @@
             "ma200": 2912.34,
             "low52": 2143.5,
             "high52": 3552.0,
-            "volRatio": 0.5,
+            "volRatio": 0.27,
             "pe": null,
             "sector": "远洋航运"
           },
@@ -5446,7 +5446,7 @@
             "ma200": 3621.7,
             "low52": 3280.0,
             "high52": 4194.0,
-            "volRatio": 0.31,
+            "volRatio": 0.21,
             "pe": null,
             "sector": "铁路运输"
           },
@@ -5494,7 +5494,7 @@
             "ma200": 2045.92,
             "low52": 1834.0,
             "high52": 2375.0,
-            "volRatio": 0.4,
+            "volRatio": 0.3,
             "pe": null,
             "sector": "综合零售"
           },
@@ -5542,7 +5542,7 @@
             "ma200": 6348.24,
             "low52": 5265.0,
             "high52": 7769.0,
-            "volRatio": 0.61,
+            "volRatio": 0.81,
             "pe": null,
             "sector": "烟草消费"
           },
@@ -5590,7 +5590,7 @@
             "ma200": 3344.4,
             "low52": 2278.0,
             "high52": 4443.0,
-            "volRatio": 0.54,
+            "volRatio": 0.35,
             "pe": null,
             "sector": "美妆个护"
           },
@@ -5638,7 +5638,7 @@
             "ma200": 3409.18,
             "low52": 2904.5,
             "high52": 4236.0,
-            "volRatio": 0.55,
+            "volRatio": 0.39,
             "pe": null,
             "sector": "日化消费"
           },
@@ -5686,7 +5686,7 @@
             "ma200": 4960.33,
             "low52": 3300.0,
             "high52": 6175.0,
-            "volRatio": 0.4,
+            "volRatio": 0.37,
             "pe": null,
             "sector": "食品调味"
           },
@@ -5887,7 +5887,7 @@
             "ma200": 121.63,
             "low52": 91.78,
             "high52": 173.0,
-            "volRatio": 0.66,
+            "volRatio": 0.76,
             "pe": null,
             "sector": "晶圆代工"
           },
@@ -5935,7 +5935,7 @@
             "ma200": 1057.81,
             "low52": 651.88,
             "high52": 1595.55,
-            "volRatio": 0.81,
+            "volRatio": 0.75,
             "pe": null,
             "sector": "AI芯片"
           },
@@ -5983,7 +5983,7 @@
             "ma200": 253.44,
             "low52": 157.88,
             "high52": 370.3,
-            "volRatio": 0.59,
+            "volRatio": 0.65,
             "pe": null,
             "sector": "算力芯片"
           },
@@ -6031,7 +6031,7 @@
             "ma200": 606.62,
             "low52": 424.08,
             "high52": 935.36,
-            "volRatio": 0.76,
+            "volRatio": 0.61,
             "pe": null,
             "sector": "半导设备"
           },
@@ -6079,7 +6079,7 @@
             "ma200": 297.36,
             "low52": 183.03,
             "high52": 471.59,
-            "volRatio": 0.67,
+            "volRatio": 0.7,
             "pe": null,
             "sector": "刻蚀设备"
           },
@@ -6127,7 +6127,7 @@
             "ma200": 90.85,
             "low52": 71.53,
             "high52": 133.55,
-            "volRatio": 0.41,
+            "volRatio": 0.59,
             "pe": null,
             "sector": "芯片设计"
           },
@@ -6175,7 +6175,7 @@
             "ma200": 367.57,
             "low52": 197.58,
             "high52": 840.0,
-            "volRatio": 0.47,
+            "volRatio": 0.56,
             "pe": null,
             "sector": "存储芯片"
           },
@@ -6223,7 +6223,7 @@
             "ma200": 57.55,
             "low52": 35.9,
             "high52": 81.05,
-            "volRatio": 0.45,
+            "volRatio": 0.62,
             "pe": null,
             "sector": "AI服务器"
           },
@@ -6271,7 +6271,7 @@
             "ma200": 56.8,
             "low52": 44.65,
             "high52": 80.15,
-            "volRatio": 1.03,
+            "volRatio": 0.82,
             "pe": null,
             "sector": "消费电子"
           },
@@ -6319,7 +6319,7 @@
             "ma200": 812.84,
             "low52": 375.83,
             "high52": 1382.33,
-            "volRatio": 0.69,
+            "volRatio": 0.75,
             "pe": null,
             "sector": "光模块"
           },
@@ -6367,7 +6367,7 @@
             "ma200": 372.72,
             "low52": 158.21,
             "high52": 610.49,
-            "volRatio": 0.7,
+            "volRatio": 0.63,
             "pe": null,
             "sector": "光模块"
           },
@@ -6415,7 +6415,7 @@
             "ma200": 42.11,
             "low52": 33.86,
             "high52": 63.7,
-            "volRatio": 1.33,
+            "volRatio": 0.84,
             "pe": null,
             "sector": "人工智能"
           },
@@ -6463,7 +6463,7 @@
             "ma200": 236.84,
             "low52": 200.03,
             "high52": 379.99,
-            "volRatio": 1.01,
+            "volRatio": 0.7,
             "pe": null,
             "sector": "办公软件"
           },
@@ -6511,7 +6511,7 @@
             "ma200": 192.32,
             "low52": 117.8,
             "high52": 315.89,
-            "volRatio": 0.69,
+            "volRatio": 0.71,
             "pe": null,
             "sector": "接口芯片"
           },
@@ -6559,7 +6559,7 @@
             "ma200": 106.78,
             "low52": 65.97,
             "high52": 154.99,
-            "volRatio": 0.82,
+            "volRatio": 0.7,
             "pe": null,
             "sector": "PCB"
           }
@@ -6614,7 +6614,7 @@
             "ma200": 345.42,
             "low52": 199.58,
             "high52": 460.0,
-            "volRatio": 0.57,
+            "volRatio": 0.54,
             "pe": null,
             "sector": "动力电池"
           },
@@ -6662,7 +6662,7 @@
             "ma200": 89.43,
             "low52": 71.56,
             "high52": 107.63,
-            "volRatio": 0.51,
+            "volRatio": 0.63,
             "pe": null,
             "sector": "新能源车"
           },
@@ -6710,7 +6710,7 @@
             "ma200": 114.15,
             "low52": 65.2,
             "high52": 190.09,
-            "volRatio": 1.29,
+            "volRatio": 0.65,
             "pe": null,
             "sector": "光伏逆变"
           },
@@ -6758,7 +6758,7 @@
             "ma200": 13.4,
             "low52": 10.15,
             "high52": 19.35,
-            "volRatio": 1.03,
+            "volRatio": 0.85,
             "pe": null,
             "sector": "光伏组件"
           },
@@ -6806,7 +6806,7 @@
             "ma200": 13.4,
             "low52": 10.48,
             "high52": 21.8,
-            "volRatio": 0.84,
+            "volRatio": 0.67,
             "pe": null,
             "sector": "硅料电池"
           },
@@ -6854,7 +6854,7 @@
             "ma200": 56.19,
             "low52": 39.85,
             "high52": 75.54,
-            "volRatio": 0.53,
+            "volRatio": 0.77,
             "pe": null,
             "sector": "锂电池"
           },
@@ -6902,7 +6902,7 @@
             "ma200": 62.57,
             "low52": 49.33,
             "high52": 80.88,
-            "volRatio": 1.61,
+            "volRatio": 0.9,
             "pe": null,
             "sector": "工控自动"
           },
@@ -6950,7 +6950,7 @@
             "ma200": 62.78,
             "low52": 39.0,
             "high52": 128.35,
-            "volRatio": 0.58,
+            "volRatio": 0.8,
             "pe": null,
             "sector": "智能汽车"
           },
@@ -6998,7 +6998,7 @@
             "ma200": 16.19,
             "low52": 11.52,
             "high52": 22.78,
-            "volRatio": 0.61,
+            "volRatio": 0.55,
             "pe": null,
             "sector": "整车制造"
           },
@@ -7046,7 +7046,7 @@
             "ma200": 7.86,
             "low52": 6.27,
             "high52": 11.99,
-            "volRatio": 0.43,
+            "volRatio": 0.56,
             "pe": null,
             "sector": "整车制造"
           },
@@ -7094,7 +7094,7 @@
             "ma200": 163.03,
             "low52": 133.98,
             "high52": 208.22,
-            "volRatio": 0.59,
+            "volRatio": 0.49,
             "pe": null,
             "sector": "医疗器械"
           },
@@ -7142,7 +7142,7 @@
             "ma200": 83.59,
             "low52": 72.1,
             "high52": 95.01,
-            "volRatio": 0.76,
+            "volRatio": 0.68,
             "pe": null,
             "sector": "白色家电"
           },
@@ -7190,7 +7190,7 @@
             "ma200": 38.98,
             "low52": 36.6,
             "high52": 42.47,
-            "volRatio": 0.82,
+            "volRatio": 0.86,
             "pe": null,
             "sector": "白色家电"
           },
@@ -7238,7 +7238,7 @@
             "ma200": 21.5,
             "low52": 19.34,
             "high52": 26.88,
-            "volRatio": 0.56,
+            "volRatio": 0.64,
             "pe": null,
             "sector": "白色家电"
           },
@@ -7286,7 +7286,7 @@
             "ma200": 19.09,
             "low52": 16.95,
             "high52": 23.98,
-            "volRatio": 0.72,
+            "volRatio": 0.62,
             "pe": null,
             "sector": "工程机械"
           }
@@ -7341,7 +7341,7 @@
             "ma200": 1353.79,
             "low52": 1168.63,
             "high52": 1555.0,
-            "volRatio": 0.56,
+            "volRatio": 0.58,
             "pe": null,
             "sector": "白酒"
           },
@@ -7389,7 +7389,7 @@
             "ma200": 80.83,
             "low52": 68.77,
             "high52": 110.77,
-            "volRatio": 0.48,
+            "volRatio": 0.45,
             "pe": null,
             "sector": "白酒"
           },
@@ -7437,7 +7437,7 @@
             "ma200": 86.44,
             "low52": 68.0,
             "high52": 126.3,
-            "volRatio": 0.52,
+            "volRatio": 0.77,
             "pe": null,
             "sector": "白酒"
           },
@@ -7485,7 +7485,7 @@
             "ma200": 128.68,
             "low52": 105.08,
             "high52": 180.58,
-            "volRatio": 0.46,
+            "volRatio": 0.56,
             "pe": null,
             "sector": "白酒"
           },
@@ -7533,7 +7533,7 @@
             "ma200": 27.65,
             "low52": 23.96,
             "high52": 34.95,
-            "volRatio": 0.44,
+            "volRatio": 0.64,
             "pe": null,
             "sector": "乳制品"
           },
@@ -7581,7 +7581,7 @@
             "ma200": 39.99,
             "low52": 35.5,
             "high52": 44.0,
-            "volRatio": 0.76,
+            "volRatio": 0.84,
             "pe": null,
             "sector": "股份银行"
           },
@@ -7629,7 +7629,7 @@
             "ma200": 7.89,
             "low52": 6.92,
             "high52": 9.4,
-            "volRatio": 0.73,
+            "volRatio": 0.98,
             "pe": null,
             "sector": "国有银行"
           },
@@ -7677,7 +7677,7 @@
             "ma200": 6.88,
             "low52": 5.9,
             "high52": 8.02,
-            "volRatio": 0.74,
+            "volRatio": 0.81,
             "pe": null,
             "sector": "国有银行"
           },
@@ -7725,7 +7725,7 @@
             "ma200": 54.7,
             "low52": 47.23,
             "high52": 74.32,
-            "volRatio": 0.77,
+            "volRatio": 0.84,
             "pe": null,
             "sector": "综合保险"
           },
@@ -7773,7 +7773,7 @@
             "ma200": 26.43,
             "low52": 23.92,
             "high52": 30.19,
-            "volRatio": 0.71,
+            "volRatio": 1.11,
             "pe": null,
             "sector": "券商"
           },
@@ -7821,7 +7821,7 @@
             "ma200": 19.27,
             "low52": 17.28,
             "high52": 25.11,
-            "volRatio": 0.51,
+            "volRatio": 0.91,
             "pe": null,
             "sector": "互联券商"
           },
@@ -7869,7 +7869,7 @@
             "ma200": 28.34,
             "low52": 25.65,
             "high52": 31.96,
-            "volRatio": 0.66,
+            "volRatio": 0.55,
             "pe": null,
             "sector": "水电公用"
           },
@@ -7917,7 +7917,7 @@
             "ma200": 97.62,
             "low52": 86.13,
             "high52": 109.68,
-            "volRatio": 1.0,
+            "volRatio": 0.97,
             "pe": null,
             "sector": "电信运营"
           },
@@ -7965,7 +7965,7 @@
             "ma200": 33.89,
             "low52": 26.75,
             "high52": 43.41,
-            "volRatio": 0.72,
+            "volRatio": 0.74,
             "pe": null,
             "sector": "油气开采"
           },
@@ -8013,7 +8013,7 @@
             "ma200": 30.51,
             "low52": 22.97,
             "high52": 43.45,
-            "volRatio": 0.67,
+            "volRatio": 0.4,
             "pe": null,
             "sector": "有色金属"
           }
@@ -8068,7 +8068,7 @@
             "ma200": 50.58,
             "low52": 42.67,
             "high52": 64.52,
-            "volRatio": 1.07,
+            "volRatio": 0.8,
             "pe": null,
             "sector": "创新药"
           },
@@ -8116,7 +8116,7 @@
             "ma200": 129.26,
             "low52": 87.79,
             "high52": 167.96,
-            "volRatio": 0.73,
+            "volRatio": 0.43,
             "pe": null,
             "sector": "CXO"
           },
@@ -8164,7 +8164,7 @@
             "ma200": 8.95,
             "low52": 7.77,
             "high52": 11.84,
-            "volRatio": 0.51,
+            "volRatio": 0.55,
             "pe": null,
             "sector": "医疗服务"
           },
@@ -8212,7 +8212,7 @@
             "ma200": 131.91,
             "low52": 108.0,
             "high52": 173.28,
-            "volRatio": 0.45,
+            "volRatio": 1.49,
             "pe": null,
             "sector": "中药"
           },
@@ -8260,7 +8260,7 @@
             "ma200": 52.67,
             "low52": 47.0,
             "high52": 58.6,
-            "volRatio": 0.64,
+            "volRatio": 0.83,
             "pe": null,
             "sector": "中药"
           },
@@ -8308,7 +8308,7 @@
             "ma200": 13.78,
             "low52": 11.37,
             "high52": 20.19,
-            "volRatio": 0.71,
+            "volRatio": 1.04,
             "pe": null,
             "sector": "疫苗"
           },
@@ -8356,7 +8356,7 @@
             "ma200": 112.12,
             "low52": 98.23,
             "high52": 144.88,
-            "volRatio": 0.96,
+            "volRatio": 0.85,
             "pe": null,
             "sector": "医疗器械"
           },
@@ -8404,7 +8404,7 @@
             "ma200": 23.38,
             "low52": 20.3,
             "high52": 28.18,
-            "volRatio": 0.48,
+            "volRatio": 0.75,
             "pe": null,
             "sector": "综合医药"
           },
@@ -8452,7 +8452,7 @@
             "ma200": 76.15,
             "low52": 62.8,
             "high52": 103.57,
-            "volRatio": 0.56,
+            "volRatio": 0.47,
             "pe": null,
             "sector": "生物制品"
           },
@@ -8500,7 +8500,7 @@
             "ma200": 29.15,
             "low52": 23.34,
             "high52": 40.03,
-            "volRatio": 0.61,
+            "volRatio": 0.53,
             "pe": null,
             "sector": "综合医药"
           },
@@ -8548,7 +8548,7 @@
             "ma200": 13.2,
             "low52": 10.63,
             "high52": 16.7,
-            "volRatio": 0.52,
+            "volRatio": 0.61,
             "pe": null,
             "sector": "血液制品"
           },
@@ -8596,7 +8596,7 @@
             "ma200": 49.52,
             "low52": 36.17,
             "high52": 66.6,
-            "volRatio": 1.25,
+            "volRatio": 1.3,
             "pe": null,
             "sector": "CXO"
           },
@@ -8644,7 +8644,7 @@
             "ma200": 25.41,
             "low52": 22.39,
             "high52": 32.51,
-            "volRatio": 0.74,
+            "volRatio": 0.59,
             "pe": null,
             "sector": "中药"
           },
@@ -8692,7 +8692,7 @@
             "ma200": 257.84,
             "low52": 208.0,
             "high52": 313.31,
-            "volRatio": 0.8,
+            "volRatio": 0.55,
             "pe": null,
             "sector": "创新药"
           },
@@ -8740,7 +8740,7 @@
             "ma200": 100.11,
             "low52": 78.12,
             "high52": 153.96,
-            "volRatio": 0.48,
+            "volRatio": 0.68,
             "pe": null,
             "sector": "医美"
           }
@@ -8795,7 +8795,7 @@
             "ma200": 45.48,
             "low52": 38.86,
             "high52": 62.67,
-            "volRatio": 0.48,
+            "volRatio": 0.75,
             "pe": null,
             "sector": "航空装备"
           },
@@ -8843,7 +8843,7 @@
             "ma200": 40.69,
             "low52": 31.05,
             "high52": 62.09,
-            "volRatio": 0.61,
+            "volRatio": 0.98,
             "pe": null,
             "sector": "航空动力"
           },
@@ -8891,7 +8891,7 @@
             "ma200": 22.35,
             "low52": 18.69,
             "high52": 31.27,
-            "volRatio": 0.92,
+            "volRatio": 1.21,
             "pe": null,
             "sector": "航空装备"
           },
@@ -8939,7 +8939,7 @@
             "ma200": 35.74,
             "low52": 31.39,
             "high52": 46.2,
-            "volRatio": 0.37,
+            "volRatio": 0.76,
             "pe": null,
             "sector": "军工电子"
           },
@@ -8987,7 +8987,7 @@
             "ma200": 35.72,
             "low52": 30.51,
             "high52": 41.77,
-            "volRatio": 0.72,
+            "volRatio": 0.74,
             "pe": null,
             "sector": "船舶制造"
           },
@@ -9035,7 +9035,7 @@
             "ma200": 27.52,
             "low52": 22.98,
             "high52": 37.46,
-            "volRatio": 2.08,
+            "volRatio": 0.89,
             "pe": null,
             "sector": "船舶制造"
           },
@@ -9083,7 +9083,7 @@
             "ma200": 28.19,
             "low52": 23.7,
             "high52": 39.05,
-            "volRatio": 0.67,
+            "volRatio": 0.77,
             "pe": null,
             "sector": "低空经济"
           },
@@ -9131,7 +9131,7 @@
             "ma200": 11.7,
             "low52": 10.17,
             "high52": 16.55,
-            "volRatio": 0.72,
+            "volRatio": 0.75,
             "pe": null,
             "sector": "航电系统"
           },
@@ -9179,7 +9179,7 @@
             "ma200": 43.06,
             "low52": 31.2,
             "high52": 62.3,
-            "volRatio": 0.39,
+            "volRatio": 0.6,
             "pe": null,
             "sector": "军工电子"
           },
@@ -9227,7 +9227,7 @@
             "ma200": 69.5,
             "low52": 45.63,
             "high52": 121.52,
-            "volRatio": 0.38,
+            "volRatio": 0.53,
             "pe": null,
             "sector": "航天卫星"
           },
@@ -9275,7 +9275,7 @@
             "ma200": 17.45,
             "low52": 10.64,
             "high52": 31.56,
-            "volRatio": 0.47,
+            "volRatio": 0.65,
             "pe": null,
             "sector": "航天电子"
           },
@@ -9323,7 +9323,7 @@
             "ma200": 42.52,
             "low52": 31.53,
             "high52": 64.31,
-            "volRatio": 0.49,
+            "volRatio": 0.66,
             "pe": null,
             "sector": "无人机"
           },
@@ -9369,9 +9369,9 @@
             ],
             "ma60": 55.35,
             "ma200": 64.23,
-            "low52": 45.94,
+            "low52": 46.51,
             "high52": 92.07,
-            "volRatio": 0.6,
+            "volRatio": 0.53,
             "pe": null,
             "sector": "航天电子"
           },
@@ -9419,7 +9419,7 @@
             "ma200": 12.76,
             "low52": 10.16,
             "high52": 20.38,
-            "volRatio": 0.48,
+            "volRatio": 0.9,
             "pe": null,
             "sector": "地面兵装"
           },
@@ -9467,7 +9467,7 @@
             "ma200": 15.93,
             "low52": 11.69,
             "high52": 22.37,
-            "volRatio": 0.46,
+            "volRatio": 0.68,
             "pe": null,
             "sector": "地面兵装"
           }
@@ -9522,7 +9522,7 @@
             "ma200": 47.07,
             "low52": 39.04,
             "high52": 53.0,
-            "volRatio": 0.68,
+            "volRatio": 0.49,
             "pe": null,
             "sector": "煤炭"
           },
@@ -9570,7 +9570,7 @@
             "ma200": 11.47,
             "low52": 8.68,
             "high52": 14.02,
-            "volRatio": 0.61,
+            "volRatio": 0.52,
             "pe": null,
             "sector": "石油石化"
           },
@@ -9618,7 +9618,7 @@
             "ma200": 5.42,
             "low52": 4.46,
             "high52": 7.82,
-            "volRatio": 0.72,
+            "volRatio": 0.59,
             "pe": null,
             "sector": "石油石化"
           },
@@ -9666,7 +9666,7 @@
             "ma200": 25.81,
             "low52": 20.35,
             "high52": 29.48,
-            "volRatio": 1.07,
+            "volRatio": 0.73,
             "pe": null,
             "sector": "煤炭"
           },
@@ -9714,7 +9714,7 @@
             "ma200": 19.89,
             "low52": 13.15,
             "high52": 27.27,
-            "volRatio": 0.55,
+            "volRatio": 0.48,
             "pe": null,
             "sector": "煤炭"
           },
@@ -9762,7 +9762,7 @@
             "ma200": 17.31,
             "low52": 11.6,
             "high52": 27.03,
-            "volRatio": 0.77,
+            "volRatio": 0.56,
             "pe": null,
             "sector": "铜钼矿业"
           },
@@ -9810,7 +9810,7 @@
             "ma200": 30.61,
             "low52": 22.6,
             "high52": 60.61,
-            "volRatio": 0.85,
+            "volRatio": 0.5,
             "pe": null,
             "sector": "黄金"
           },
@@ -9858,7 +9858,7 @@
             "ma200": 23.0,
             "low52": 16.5,
             "high52": 41.0,
-            "volRatio": 0.68,
+            "volRatio": 0.51,
             "pe": null,
             "sector": "黄金"
           },
@@ -9906,7 +9906,7 @@
             "ma200": 9.86,
             "low52": 7.44,
             "high52": 15.7,
-            "volRatio": 1.05,
+            "volRatio": 0.7,
             "pe": null,
             "sector": "铝业"
           },
@@ -9954,7 +9954,7 @@
             "ma200": 41.81,
             "low52": 27.68,
             "high52": 70.47,
-            "volRatio": 0.62,
+            "volRatio": 0.6,
             "pe": null,
             "sector": "铜业"
           },
@@ -10002,7 +10002,7 @@
             "ma200": 42.57,
             "low52": 30.89,
             "high52": 62.4,
-            "volRatio": 1.23,
+            "volRatio": 2.05,
             "pe": null,
             "sector": "稀土"
           },
@@ -10050,7 +10050,7 @@
             "ma200": 56.38,
             "low52": 31.28,
             "high52": 91.45,
-            "volRatio": 0.54,
+            "volRatio": 0.71,
             "pe": null,
             "sector": "锂矿"
           },
@@ -10098,7 +10098,7 @@
             "ma200": 49.63,
             "low52": 30.52,
             "high52": 81.71,
-            "volRatio": 0.56,
+            "volRatio": 0.6,
             "pe": null,
             "sector": "锂矿"
           },
@@ -10146,7 +10146,7 @@
             "ma200": 74.87,
             "low52": 64.95,
             "high52": 94.32,
-            "volRatio": 0.93,
+            "volRatio": 0.66,
             "pe": null,
             "sector": "化工"
           },
@@ -10194,7 +10194,7 @@
             "ma200": 6.06,
             "low52": 5.39,
             "high52": 7.45,
-            "volRatio": 1.63,
+            "volRatio": 1.2,
             "pe": null,
             "sector": "钢铁"
           }
@@ -14532,14 +14532,14 @@
     },
     {
       "id": "rss_A股动态_1",
-      "time": "Mon, 30 Nov 2026",
-      "source": "QQ News",
+      "time": "Tue, 22 Dec 2026",
+      "source": "自贡网",
       "category": "A股动态",
       "sentiment": "中性",
-      "title": "别盲目追热点！倘若跨年行情到来，20万该怎么布局？ - QQ News",
-      "summary": "别盲目追热点！倘若跨年行情到来，20万该怎么布局？&nbsp;&nbsp;QQ News",
+      "title": "A股热点一夜“变脸”，资金盯上了零食板块 - 自贡网",
+      "summary": "A股热点一夜“变脸”，资金盯上了零食板块&nbsp;&nbsp;自贡网",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE03VnRENkdFeVpTeGxzMnZGU1BtLTRNanpQX1FrNGFxdHpoM2wwVFVjQjB5a1BrU2l0TGVsT2xXaWZKblRFZjhRSnloSjVJaTZTS3U4TzJR?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB3NDY3cHpRNHQ5M1FaTHo2MFlNWV9uWEJXSlFEUFN1X09kZ3ZoNDZzRFhHS28yVzZVTzd5MWRzTXg1RkN1U0xQS3dyeE5EOTAtYXc?oc=5"
     },
     {
       "id": "rss_A股动态_2",
@@ -14554,7 +14554,7 @@
     },
     {
       "id": "rss_美股宏观_0",
-      "time": "Thu, 24 Dec 2026",
+      "time": "Fri, 25 Dec 2026",
       "source": "财联社",
       "category": "美股宏观",
       "sentiment": "风险",
@@ -14598,25 +14598,25 @@
     },
     {
       "id": "rss_科技AI_1",
-      "time": "Thu, 24 Dec 2026",
-      "source": "搜狐网",
+      "time": "Mon, 21 Dec 2026",
+      "source": "同花顺财经",
       "category": "科技AI",
-      "sentiment": "中性",
-      "title": "中国AI算力明年或接近翻倍，国产芯片贡献约35% - 搜狐网",
-      "summary": "中国AI算力明年或接近翻倍，国产芯片贡献约35%&nbsp;&nbsp;搜狐网",
+      "sentiment": "风险",
+      "title": "AI半导体暴跌砸出黄金坑! 美银预警触底前或再跌15%，2027年AI交易风向围绕三大算力瓶颈? - 同花顺财经",
+      "summary": "AI半导体暴跌砸出黄金坑! 美银预警触底前或再跌15%，2027年AI交易风向围绕三大算力瓶颈?&nbsp;&nbsp;同花顺财经",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdElGOVd5a1BoVl9mZ3hOSWZsc3JaZXNFNjJJLTV6M2VOaUVIVm82dHhKXzhFcFRoYkZ3SnJLTF9HU1B2d1NUZm5BX1BCaENoU2tqWWg1bHZ4eTktZ2RyT1pWbmRzSU9WVW9XbEc4dENxMlczTEgxSTNyb0pna1lWaEc3RV9pYU8z?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53WW1LOWcwSWlfNTJ6Q0ZyZDZxMVQzd1dQenJwY2xYTDZFdXhNVUY4LVRlTmFJYjBWU0ZLVVVGRzN3QVMyVUFQQmhkWFJraDBkcTFNV2JyS2lxdUpDSlE?oc=5"
     },
     {
       "id": "rss_商品汇率_0",
-      "time": "Mon, 21 Dec 2026",
-      "source": "Mitrade",
+      "time": "Fri, 25 Dec 2026",
+      "source": "财联社",
       "category": "商品汇率",
-      "sentiment": "利多",
-      "title": "【财经纵览】：10年期美债息率突破5%，WTI原油走强，黄金挫逾1%，标普四连涨、芯片股走弱 - Mitrade",
-      "summary": "【财经纵览】：10年期美债息率突破5%，WTI原油走强，黄金挫逾1%，标普四连涨、芯片股走弱&nbsp;&nbsp;Mitrade",
+      "sentiment": "中性",
+      "title": "【早报】深夜巨震，美股、原油、黄金全线下挫；美联储加息押注升温，美债遭遇抛售潮；Anthropic IPO有新进展 - 财联社",
+      "summary": "【早报】深夜巨震，美股、原油、黄金全线下挫；美联储加息押注升温，美债遭遇抛售潮；Anthropic IPO有新进展&nbsp;&nbsp;财联社",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9wZHNkcl92RGhNUk9wZlV0eVl4TGhSV2ZTRHlRODF6MlR6MU9kbVBuWXNIbS00MlcyZmlFZkwzUDJJRWtYdnJ0MHU0UHpUWE9rN28xeS0wV2FhMlc3OGM2clBYdTNlMlZtNk9TYk9fckdpeVhmWE01aw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1CR0NEbUFJdmI0cWdCbXFTY3otdXJwVmhfQWluS2tRSmZ1eVhfVWJkaVhUMGtJTEl2T294aGdwUzB5SV9Wdm5Pdg?oc=5"
     },
     {
       "id": "rss_商品汇率_1",
