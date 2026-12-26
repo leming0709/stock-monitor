@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 16:38 (UTC+8)",
+  "updated_at": "2026-12-26 16:53 (UTC+8)",
   "market": {
     "vix": 14.82,
     "vixPrev": 15.68
@@ -14543,14 +14543,14 @@
     },
     {
       "id": "rss_A股动态_2",
-      "time": "Fri, 27 Nov 2026",
+      "time": "Wed, 09 Dec 2026",
       "source": "证券之星",
       "category": "A股动态",
-      "sentiment": "利多",
-      "title": "史诗级利好！A股，罕见暴涨_热门点击_热点报道 - 证券之星",
-      "summary": "史诗级利好！A股，罕见暴涨_热门点击_热点报道&nbsp;&nbsp;证券之星",
+      "sentiment": "中性",
+      "title": "A股晚间热点| 美联储议息结果即将揭晓市场定价加息25个基点_短线策略 - 证券之星",
+      "summary": "A股晚间热点| 美联储议息结果即将揭晓市场定价加息25个基点_短线策略&nbsp;&nbsp;证券之星",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5MZ2h5YjhRcE51UFVZUlE1UlpGTXFzVldRSWpsQWx1ekhFWVl4MUttZnhkeFlOQ2pSbHFJTzQxa1dfYks4b2VtS0lDZjJNVjk5SFc1SlNtelZGOTVNTXg3TFF3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBFS0RIUkM5ZF9SMnRYa2Q0aDVheHMwekd3N2lXZGcyNUw3VERkdU90S1NoSW16NTJ2X1ByZEw2ckcxeFRNSHYwdnhHMzJJZi10S1BJTEQ0cTRnRnRqOHlEZDdR?oc=5"
     },
     {
       "id": "rss_美股宏观_0",
