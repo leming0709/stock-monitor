@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhixinhao-pwa-v3-11";
+const CACHE_NAME = "zhixinhao-pwa-v3-15";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (new URL(event.request.url).origin !== self.location.origin) return;
-  if (event.request.url.includes("signals.json") || event.request.mode === "navigate") {
+  if ((event.request.url.includes("signals.json") || event.request.url.includes("lessons.json")) || event.request.mode === "navigate") {
     event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
     return;
   }
