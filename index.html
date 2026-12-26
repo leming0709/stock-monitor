@@ -366,6 +366,10 @@
           <p id="header-timestamp" class="text-[11px] text-slate-400 truncate">正在直连同步最新行情...</p>
         </div>
       </div>
+      <button id="btn-live-refresh-watch" type="button" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+        <span>实时刷新</span>
+      </button>
     </div>
   </header>
 
@@ -427,7 +431,6 @@
           <button type="button" data-filter="sell" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">卖出机会</button>
           <button type="button" data-filter="hold" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">观望</button>
         </div>
-        <button id="btn-live-refresh-watch" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-semibold transition shrink-0">实时刷新</button>
           <select id="sort-select" aria-label="排序方式" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500 shrink-0">
           <option value="score-desc">按买入机会排序</option>
           <option value="score-asc">按卖出机会排序</option>
@@ -575,10 +578,6 @@
               </h2>
               <p class="text-[11px] text-slate-400 mt-0.5">同步「推送每日理财投资学习内容」· 每日自动更新 1 课</p>
             </div>
-            <button id="btn-open-study-import" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-[11px] font-semibold text-sky-300 flex items-center gap-1 shrink-0 transition">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>导入今日推送</span>
-            </button>
           </div>
           <div class="flex items-center justify-between gap-3 pt-1">
             <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
@@ -610,26 +609,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Study Import Modal -->
-    <div id="study-import-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div class="glass-card rounded-2xl w-full max-w-lg p-4 space-y-3 border border-slate-700/80 shadow-2xl">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i>
-            <span>导入今日理财推送内容</span>
-          </h3>
-          <button id="btn-close-study-import" type="button" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center text-xs">✕</button>
-        </div>
-        <p class="text-[11px] text-slate-400 leading-relaxed">把每天 8:30 收到的「推送每日理财投资学习内容」全文直接复制粘贴到下方，系统会自动排版并设为今日学习卡片。</p>
-        <input id="in-study-title" type="text" placeholder="课程标题（留空将自动从正文第一行识别）" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
-        <textarea id="in-study-body" rows="7" placeholder="在此粘贴今日推送全文..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500 leading-relaxed"></textarea>
-        <div class="flex items-center justify-end gap-2">
-          <button id="btn-cancel-study-import" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">取消</button>
-          <button id="btn-confirm-study-import" type="button" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">解析并保存</button>
-        </div>
-      </div>
-    </div>
 
     <!-- TAB 4: RULES & WATCHLIST -->
     <section id="view-rules" class="hidden space-y-4">
@@ -673,7 +652,6 @@
             <h2 class="text-sm font-bold text-white">V2 多维度信号判定因子</h2>
             <p class="text-xs text-slate-400 mt-0.5">大趋势 + 动量 + 量价 + 位置正交组合，实时重算评分</p>
           </div>
-          <span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 font-medium">实时生效</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800 cursor-pointer">
@@ -1490,6 +1468,8 @@
         b.classList.toggle("font-semibold", active);
         b.classList.toggle("text-slate-400", !active);
       });
+      const hdrRefBtn = document.getElementById("btn-live-refresh-watch");
+      if (hdrRefBtn) hdrRefBtn.classList.toggle("hidden", tab !== "dashboard");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2109,7 +2089,7 @@
       const ts = document.getElementById("header-timestamp");
       if (btn && !silent) {
         btn.disabled = true;
-        btn.textContent = "刷新中...";
+        const sp = btn.querySelector("span"); if (sp) sp.textContent = "刷新中...";
       }
       let updated = 0;
       try {
@@ -2165,7 +2145,7 @@
         }
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "实时刷新";
+          const sp = btn.querySelector("span"); if (sp) sp.textContent = "实时刷新";
         }
       }
     }
@@ -2502,55 +2482,6 @@
       lucide.createIcons();
     }
 
-    function parseAndImportLesson(rawTitle, rawBody) {
-      const text = (rawBody || "").trim();
-      if (!text) {
-        showToast("请先粘贴推送学习正文");
-        return false;
-      }
-      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      let title = (rawTitle || "").trim();
-      if (!title) {
-        title = (lines[0] || "今日理财投资学习").replace(/^#+\s*/, "").slice(0, 60);
-      }
-      const sections = [];
-      let currentSec = { heading: "核心要点精读", bullets: [] };
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (i === 0 && line.replace(/^#+\s*/, "") === title) continue;
-        if (/^#{2,4}\s+/.test(line) || /^[一二三四五六]、/.test(line)) {
-          if (currentSec.bullets.length) sections.push(currentSec);
-          currentSec = { heading: line.replace(/^#+\s*/, ""), bullets: [] };
-        } else {
-          const clean = line.replace(/^[-*•]\s+/, "");
-          if (clean && !clean.startsWith("| :---")) currentSec.bullets.push(clean);
-        }
-      }
-      if (currentSec.bullets.length) sections.push(currentSec);
-      if (sections.length === 0) sections.push({ heading: "正文内容", bullets: [text] });
-
-      const today = getLocalDateStr();
-      const newLesson = {
-        id: "custom-" + Date.now(),
-        issue: "每日推送",
-        date: today,
-        module: "同步自每日理财推送",
-        readTime: "15–20 分钟",
-        title,
-        summary: (sections[0].bullets[0] || "").slice(0, 90),
-        objectives: [],
-        sections,
-        isCustom: true
-      };
-      if (!Array.isArray(state.customLessons)) state.customLessons = [];
-      state.customLessons.unshift(newLesson);
-      state.activeLessonId = newLesson.id;
-      saveState();
-      renderStudySection();
-      showToast("已成功导入并设为今日学习卡片");
-      return true;
-    }
-
     async function syncCloudLessons() {
       try {
         const res = await fetch("./data/lessons.json?t=" + Date.now());
@@ -2691,8 +2622,8 @@
       let isRefreshing = false;
 
       function getPullTarget() {
-        if (state.tab === "dashboard") return "dashboard";
-        if (state.tab === "news" && state.newsSubTab === "feed") return "news";
+        if (state.activeTab === "dashboard") return "dashboard";
+        if (state.activeTab === "news" && state.newsSubTab === "feed") return "news";
         return null;
       }
 
@@ -2702,7 +2633,7 @@
         if (!target) return;
         if (window.scrollY > 2) return;
         // Ignore touches inside scrollable containers or modals
-        if (e.target && e.target.closest && e.target.closest(".study-scrollbar, #detail-modal, #study-import-modal")) return;
+        if (e.target && e.target.closest && e.target.closest(".study-scrollbar, #detail-modal")) return;
         startY = e.touches[0].clientY;
         pulling = true;
         pullDist = 0;
@@ -3238,21 +3169,6 @@
         });
         renderStudySection();
       });
-    });
-    const studyModal = document.getElementById("study-import-modal");
-    const openStudyModal = () => { if (studyModal) { studyModal.classList.remove("hidden"); studyModal.classList.add("flex"); } };
-    const closeStudyModal = () => { if (studyModal) { studyModal.classList.add("hidden"); studyModal.classList.remove("flex"); } };
-    document.getElementById("btn-open-study-import").addEventListener("click", openStudyModal);
-    document.getElementById("btn-close-study-import").addEventListener("click", closeStudyModal);
-    document.getElementById("btn-cancel-study-import").addEventListener("click", closeStudyModal);
-    document.getElementById("btn-confirm-study-import").addEventListener("click", () => {
-      const t = document.getElementById("in-study-title");
-      const b = document.getElementById("in-study-body");
-      if (parseAndImportLesson(t ? t.value : "", b ? b.value : "")) {
-        if (t) t.value = "";
-        if (b) b.value = "";
-        closeStudyModal();
-      }
     });
     document.getElementById("btn-refresh-news").addEventListener("click", () => refreshLiveNews(false));
 
