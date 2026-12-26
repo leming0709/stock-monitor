@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 07:29 (UTC+8)",
+  "updated_at": "2026-12-26 16:29 (UTC+8)",
   "market": {
     "vix": 14.82,
     "vixPrev": 15.68
@@ -9,8 +9,8 @@
       {
         "symbol": "^N225",
         "name": "日经225",
-        "value": 60615.39,
-        "prevClose": 60196.63
+        "value": 60245.04,
+        "prevClose": 60615.39
       },
       {
         "symbol": "^KS11",
@@ -23,14 +23,14 @@
       {
         "symbol": "000001.SS",
         "name": "上证指数",
-        "value": 3583.72,
-        "prevClose": 3578.63
+        "value": 3557.74,
+        "prevClose": 3583.72
       },
       {
         "symbol": "399001.SZ",
         "name": "深圳指数",
-        "value": 10478.06,
-        "prevClose": 10437.29
+        "value": 10310.05,
+        "prevClose": 10478.06
       },
       {
         "symbol": "399006.SZ",
@@ -14543,14 +14543,14 @@
     },
     {
       "id": "rss_A股动态_2",
-      "time": "Thu, 17 Dec 2026",
-      "source": "Jiemian.com",
+      "time": "Wed, 09 Dec 2026",
+      "source": "证券之星",
       "category": "A股动态",
       "sentiment": "中性",
-      "title": "ETF收盘解读 | 窄幅震荡、热点轮动 - Jiemian.com",
-      "summary": "ETF收盘解读 | 窄幅震荡、热点轮动&nbsp;&nbsp;Jiemian.com",
+      "title": "A股晚间热点| 美联储议息结果即将揭晓市场定价加息25个基点_短线策略 - 证券之星",
+      "summary": "A股晚间热点| 美联储议息结果即将揭晓市场定价加息25个基点_短线策略&nbsp;&nbsp;证券之星",
       "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1nRTdYZzQtT2IzOVY0Z2lrRjVpRnhrcGxDWkg3VVJvam1aRlVLcjdicTZqTEoxS1E1MFcza2RkdmRkUEFGUTYwTm83THNWc3FJalE4dkFNcWg?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBFS0RIUkM5ZF9SMnRYa2Q0aDVheHMwekd3N2lXZGcyNUw3VERkdU90S1NoSW16NTJ2X1ByZEw2ckcxeFRNSHYwdnhHMzJJZi10S1BJTEQ0cTRnRnRqOHlEZDdR?oc=5"
     },
     {
       "id": "rss_美股宏观_0",
@@ -14588,17 +14588,6 @@
     {
       "id": "rss_科技AI_0",
       "time": "Mon, 21 Dec 2026",
-      "source": "chinastarmarket.cn",
-      "category": "科技AI",
-      "sentiment": "中性",
-      "title": "科创板 - chinastarmarket.cn",
-      "summary": "科创板&nbsp;&nbsp;chinastarmarket.cn",
-      "tickers": [],
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1CUnc5VG5RZXFHa21TakROUG80MzVmM0F5c3Y0djE4dTBvc0VHdXg5UTZaWHQyWXRlX0gzN2VwcHhKSnozUE44TGlsY1pQR0l3blpkZzZsVng?oc=5"
-    },
-    {
-      "id": "rss_科技AI_1",
-      "time": "Mon, 21 Dec 2026",
       "source": "同花顺财经",
       "category": "科技AI",
       "sentiment": "风险",
@@ -14606,6 +14595,17 @@
       "summary": "AI半导体暴跌砸出黄金坑! 美银预警触底前或再跌15%，2027年AI交易风向围绕三大算力瓶颈?&nbsp;&nbsp;同花顺财经",
       "tickers": [],
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53WW1LOWcwSWlfNTJ6Q0ZyZDZxMVQzd1dQenJwY2xYTDZFdXhNVUY4LVRlTmFJYjBWU0ZLVVVGRzN3QVMyVUFQQmhkWFJraDBkcTFNV2JyS2lxdUpDSlE?oc=5"
+    },
+    {
+      "id": "rss_科技AI_1",
+      "time": "Fri, 18 Dec 2026",
+      "source": "财联社",
+      "category": "科技AI",
+      "sentiment": "中性",
+      "title": "算力芯片供不应求 本土良率厂商迎订单红利 - 财联社",
+      "summary": "算力芯片供不应求 本土良率厂商迎订单红利&nbsp;&nbsp;财联社",
+      "tickers": [],
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9QZlNZOXVIZkNMYWZ6QS1iOVpid2ZSZWJnbXRMd1RZTFhnN2djZzc2MUNjaWxXTGlLTndlYjVyNkVLMEs0QllSVg?oc=5"
     },
     {
       "id": "rss_商品汇率_0",
